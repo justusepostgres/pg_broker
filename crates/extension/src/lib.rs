@@ -3,6 +3,9 @@ use pgrx::JsonB;
 
 pgrx::pg_module_magic!();
 
+#[cfg(feature = "spi-plan-cache")]
+mod append_plan;
+
 // Validate the complete record set before the first write. Bytea parameters
 // avoid encoding record bytes as hex/JSON at either side of SPI. All batches
 // remain in the caller's single transaction, with its partition lock held until
@@ -17,19 +20,24 @@ fn broker_append_bytes(topic: &str, partition: i32, data: &[u8]) -> JsonB {
         let count = timestamps.len() as i32;
         let maximum = *timestamps.iter().max().expect("validated nonempty batch");
         let timestamps = JsonB(serde_json::json!(timestamps));
+        let arguments = [
+            topic.into(),
+            partition.into(),
+            bytes.into(),
+            count.into(),
+            maximum.into(),
+            timestamps.into(),
+        ];
+        #[cfg(feature = "spi-plan-cache")]
+        let result = append_plan::execute(&arguments);
+        #[cfg(not(feature = "spi-plan-cache"))]
         let result = Spi::get_one_with_args::<JsonB>(
             "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)",
-            &[
-                topic.into(),
-                partition.into(),
-                bytes.into(),
-                count.into(),
-                maximum.into(),
-                timestamps.into(),
-            ],
-        )
-        .expect("append failed")
-        .expect("append returned NULL");
+            &arguments,
+        );
+        let result = result
+            .expect("append failed")
+            .expect("append returned NULL");
         if result.0["error"] != 0 {
             if first.is_some() {
                 error!("partition changed during a multi-batch append");

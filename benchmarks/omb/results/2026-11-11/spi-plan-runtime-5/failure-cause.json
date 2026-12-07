@@ -1,0 +1,6 @@
+{
+  "stage": "test container configuration",
+  "cause": "sudo stripped environment variables before Docker inherited them; tests used the wrong database port and skipped opt-in cases",
+  "correction": "Pass explicit environment values in Docker arguments",
+  "tests_executed": 0
+}

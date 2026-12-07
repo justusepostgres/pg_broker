@@ -1,0 +1,7 @@
+{
+  "stage": "gateway fixture startup",
+  "tests_executed": 0,
+  "cause": "Gateway startup database operation exceeded its own deadline over the WAN tunnel",
+  "correction": "Run gateway, tests and PostgreSQL on the same OCI host; preserve all production deadlines",
+  "fixture_note": "Abandoned optional startup-wait setting removed from workspace; failed-start process cleanup retained"
+}

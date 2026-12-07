@@ -24,6 +24,7 @@ class Gateway:
                     return
             except OSError:
                 time.sleep(.05)
+        self.stop()
         raise RuntimeError('gateway start timeout')
     def stop(self):
         if self.process and self.process.poll() is None:
@@ -36,10 +37,12 @@ class Gateway:
 @pytest.fixture(scope='session')
 def gateway():
     g = Gateway()
-    g.start()
-    yield g
-    g.stop()
-    g.log.close()
+    try:
+        g.start()
+        yield g
+    finally:
+        g.stop()
+        g.log.close()
 
 
 def batch_storage_relation(connection):

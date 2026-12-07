@@ -178,3 +178,61 @@ The initial failed `2026-11-04-alpha-quorum-postgres-crash/` is retained: its re
 helper omitted the test port. That harness error was corrected with explicit
 restart settings before success was claimed. Production pins, gateway behavior,
 and the running cloud comparison remain unchanged.
+
+
+### Bounded leader-checked replication stream (2026-11-10)
+
+The isolated alpha log adapter now overrides `leader_bounded_stream` with SQL20
+replication pages. It captures an exact endpoint, clamps requests beyond the
+current log tail, and reads at most 256 entries / 8 MiB of encoded JSON per page.
+The requested records need not yet be committed. No full-range read occurs and
+no database work starts before polling. Each page validates its durable owner,
+committed leadership vote, consecutive IDs and endpoint identity.
+
+Buffered records also require a fresh durable ownership/vote check before every
+yield. A completed leadership change returns `LeaderChanged`; owner replacement
+returns an I/O error. Both terminate the stream. Transactions, the writer mutex
+and pool connections are released before yielding. This is a read linearization,
+not a lease on leadership or bytes already handed to the transport. Per-entry
+vote transactions are deliberately conservative and have not been throughput
+optimized; the SQL page-size bound is not an exact Rust heap-size bound.
+
+The full disposable three-server harness passes 11 unit/probe tests and 12
+PostgreSQL integration tests, including four new replication-stream cases and
+the existing acknowledged-write/quorum/database-crash recovery tests. New cases
+cover 5,001 uncommitted entries with exact payload/order, a one-slot pool usable
+while the stream is paused, buffered-entry vote and ownership fencing, lazy
+construction, initial vote rejection and range boundaries. Clippy passes with
+warnings denied. Evidence: `tests/results/2026-11-10-alpha-replication-stream-verified/`.
+The initial compile failure from overlapping mutable test-reader borrows is
+retained in `tests/results/2026-11-10-alpha-replication-stream/`.
+
+This is still an isolated OpenRaft alpha experiment. Production dependency pins,
+the default extension and gateway are unchanged. Atomic snapshot installation,
+production transport/security, independent-host RF3 and horizontal throughput
+scaling remain unfinished. Earlier sections describe earlier milestone states.
+
+
+### Large real-engine replica catch-up (2026-11-10)
+
+The isolated alpha quorum suite now stops a leader after its first acknowledged
+append, elects a replacement, and acknowledges another 5,001 appends while the
+old replica is offline. It verifies a durable applied-log gap greater than 4,096,
+reopens the stopped engine under a fresh storage epoch, and requires all three
+replicas to reach the same applied offset within 60 seconds. A subsequent write
+succeeds; every stored offset and record byte matches across replicas. After
+stopping two engines, the minority cannot acknowledge the next write and cannot
+advance its applied offset. The existing small-gap tests retain their 15-second
+catch-up deadline. Snapshots remain disabled, so the missing suffix must arrive
+through log replication and SQL application.
+
+All 11 unit/probe tests and 13 PostgreSQL integration tests pass, including the
+existing separate-PostgreSQL-process crash case. Clippy passes with warnings
+denied. Source hashes, storage identities, test and restart logs are retained in
+`tests/results/2026-11-10-alpha-large-quorum-catchup/`. This establishes a real
+engine/network catch-up case beyond the direct 5,001-entry reader test; it does
+not assert the engine requested the whole suffix in a single stream call.
+The large-gap case uses three databases and loopback engines on one physical
+host. Independent-host RF3, atomic snapshot installation, production transport
+and horizontal performance scaling remain pending; production pins and the
+frozen cloud benchmark artifacts are unchanged.

@@ -21,6 +21,16 @@ pub struct Store(pub Arc<Mutex<JournalStorage<Old>>>);
 #[derive(Clone)]
 pub struct Reader(pub Store);
 impl RaftLogReader<Next> for Reader {
+    async fn leader_bounded_stream<RB>(
+        &mut self,
+        leader: openraft_next::type_config::alias::LeaderIdOf<Next>,
+        range: RB,
+    ) -> impl Stream<Item = openraft_next::storage::LeaderBoundedStreamResult<Next>> + Send
+    where
+        RB: RangeBounds<u64> + Clone + std::fmt::Debug + Send,
+    {
+        super::alpha_replication::entries(self.0.clone(), leader, range)
+    }
     async fn try_get_log_entries<RB>(&mut self, range: RB) -> io::Result<Vec<EntryOf<Next>>>
     where
         RB: RangeBounds<u64> + Clone + std::fmt::Debug + Send,

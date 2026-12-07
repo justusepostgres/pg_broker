@@ -1,0 +1,21 @@
+{
+  "variants": [
+    {
+      "variant": "cached",
+      "invocation": "1fb680b1cd0f4b53ab8da671f16d7ee8",
+      "tests": 8,
+      "repeated_after_restart": 5,
+      "library_sha256": "54980f7a3ceab591e9bfd3eda0c040b6fc26bb6e20096237d341192c8272fa3f",
+      "durability": "on|on|on|fdatasync"
+    },
+    {
+      "variant": "uncached",
+      "invocation": "d706c116b23448f5b5ff6c6ef4a91937",
+      "tests": 8,
+      "repeated_after_restart": 5,
+      "library_sha256": "6cb0bce459ca32035f45105e6d974df2574258696088a51307ec5634c2ddc7d3",
+      "durability": "on|on|on|fdatasync"
+    }
+  ],
+  "scope": "Eight distinct correctness cases per variant, five repeated after restart; not performance evidence"
+}

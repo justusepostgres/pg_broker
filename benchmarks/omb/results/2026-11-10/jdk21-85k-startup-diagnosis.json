@@ -1,0 +1,539 @@
+{
+  "scope": "Read-only startup diagnosis across all three matched trials and both systems. Full 15-minute results remain authoritative; no windows excluded. Log values are rounded. These observations do not identify the cause.",
+  "trials": [
+    {
+      "trial": 1,
+      "system": "kafka",
+      "source": "jdk21-85k-1/kafka.json.log",
+      "source_sha256": "b436a282ab16ee1c1f6361217196487337e03055659c1c55909a33a4faa8a9e1",
+      "warmup_windows": [
+        {
+          "time": "17:34:40.644",
+          "publish_msg_s": 84573.7,
+          "publish_avg_ms": 106.2,
+          "scheduling_delay_avg_us": 29124.3
+        },
+        {
+          "time": "17:34:50.764",
+          "publish_msg_s": 84814.6,
+          "publish_avg_ms": 6.3,
+          "scheduling_delay_avg_us": 93.1
+        },
+        {
+          "time": "17:35:00.834",
+          "publish_msg_s": 85261.5,
+          "publish_avg_ms": 17.1,
+          "scheduling_delay_avg_us": 73.5
+        },
+        {
+          "time": "17:35:10.892",
+          "publish_msg_s": 84990.2,
+          "publish_avg_ms": 9.8,
+          "scheduling_delay_avg_us": 58.2
+        },
+        {
+          "time": "17:35:20.946",
+          "publish_msg_s": 85010.3,
+          "publish_avg_ms": 12.6,
+          "scheduling_delay_avg_us": 54.7
+        },
+        {
+          "time": "17:35:31.009",
+          "publish_msg_s": 84892.5,
+          "publish_avg_ms": 2.9,
+          "scheduling_delay_avg_us": 49.9
+        }
+      ],
+      "first_seven_measured_windows": [
+        {
+          "time": "17:35:41.487",
+          "publish_msg_s": 87703.5,
+          "publish_avg_ms": 8.2,
+          "scheduling_delay_avg_us": 58.8
+        },
+        {
+          "time": "17:35:51.545",
+          "publish_msg_s": 85556.2,
+          "publish_avg_ms": 34.1,
+          "scheduling_delay_avg_us": 3737.3
+        },
+        {
+          "time": "17:36:01.619",
+          "publish_msg_s": 84919.0,
+          "publish_avg_ms": 14.3,
+          "scheduling_delay_avg_us": 56.4
+        },
+        {
+          "time": "17:36:11.676",
+          "publish_msg_s": 85073.4,
+          "publish_avg_ms": 6.2,
+          "scheduling_delay_avg_us": 47.1
+        },
+        {
+          "time": "17:36:21.726",
+          "publish_msg_s": 85006.1,
+          "publish_avg_ms": 17.7,
+          "scheduling_delay_avg_us": 56.6
+        },
+        {
+          "time": "17:36:31.783",
+          "publish_msg_s": 84981.3,
+          "publish_avg_ms": 5.0,
+          "scheduling_delay_avg_us": 56.4
+        },
+        {
+          "time": "17:36:41.825",
+          "publish_msg_s": 84529.7,
+          "publish_avg_ms": 10.4,
+          "scheduling_delay_avg_us": 54.9
+        }
+      ],
+      "all_measured_windows": 90
+    },
+    {
+      "trial": 1,
+      "system": "broker",
+      "source": "jdk21-85k-1/broker.json.log",
+      "source_sha256": "5b470b4a791dabb3b4e3fa65d55db282d710e65a8f4cd2befc8032ced02f4c30",
+      "warmup_windows": [
+        {
+          "time": "17:51:27.081",
+          "publish_msg_s": 81365.9,
+          "publish_avg_ms": 365.3,
+          "scheduling_delay_avg_us": 79961.9
+        },
+        {
+          "time": "17:51:37.172",
+          "publish_msg_s": 88100.2,
+          "publish_avg_ms": 157.5,
+          "scheduling_delay_avg_us": 1593.6
+        },
+        {
+          "time": "17:51:47.246",
+          "publish_msg_s": 84964.9,
+          "publish_avg_ms": 20.1,
+          "scheduling_delay_avg_us": 97.6
+        },
+        {
+          "time": "17:51:57.308",
+          "publish_msg_s": 85030.4,
+          "publish_avg_ms": 19.5,
+          "scheduling_delay_avg_us": 67.8
+        },
+        {
+          "time": "17:52:07.382",
+          "publish_msg_s": 84765.8,
+          "publish_avg_ms": 14.6,
+          "scheduling_delay_avg_us": 63.6
+        },
+        {
+          "time": "17:52:17.441",
+          "publish_msg_s": 83908.4,
+          "publish_avg_ms": 51.6,
+          "scheduling_delay_avg_us": 603.2
+        }
+      ],
+      "first_seven_measured_windows": [
+        {
+          "time": "17:52:28.070",
+          "publish_msg_s": 89617.2,
+          "publish_avg_ms": 110.7,
+          "scheduling_delay_avg_us": 294.7
+        },
+        {
+          "time": "17:52:38.174",
+          "publish_msg_s": 85622.1,
+          "publish_avg_ms": 16.1,
+          "scheduling_delay_avg_us": 62.8
+        },
+        {
+          "time": "17:52:48.227",
+          "publish_msg_s": 85377.3,
+          "publish_avg_ms": 13.3,
+          "scheduling_delay_avg_us": 56.7
+        },
+        {
+          "time": "17:52:58.274",
+          "publish_msg_s": 84961.2,
+          "publish_avg_ms": 21.2,
+          "scheduling_delay_avg_us": 53.5
+        },
+        {
+          "time": "17:53:08.320",
+          "publish_msg_s": 85016.5,
+          "publish_avg_ms": 16.1,
+          "scheduling_delay_avg_us": 55.9
+        },
+        {
+          "time": "17:53:18.371",
+          "publish_msg_s": 84975.4,
+          "publish_avg_ms": 15.2,
+          "scheduling_delay_avg_us": 53.2
+        },
+        {
+          "time": "17:53:28.414",
+          "publish_msg_s": 85013.3,
+          "publish_avg_ms": 19.4,
+          "scheduling_delay_avg_us": 58.1
+        }
+      ],
+      "all_measured_windows": 90
+    },
+    {
+      "trial": 2,
+      "system": "kafka",
+      "source": "jdk21-85k-2/kafka.json.log",
+      "source_sha256": "23089deb7c7e53e3d09a15f77a05c6e3719ec1b9e1c145b7c4d27f851696b259",
+      "warmup_windows": [
+        {
+          "time": "19:04:33.609",
+          "publish_msg_s": 84251.6,
+          "publish_avg_ms": 118.7,
+          "scheduling_delay_avg_us": 41895.5
+        },
+        {
+          "time": "19:04:43.792",
+          "publish_msg_s": 85132.8,
+          "publish_avg_ms": 12.4,
+          "scheduling_delay_avg_us": 111.5
+        },
+        {
+          "time": "19:04:53.846",
+          "publish_msg_s": 85280.4,
+          "publish_avg_ms": 3.7,
+          "scheduling_delay_avg_us": 69.4
+        },
+        {
+          "time": "19:05:03.892",
+          "publish_msg_s": 84986.3,
+          "publish_avg_ms": 5.8,
+          "scheduling_delay_avg_us": 74.9
+        },
+        {
+          "time": "19:05:13.942",
+          "publish_msg_s": 84994.5,
+          "publish_avg_ms": 8.6,
+          "scheduling_delay_avg_us": 51.1
+        },
+        {
+          "time": "19:05:23.998",
+          "publish_msg_s": 84991.8,
+          "publish_avg_ms": 13.3,
+          "scheduling_delay_avg_us": 52.6
+        }
+      ],
+      "first_seven_measured_windows": [
+        {
+          "time": "19:05:34.432",
+          "publish_msg_s": 88159.0,
+          "publish_avg_ms": 6.2,
+          "scheduling_delay_avg_us": 53.7
+        },
+        {
+          "time": "19:05:44.485",
+          "publish_msg_s": 85082.9,
+          "publish_avg_ms": 21.4,
+          "scheduling_delay_avg_us": 54.2
+        },
+        {
+          "time": "19:05:54.555",
+          "publish_msg_s": 84918.6,
+          "publish_avg_ms": 12.0,
+          "scheduling_delay_avg_us": 55.2
+        },
+        {
+          "time": "19:06:04.613",
+          "publish_msg_s": 85085.1,
+          "publish_avg_ms": 33.4,
+          "scheduling_delay_avg_us": 466.6
+        },
+        {
+          "time": "19:06:14.663",
+          "publish_msg_s": 84587.2,
+          "publish_avg_ms": 7.0,
+          "scheduling_delay_avg_us": 55.7
+        },
+        {
+          "time": "19:06:24.712",
+          "publish_msg_s": 85408.7,
+          "publish_avg_ms": 9.3,
+          "scheduling_delay_avg_us": 56.2
+        },
+        {
+          "time": "19:06:34.765",
+          "publish_msg_s": 84985.9,
+          "publish_avg_ms": 11.7,
+          "scheduling_delay_avg_us": 55.8
+        }
+      ],
+      "all_measured_windows": 90
+    },
+    {
+      "trial": 2,
+      "system": "broker",
+      "source": "jdk21-85k-2/broker.json.log",
+      "source_sha256": "617944771bc661aa9de72fbe5e4ca47501619a026b691f4c88675c46ef470001",
+      "warmup_windows": [
+        {
+          "time": "18:47:44.000",
+          "publish_msg_s": 80336.2,
+          "publish_avg_ms": 375.4,
+          "scheduling_delay_avg_us": 166377.9
+        },
+        {
+          "time": "18:47:54.124",
+          "publish_msg_s": 85393.9,
+          "publish_avg_ms": 378.3,
+          "scheduling_delay_avg_us": 130386.2
+        },
+        {
+          "time": "18:48:04.254",
+          "publish_msg_s": 86440.1,
+          "publish_avg_ms": 232.2,
+          "scheduling_delay_avg_us": 6441.5
+        },
+        {
+          "time": "18:48:14.328",
+          "publish_msg_s": 87347.5,
+          "publish_avg_ms": 50.7,
+          "scheduling_delay_avg_us": 75.3
+        },
+        {
+          "time": "18:48:24.389",
+          "publish_msg_s": 84913.8,
+          "publish_avg_ms": 20.4,
+          "scheduling_delay_avg_us": 57.8
+        },
+        {
+          "time": "18:48:34.430",
+          "publish_msg_s": 85154.8,
+          "publish_avg_ms": 19.3,
+          "scheduling_delay_avg_us": 93.8
+        }
+      ],
+      "first_seven_measured_windows": [
+        {
+          "time": "18:48:44.835",
+          "publish_msg_s": 87735.6,
+          "publish_avg_ms": 18.3,
+          "scheduling_delay_avg_us": 74.8
+        },
+        {
+          "time": "18:48:54.904",
+          "publish_msg_s": 85029.6,
+          "publish_avg_ms": 24.6,
+          "scheduling_delay_avg_us": 71.2
+        },
+        {
+          "time": "18:49:04.977",
+          "publish_msg_s": 84773.5,
+          "publish_avg_ms": 13.4,
+          "scheduling_delay_avg_us": 48.3
+        },
+        {
+          "time": "18:49:15.031",
+          "publish_msg_s": 85276.9,
+          "publish_avg_ms": 21.7,
+          "scheduling_delay_avg_us": 56.4
+        },
+        {
+          "time": "18:49:25.080",
+          "publish_msg_s": 85000.5,
+          "publish_avg_ms": 17.8,
+          "scheduling_delay_avg_us": 55.7
+        },
+        {
+          "time": "18:49:35.124",
+          "publish_msg_s": 85022.6,
+          "publish_avg_ms": 16.8,
+          "scheduling_delay_avg_us": 61.1
+        },
+        {
+          "time": "18:49:45.163",
+          "publish_msg_s": 85050.4,
+          "publish_avg_ms": 22.2,
+          "scheduling_delay_avg_us": 56.7
+        }
+      ],
+      "all_measured_windows": 90
+    },
+    {
+      "trial": 3,
+      "system": "kafka",
+      "source": "jdk21-85k-3/kafka.json.log",
+      "source_sha256": "eba7f1a8ac11024e645d98982c231ecd8b3e75b4bb1538500a81c18dc3ce3b93",
+      "warmup_windows": [
+        {
+          "time": "19:40:52.859",
+          "publish_msg_s": 84682.1,
+          "publish_avg_ms": 113.1,
+          "scheduling_delay_avg_us": 24811.5
+        },
+        {
+          "time": "19:41:02.947",
+          "publish_msg_s": 84989.4,
+          "publish_avg_ms": 4.7,
+          "scheduling_delay_avg_us": 87.4
+        },
+        {
+          "time": "19:41:13.006",
+          "publish_msg_s": 84952.4,
+          "publish_avg_ms": 26.8,
+          "scheduling_delay_avg_us": 87.1
+        },
+        {
+          "time": "19:41:23.071",
+          "publish_msg_s": 85038.8,
+          "publish_avg_ms": 11.4,
+          "scheduling_delay_avg_us": 55.2
+        },
+        {
+          "time": "19:41:33.125",
+          "publish_msg_s": 84995.6,
+          "publish_avg_ms": 11.0,
+          "scheduling_delay_avg_us": 60.2
+        },
+        {
+          "time": "19:41:43.182",
+          "publish_msg_s": 85022.4,
+          "publish_avg_ms": 12.0,
+          "scheduling_delay_avg_us": 56.9
+        }
+      ],
+      "first_seven_measured_windows": [
+        {
+          "time": "19:41:53.605",
+          "publish_msg_s": 87581.1,
+          "publish_avg_ms": 3.7,
+          "scheduling_delay_avg_us": 59.1
+        },
+        {
+          "time": "19:42:03.654",
+          "publish_msg_s": 85381.3,
+          "publish_avg_ms": 58.0,
+          "scheduling_delay_avg_us": 13463.9
+        },
+        {
+          "time": "19:42:13.713",
+          "publish_msg_s": 84977.0,
+          "publish_avg_ms": 7.9,
+          "scheduling_delay_avg_us": 63.7
+        },
+        {
+          "time": "19:42:23.762",
+          "publish_msg_s": 84965.7,
+          "publish_avg_ms": 16.2,
+          "scheduling_delay_avg_us": 68.0
+        },
+        {
+          "time": "19:42:33.817",
+          "publish_msg_s": 85007.2,
+          "publish_avg_ms": 11.3,
+          "scheduling_delay_avg_us": 52.0
+        },
+        {
+          "time": "19:42:43.884",
+          "publish_msg_s": 83750.8,
+          "publish_avg_ms": 3.4,
+          "scheduling_delay_avg_us": 81.6
+        },
+        {
+          "time": "19:42:53.934",
+          "publish_msg_s": 86263.4,
+          "publish_avg_ms": 14.0,
+          "scheduling_delay_avg_us": 54.5
+        }
+      ],
+      "all_measured_windows": 90
+    },
+    {
+      "trial": 3,
+      "system": "broker",
+      "source": "jdk21-85k-3/broker.json.log",
+      "source_sha256": "614f1fa5aba5b2a72b11f80c46a5f7d451499babaff309a56bd5f59fe699ba10",
+      "warmup_windows": [
+        {
+          "time": "19:57:45.622",
+          "publish_msg_s": 75813.8,
+          "publish_avg_ms": 399.7,
+          "scheduling_delay_avg_us": 455282.1
+        },
+        {
+          "time": "19:57:55.719",
+          "publish_msg_s": 80702.0,
+          "publish_avg_ms": 400.6,
+          "scheduling_delay_avg_us": 933923.4
+        },
+        {
+          "time": "19:58:05.805",
+          "publish_msg_s": 83763.7,
+          "publish_avg_ms": 385.9,
+          "scheduling_delay_avg_us": 1269908.1
+        },
+        {
+          "time": "19:58:15.884",
+          "publish_msg_s": 83936.7,
+          "publish_avg_ms": 385.7,
+          "scheduling_delay_avg_us": 1336400.2
+        },
+        {
+          "time": "19:58:25.988",
+          "publish_msg_s": 86734.1,
+          "publish_avg_ms": 372.5,
+          "scheduling_delay_avg_us": 1338194.2
+        },
+        {
+          "time": "19:58:36.087",
+          "publish_msg_s": 86560.5,
+          "publish_avg_ms": 370.9,
+          "scheduling_delay_avg_us": 1045335.5
+        }
+      ],
+      "first_seven_measured_windows": [
+        {
+          "time": "19:58:46.681",
+          "publish_msg_s": 84102.4,
+          "publish_avg_ms": 401.6,
+          "scheduling_delay_avg_us": 1383366.0
+        },
+        {
+          "time": "19:58:56.777",
+          "publish_msg_s": 87325.2,
+          "publish_avg_ms": 373.1,
+          "scheduling_delay_avg_us": 1616703.7
+        },
+        {
+          "time": "19:59:06.866",
+          "publish_msg_s": 87438.7,
+          "publish_avg_ms": 369.1,
+          "scheduling_delay_avg_us": 1241599.2
+        },
+        {
+          "time": "19:59:17.016",
+          "publish_msg_s": 87945.0,
+          "publish_avg_ms": 365.7,
+          "scheduling_delay_avg_us": 891164.6
+        },
+        {
+          "time": "19:59:27.127",
+          "publish_msg_s": 89587.3,
+          "publish_avg_ms": 363.1,
+          "scheduling_delay_avg_us": 498860.9
+        },
+        {
+          "time": "19:59:37.221",
+          "publish_msg_s": 89426.4,
+          "publish_avg_ms": 297.3,
+          "scheduling_delay_avg_us": 76664.6
+        },
+        {
+          "time": "19:59:47.308",
+          "publish_msg_s": 85371.0,
+          "publish_avg_ms": 37.7,
+          "scheduling_delay_avg_us": 74.2
+        }
+      ],
+      "all_measured_windows": 90
+    }
+  ]
+}

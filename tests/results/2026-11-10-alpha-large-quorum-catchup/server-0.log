@@ -1,0 +1,31 @@
+2026-11-10 22:35:57.053 +04 [73836] LOG:  starting PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit
+2026-11-10 22:35:57.053 +04 [73836] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+2026-11-10 22:35:57.054 +04 [73836] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55433"
+2026-11-10 22:35:57.056 +04 [73839] LOG:  database system was shut down at 2026-11-10 22:35:56 +04
+2026-11-10 22:35:57.058 +04 [73836] LOG:  database system is ready to accept connections
+2026-11-10 22:36:08.345 +04 [74023] ERROR:  Replica offset diverged
+2026-11-10 22:36:08.345 +04 [74023] CONTEXT:  PL/pgSQL function raft_partition_apply_inner(text,bigint,jsonb) line 75 at RAISE
+	PL/pgSQL function public.broker_raft_partition_apply(text,bigint,jsonb) line 7 at assignment
+2026-11-10 22:36:08.345 +04 [74023] STATEMENT:  SELECT public.broker_raft_partition_apply($1,$2,$3)
+2026-11-10 22:36:08.345 +04 [74023] LOG:  could not receive data from client: Connection reset by peer
+2026-11-10 22:36:08.577 +04 [74026] LOG:  could not receive data from client: Connection reset by peer
+2026-11-10 22:36:13.543 +04 [74032] ERROR:  Raft log writer fenced
+2026-11-10 22:36:13.543 +04 [74032] CONTEXT:  PL/pgSQL function public.broker_raft_log(text,bigint,text,jsonb) line 9 at RAISE
+2026-11-10 22:36:13.543 +04 [74032] STATEMENT:  SELECT public.broker_raft_log($1,$2,$3,$4)
+2026-11-10 22:36:13.543 +04 [74032] LOG:  could not receive data from client: Connection reset by peer
+2026-11-10 22:36:50.151 +04 [73837] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:50.203 +04 [73837] LOG:  checkpoint complete: wrote 1098 buffers (53.6%); 0 WAL file(s) added, 0 removed, 4 recycled; write=0.007 s, sync=0.044 s, total=0.053 s; sync files=853, longest=0.002 s, average=0.001 s; distance=63947 kB, estimate=63947 kB; lsn=0/538D6E8, redo lsn=0/538D690
+2026-11-10 22:36:50.228 +04 [73837] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:50.229 +04 [73837] LOG:  checkpoint complete: wrote 2 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=1 kB, estimate=57552 kB; lsn=0/538DCC0, redo lsn=0/538DC68
+2026-11-10 22:36:50.254 +04 [73837] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:50.255 +04 [73837] LOG:  checkpoint complete: wrote 2 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=1 kB, estimate=51797 kB; lsn=0/538E2B0, redo lsn=0/538E258
+2026-11-10 22:36:52.148 +04 [74406] LOG:  could not receive data from client: Connection reset by peer
+2026-11-10 22:36:52.148 +04 [74406] LOG:  unexpected EOF on client connection with an open transaction
+2026-11-10 22:36:54.361 +04 [73837] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:54.414 +04 [73837] LOG:  checkpoint complete: wrote 897 buffers (43.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.034 s, sync=0.019 s, total=0.053 s; sync files=720, longest=0.001 s, average=0.001 s; distance=14563 kB, estimate=48074 kB; lsn=0/61C6F18, redo lsn=0/61C6EC0
+2026-11-10 22:36:54.437 +04 [73837] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:54.438 +04 [73837] LOG:  checkpoint complete: wrote 2 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=2, longest=0.001 s, average=0.001 s; distance=1 kB, estimate=43266 kB; lsn=0/61C76B0, redo lsn=0/61C7658
+2026-11-10 22:36:54.459 +04 [73837] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:54.459 +04 [73837] LOG:  checkpoint complete: wrote 2 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=1 kB, estimate=38940 kB; lsn=0/61C7E48, redo lsn=0/61C7DF0
+2026-11-10 22:36:54.832 +04 [73836] LOG:  received immediate shutdown request
+2026-11-10 22:36:54.834 +04 [73836] LOG:  database system is shut down

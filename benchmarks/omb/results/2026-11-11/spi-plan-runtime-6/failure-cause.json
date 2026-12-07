@@ -1,0 +1,6 @@
+{
+  "tests_passed": 7,
+  "tests_failed": 1,
+  "cause": "Test-only HBA rule allowed postgres but excluded the dynamically created restricted role needed by permission tests",
+  "correction": "Allow test roles from the same Docker host bridge source; published database port remains loopback-only"
+}

@@ -1,0 +1,21 @@
+{
+  "utc": "2026-11-10T17:58:32.109302+00:00",
+  "feature": "spi-plan-cache",
+  "enabled_by_default": false,
+  "sql7_tests": 54,
+  "sql18_focused_tests": 8,
+  "clippy": "passed with warnings denied",
+  "default_build": "passed",
+  "source_sha256": {
+    "crates/extension/src/lib.rs": "9fcf6fe039258f41d6096dbfc69d466a6fda1fd2fd3f479831276dd91016987d",
+    "crates/extension/src/append_plan.rs": "d620f98be1e41a729c1b7e0d8c9bb3d71a6d666cec2db50194a4238daa851873",
+    "crates/extension/Cargo.toml": "fbecbca7c84d9cea057211dfdff6054ac8fd3e71de8f1d48c93a646b3ddfd314",
+    "tests/test_spi_plan_cache.py": "87452a4f9d15f0ab6774299bff5d7d5780094cef8042eb83267fe88c2dc31aae",
+    "Cargo.lock": "eea48641c046df91e0d6126eb222ec301cddb834ed5d0191e805607f5468faa6"
+  },
+  "binary_sha256": {
+    "default": "868245e8def9497b75c34f946a39b71fc07c5f73eb138aea14b745eed98fb58a",
+    "cache": "7942c18afeb4f7c7173326f0993336078b82099a350e0e89d057502e7dc25fa7"
+  },
+  "scope": "Local functional validation and append-call timing only. Not cloud deployed or Kafka performance acceptance."
+}

@@ -1,0 +1,220 @@
+EEEEEEEE                                                                 [100%]
+==================================== ERRORS ====================================
+__ ERROR at setup of test_cached_plan_survives_commit_rollback_and_helper_ddl __
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+_________ ERROR at setup of test_cached_plan_supports_trigger_reentry __________
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+_ ERROR at setup of test_binary_append_validates_whole_record_set_and_rolls_back _
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+_______ ERROR at setup of test_binary_append_grant_and_gateway_fallback ________
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+_____ ERROR at setup of test_binary_multibatch_database_failure_is_atomic ______
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+_ ERROR at setup of test_produce_batch_database_failure_rolls_back_every_partition _
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+_ ERROR at setup of test_produce_batch_uses_one_transaction_and_canonical_lock_order _
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+____ ERROR at setup of test_settings_precede_cold_and_cached_append_queries ____
+
+    @pytest.fixture(scope='session')
+    def gateway():
+        g = Gateway()
+        try:
+>           g.start()
+
+tests/conftest.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <conftest.Gateway object at 0x106cf6ad0>
+
+    def start(self):
+        startup_seconds = float(os.getenv('PG_BROKER_TEST_GATEWAY_START_TIMEOUT_SECONDS', '5'))
+        if not 0 < startup_seconds <= 60:
+            raise ValueError('test gateway startup timeout must be in (0, 60] seconds')
+        env = dict(os.environ, DATABASE_URL=self.dsn, LISTEN_ADDR=f'127.0.0.1:{self.port}', ADVERTISED_PORT=str(self.port))
+        self.process = subprocess.Popen([str(ROOT / 'target/debug/pg-broker-gateway')], env=env, stdout=self.log, stderr=self.log)
+        deadline = time.monotonic() + startup_seconds
+        while time.monotonic() < deadline:
+            if self.process.poll() is not None:
+>               raise RuntimeError('gateway failed; see .dev/test-gateway.log')
+E               RuntimeError: gateway failed; see .dev/test-gateway.log
+
+tests/conftest.py:25: RuntimeError
+=========================== short test summary info ============================
+ERROR tests/test_spi_plan_cache.py::test_cached_plan_survives_commit_rollback_and_helper_ddl
+ERROR tests/test_spi_plan_cache.py::test_cached_plan_supports_trigger_reentry
+ERROR tests/test_binary_append.py::test_binary_append_validates_whole_record_set_and_rolls_back
+ERROR tests/test_binary_append.py::test_binary_append_grant_and_gateway_fallback
+ERROR tests/test_binary_append.py::test_binary_multibatch_database_failure_is_atomic
+ERROR tests/test_wire.py::test_produce_batch_database_failure_rolls_back_every_partition
+ERROR tests/test_wire.py::test_produce_batch_uses_one_transaction_and_canonical_lock_order
+ERROR tests/test_transaction_settings.py::test_settings_precede_cold_and_cached_append_queries
+8 errors in 3.26s

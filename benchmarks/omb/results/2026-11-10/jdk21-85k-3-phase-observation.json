@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-11-10T19:58:07.219396+00:00",
+  "pair_invocation": "b765fa4355294a9dac37c77e34143578",
+  "kafka_invocation": "c83eb7a3e97649869a24789e0d9462d7",
+  "kafka_service": {
+    "MainPID": 0,
+    "Result": "success",
+    "ExecMainStatus": 0
+  },
+  "kafka_partial_summary": {
+    "samples": 90,
+    "publish_mean": 85030.78674073784,
+    "publish_error_max": 0,
+    "e2e_p99_ms": 234
+  },
+  "broker_invocation": "d5ef7176342d4afda4839773553cb2bd",
+  "broker_pid": 232743,
+  "scope": "Read-only phase observation; full timing, environment, restart and paired verification pending",
+  "broker_early_window_observation": {
+    "observed_utc": "2026-11-10T20:03:20.313022+00:00",
+    "source": "/home/ubuntu/results/omb-client-018-jdk21-85k-3-broker/result.json.log",
+    "measurement_start": "19:58:36.579 UTC",
+    "first_six_publish_delay_avg_us": [
+      1383366.0,
+      1616703.7,
+      1241599.2,
+      891164.6,
+      498860.9,
+      76664.6
+    ],
+    "seventh_publish_delay_avg_us": 74.2,
+    "first_six_publish_latency_avg_ms": [
+      401.6,
+      373.1,
+      369.1,
+      365.7,
+      363.1,
+      297.3
+    ],
+    "scope": "Partial read-only log observation; cause unknown. Do not omit early windows or infer full-run acceptance from later stabilization. Full pair remains pending."
+  }
+}

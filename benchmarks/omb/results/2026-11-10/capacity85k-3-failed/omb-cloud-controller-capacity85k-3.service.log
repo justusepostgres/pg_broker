@@ -1,0 +1,284 @@
+Nov 10 17:21:06 pg-broker-omb-verification-1 systemd[1]: Started omb-cloud-controller-capacity85k-3.service - /usr/bin/python3 -u /home/ubuntu/omb-cloud-controller/cloud-controller.py 018-capacity85k-3 --order kafka-first --rate 85k --runner-sha256 01d3cc225a10f017813f283b2c1518d29a00ba9750de746a918c4ee3bf5ba29a --volume-size-gib 1024 --candidate-pair --partition-guard-candidate --bulk-commit-binary /home/ubuntu/candidate-queryreset018/pg-broker-gateway --bulk-commit-sha256 9130352c6bdd0a78321ce4bbea5ea4badb9714f23222f2abfab86b433c6bf43e.
+Nov 10 17:21:06 pg-broker-omb-verification-1 sudo[407591]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/bin/docker ps -q
+Nov 10 17:21:06 pg-broker-omb-verification-1 sudo[407591]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:06 pg-broker-omb-verification-1 sudo[407591]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:07 pg-broker-omb-verification-1 python3[407606]: /home/ubuntu/pg-broker/benchmarks/omb/oci-pair.sh: OK
+Nov 10 17:21:07 pg-broker-omb-verification-1 python3[407606]: /home/ubuntu/candidate-queryreset018/pg-broker-gateway: OK
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407607]:   ubuntu : PWD=/ ; USER=root ; COMMAND=/usr/bin/systemd-run --unit=omb-cloud-pair-018-capacity85k-3.service --uid=ubuntu --property=RuntimeMaxSec=3600 --property=RemainAfterExit=yes --setenv=OMB_EXTERNAL_CLIENT=1 --setenv=OMB_SERVER_HOST=10.84.0.247 --setenv=OMB_DIAGNOSTIC_BROKER_ONLY=0 --setenv=OMB_DIAGNOSTIC_TIMING=0 --setenv=OMB_DIAGNOSTIC_COMMIT_DELAY_US=0 --setenv=OMB_SQL_VERSION=0.1.18 --setenv=OMB_CANDIDATE_PAIR=1 --setenv=OMB_KAFKA_FLUSH_POLICY=background --setenv=OMB_GATEWAY_PATH=/home/ubuntu/candidate-queryreset018/pg-broker-gateway --setenv=OMB_GATEWAY_SHA256=9130352c6bdd0a78321ce4bbea5ea4badb9714f23222f2abfab86b433c6bf43e /bin/bash /home/ubuntu/pg-broker/benchmarks/omb/oci-pair.sh 018-capacity85k-3 85k kafka-first off
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407607]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:07 pg-broker-omb-verification-1 python3[407608]: Running as unit: omb-cloud-pair-018-capacity85k-3.service; invocation ID: 66abc91e7ae9417392d02a95f1c0ddba
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407607]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]: {
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   "Result": "exit-code",
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   "ExecMainStatus": "1",
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   "LoadState": "loaded",
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   "ActiveState": "failed",
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   "SubState": "failed",
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]: }
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]: Traceback (most recent call last):
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:     main()
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[409114]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:21:18 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'start', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client', '--host', '10.84.0.134', '--key', '/home/ubuntu/omb-cloud-controller/client-key', '--known-hosts', '/home/ubuntu/omb-cloud-controller/known-hosts', '--label', '018-capacity85k-3-kafka', '--rate', '85k', '--bootstrap', '10.84.0.247:19092']' returned non-zero exit status 1.
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]: {
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   "Result": "exit-code",
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   "ExecMainStatus": "1",
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   "LoadState": "loaded",
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   "ActiveState": "failed",
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   "SubState": "failed",
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]: }
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]: Traceback (most recent call last):
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:     main()
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[409139]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:21:28 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]: {
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   "Result": "exit-code",
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   "ExecMainStatus": "1",
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   "LoadState": "loaded",
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   "ActiveState": "failed",
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   "SubState": "failed",
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]: }
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]: Traceback (most recent call last):
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:     main()
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[409158]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:21:39 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]: {
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   "Result": "exit-code",
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   "ExecMainStatus": "1",
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   "LoadState": "loaded",
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   "ActiveState": "failed",
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   "SubState": "failed",
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]: }
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]: Traceback (most recent call last):
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:     main()
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:21:49 pg-broker-omb-verification-1 python3[409171]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:21:50 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]: {
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   "Result": "exit-code",
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   "ExecMainStatus": "1",
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   "LoadState": "loaded",
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   "ActiveState": "failed",
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   "SubState": "failed",
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]: }
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]: Traceback (most recent call last):
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:     main()
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[409252]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:22:00 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]: {
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   "Result": "exit-code",
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   "ExecMainStatus": "1",
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   "LoadState": "loaded",
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   "ActiveState": "failed",
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   "SubState": "failed",
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]: }
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]: Traceback (most recent call last):
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:     main()
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[409268]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:22:11 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]: {
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   "Result": "exit-code",
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   "ExecMainStatus": "1",
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   "LoadState": "loaded",
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   "ActiveState": "failed",
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   "SubState": "failed",
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]: }
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]: Traceback (most recent call last):
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:     main()
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[409279]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:22:21 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]: {
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   "Result": "exit-code",
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   "ExecMainStatus": "1",
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   "LoadState": "loaded",
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   "ActiveState": "failed",
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   "SubState": "failed",
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]: }
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]: Traceback (most recent call last):
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:     main()
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[409351]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:22:32 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]: {
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   "Result": "exit-code",
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   "ExecMainStatus": "1",
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   "LoadState": "loaded",
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   "ActiveState": "failed",
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   "SubState": "failed",
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]: }
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]: Traceback (most recent call last):
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:     main()
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[409367]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:22:42 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]: {
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   "Result": "exit-code",
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   "ExecMainStatus": "1",
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   "LoadState": "loaded",
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   "ActiveState": "failed",
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   "SubState": "failed",
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]: }
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]: Traceback (most recent call last):
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:     main()
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[409376]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:22:53 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]: {
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   "Result": "exit-code",
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   "ExecMainStatus": "1",
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   "LoadState": "loaded",
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   "ActiveState": "failed",
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   "SubState": "failed",
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]: }
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]: Traceback (most recent call last):
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:     main()
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[409385]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:23:03 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]: {
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   "Result": "exit-code",
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   "ExecMainStatus": "1",
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   "LoadState": "loaded",
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   "ActiveState": "failed",
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   "SubState": "failed",
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]: }
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]: Traceback (most recent call last):
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:     main()
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[409395]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:23:14 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]: {
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   "Result": "exit-code",
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   "ExecMainStatus": "1",
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   "LoadState": "loaded",
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   "ActiveState": "failed",
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   "SubState": "failed",
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]: }
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]: Traceback (most recent call last):
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:     main()
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[409404]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:23:24 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]: {
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   "Result": "exit-code",
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   "ExecMainStatus": "1",
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   "LoadState": "loaded",
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   "ActiveState": "failed",
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   "SubState": "failed",
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]: }
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]: Traceback (most recent call last):
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:     main()
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[409413]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:23:35 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]: {
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   "Result": "exit-code",
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   "ExecMainStatus": "1",
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   "LoadState": "loaded",
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   "ActiveState": "failed",
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   "SubState": "failed",
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]: }
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]: Traceback (most recent call last):
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:     main()
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:23:45 pg-broker-omb-verification-1 python3[409422]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:23:46 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]: {
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   "Result": "exit-code",
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   "ExecMainStatus": "1",
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   "LoadState": "loaded",
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   "ActiveState": "failed",
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   "SubState": "failed",
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]: }
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]: Traceback (most recent call last):
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:     main()
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[409432]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:23:56 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]: {
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   "Result": "exit-code",
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   "ExecMainStatus": "1",
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   "LoadState": "loaded",
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   "ActiveState": "failed",
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   "SubState": "failed",
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]: }
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]: Traceback (most recent call last):
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:     main()
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[409441]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:24:06 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]: {
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   "Result": "exit-code",
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   "ExecMainStatus": "1",
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   "LoadState": "loaded",
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   "ActiveState": "failed",
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   "SubState": "failed",
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]: }
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]: Traceback (most recent call last):
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 113, in <module>
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:     main()
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:   File "/home/ubuntu/omb-cloud-controller/remote_client.py", line 106, in main
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]:     raise RuntimeError('client run failed; retained service and workload evidence')
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[409525]: RuntimeError: client run failed; retained service and workload evidence
+Nov 10 17:24:17 pg-broker-omb-verification-1 python3[407590]: Same-handle handoff retry: Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1.
+Nov 10 17:24:22 pg-broker-omb-verification-1 systemd[1]: Stopping omb-cloud-controller-capacity85k-3.service - /usr/bin/python3 -u /home/ubuntu/omb-cloud-controller/cloud-controller.py 018-capacity85k-3 --order kafka-first --rate 85k --runner-sha256 01d3cc225a10f017813f283b2c1518d29a00ba9750de746a918c4ee3bf5ba29a --volume-size-gib 1024 --candidate-pair --partition-guard-candidate --bulk-commit-binary /home/ubuntu/candidate-queryreset018/pg-broker-gateway --bulk-commit-sha256 9130352c6bdd0a78321ce4bbea5ea4badb9714f23222f2abfab86b433c6bf43e...
+Nov 10 17:24:22 pg-broker-omb-verification-1 systemd[1]: omb-cloud-controller-capacity85k-3.service: Deactivated successfully.
+Nov 10 17:24:22 pg-broker-omb-verification-1 systemd[1]: Stopped omb-cloud-controller-capacity85k-3.service - /usr/bin/python3 -u /home/ubuntu/omb-cloud-controller/cloud-controller.py 018-capacity85k-3 --order kafka-first --rate 85k --runner-sha256 01d3cc225a10f017813f283b2c1518d29a00ba9750de746a918c4ee3bf5ba29a --volume-size-gib 1024 --candidate-pair --partition-guard-candidate --bulk-commit-binary /home/ubuntu/candidate-queryreset018/pg-broker-gateway --bulk-commit-sha256 9130352c6bdd0a78321ce4bbea5ea4badb9714f23222f2abfab86b433c6bf43e.
+Nov 10 17:24:22 pg-broker-omb-verification-1 systemd[1]: omb-cloud-controller-capacity85k-3.service: Consumed 3.744s CPU time, 26.1M memory peak, 0B memory swap peak.

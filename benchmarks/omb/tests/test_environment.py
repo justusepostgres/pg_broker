@@ -68,6 +68,31 @@ class EnvironmentTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unreviewed SQL'):
             verify(self.root,expected_sql_version='0.1.18',expected_gateway_sha256='a'*64)
 
+    def test_extension_candidate_requires_explicit_digest_and_restart_evidence(self):
+        self.candidate_evidence()
+        options=dict(expected_sql_version='0.1.18',expected_gateway_sha256='a'*64)
+        (self.root/'append-plan-variant.txt').write_text('cached')
+        for name in ('extension-binary.txt','extension-after-restart.txt'):
+            (self.root/name).write_text('c'*64+'  /opt/pgsql/lib/pg_broker.so\n')
+        (self.root/'wal-settings-after-restart.txt').write_text('off|on|16MB|fdatasync|on|on|on')
+        with self.assertRaisesRegex(ValueError,'explicit reviewed extension digest'):
+            verify(self.root,**options)
+        report=fixture.module.compare([self.root],verify_environment=True,expected_extension_sha256='c'*64,**options)
+        self.assertFalse(report['at_least_three_trials'])
+        with self.assertRaisesRegex(ValueError,'environment verification'):
+            fixture.module.compare([self.root],expected_extension_sha256='c'*64)
+        for name,value,message in (
+            ('extension-binary.txt','d'*64,'extension digest'),
+            ('extension-after-restart.txt','d'*64,'extension digest'),
+            ('wal-settings-after-restart.txt','off|on|16MB|fdatasync|off|on|on','restart durability'),
+            ('append-plan-variant.txt','image','explicit SQL18 variant'),
+        ):
+            p=self.root/name; original=p.read_bytes()
+            try:
+                p.write_text(value)
+                with self.assertRaisesRegex(ValueError,message):verify(self.root,expected_extension_sha256='c'*64,**options)
+            finally:p.write_bytes(original)
+
     def test_valid_evidence_is_not_performance_acceptance(self):
         report = fixture.module.compare([self.root], verify_environment=True)
         self.assertEqual(report['end_to_end_p99_ratios'], [1.5])

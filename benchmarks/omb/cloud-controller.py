@@ -39,16 +39,24 @@ def local_server_ssh(state, args, **kwargs):
     return subprocess.run(args, timeout=120, **kwargs)
 
 
+APPEND_PLAN_LIBRARIES = {
+    'default': '6cb0bce459ca32035f45105e6d974df2574258696088a51307ec5634c2ddc7d3',
+    'cached': '54980f7a3ceab591e9bfd3eda0c040b6fc26bb6e20096237d341192c8272fa3f',
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('label')
     parser.add_argument('--order', choices=('broker-first', 'kafka-first'), default='broker-first')
-    parser.add_argument('--rate', choices=('75k', '85k', '100k', '110k'), default='75k')
+    parser.add_argument('--rate', choices=('75k', '85k', '90k', '95k', '100k', '110k'), default='75k')
     parser.add_argument('--runner-sha256', default=RUNNER_SHA)
     parser.add_argument('--volume-size-gib', type=int, default=640)
     parser.add_argument('--diagnostic-broker-only', action='store_true')
     parser.add_argument('--diagnostic-timing', action='store_true')
     parser.add_argument('--diagnostic-commit-delay-us', type=int, choices=(0,500), default=0)
+    parser.add_argument('--wal-sync-method', choices=('fdatasync','open_datasync'), default='fdatasync')
+    parser.add_argument('--append-plan-variant', choices=('image','default','cached'), default='image')
     parser.add_argument('--bulk-commit-binary')
     parser.add_argument('--bulk-commit-sha256')
     parser.add_argument('--partition-guard-candidate',action='store_true')
@@ -60,14 +68,16 @@ def main():
         parser.error('runner SHA-256 must be a lowercase 64-character digest')
     if args.volume_size_gib < 640:
         parser.error('volume must be at least 640 GiB for these workloads')
-    if args.rate in ('85k', '100k', '110k') and args.runner_sha256 == RUNNER_SHA:
-        parser.error('85k/100k/110k requires a reviewed runner supporting the selected rate, with its explicit digest')
-    if args.diagnostic_broker_only and (args.rate != '100k' or args.order != 'broker-first'):
-        parser.error('broker-only diagnosis requires 100k and broker-first')
+    if args.rate in ('85k', '90k', '95k', '100k', '110k') and args.runner_sha256 == RUNNER_SHA:
+        parser.error('85k/90k/95k/100k/110k requires a reviewed runner supporting the selected rate, with its explicit digest')
+    if args.diagnostic_broker_only and (args.rate not in ('85k', '90k', '95k', '100k') or args.order != 'broker-first'):
+        parser.error('broker-only diagnosis requires 85k/90k/95k/100k and broker-first')
     if args.diagnostic_timing and not args.diagnostic_broker_only:
         parser.error('timing requires broker-only diagnostic mode')
     if args.diagnostic_commit_delay_us and not args.diagnostic_timing:
         parser.error('commit-delay experiment requires diagnostic timing')
+    if args.wal_sync_method != 'fdatasync' and (not args.diagnostic_broker_only or not args.diagnostic_timing or args.diagnostic_commit_delay_us):
+        parser.error('WAL sync experiment requires timed broker-only diagnosis and default commit delay')
     candidate = args.bulk_commit_binary is not None or args.bulk_commit_sha256 is not None
     if args.candidate_pair and (not candidate or not args.partition_guard_candidate or args.diagnostic_broker_only or args.diagnostic_timing or args.diagnostic_commit_delay_us or args.runner_sha256 == RUNNER_SHA):
         parser.error('candidate pair requires SQL18, an explicit reviewed binary/runner, and no diagnostic instrumentation')
@@ -80,6 +90,10 @@ def main():
             parser.error('invalid candidate binary path')
         if not re.fullmatch(r'[a-f0-9]{64}', args.bulk_commit_sha256 or ''):
             parser.error('candidate requires explicit SHA-256')
+    if args.append_plan_variant != 'image':
+        plan_mode = args.candidate_pair or (args.diagnostic_broker_only and args.diagnostic_timing)
+        if not candidate or not args.partition_guard_candidate or not plan_mode or args.diagnostic_commit_delay_us or args.wal_sync_method != 'fdatasync':
+            parser.error('append plan variant requires timed SQL18 diagnosis or an explicit uninstrumented candidate pair, with default durability settings')
     binary = args.bulk_commit_binary if candidate else BINARY
     binary_sha = args.bulk_commit_sha256 if candidate else BINARY_SHA
     sql_version = ('0.1.18' if args.partition_guard_candidate else '0.1.17') if candidate else '0.1.7'
@@ -95,6 +109,8 @@ def main():
                  diagnostic_broker_only=args.diagnostic_broker_only,
                  diagnostic_timing=args.diagnostic_timing,
                  diagnostic_commit_delay_us=args.diagnostic_commit_delay_us,
+                 wal_sync_method=args.wal_sync_method,
+                 append_plan_variant=args.append_plan_variant,
                  scope=('Instrumented broker-only diagnosis; not acceptance' if args.diagnostic_broker_only else
                         'Cloud-hosted handoff; fixed RF1 measurement, not capacity or distributed acceptance'))
     def save(**fields):
@@ -107,7 +123,7 @@ def main():
         assert not pair.exists(), 'pair directory already exists'
         assert not command(['sudo','docker','ps','-q'], capture_output=True,text=True).stdout.strip()
         assert subprocess.run(['pgrep','-x','java'],capture_output=True).returncode == 1
-        minimum_free = 150 if args.rate == '110k' else (125 if args.rate in ('85k', '100k') else 95)
+        minimum_free = 150 if args.rate == '110k' else (125 if args.rate in ('85k', '90k', '95k', '100k') else 95)
         command(['bash','-c', 'exec 9>/home/ubuntu/omb-pair.lock; flock -n 9; '
                  'test "$(df --output=avail -BG /home/ubuntu | tail -1 | tr -dc 0-9)" '
                  f'-gt {minimum_free}'])
@@ -121,6 +137,8 @@ def main():
                  '--setenv=OMB_DIAGNOSTIC_BROKER_ONLY='+str(int(args.diagnostic_broker_only)),
                  '--setenv=OMB_DIAGNOSTIC_TIMING='+str(int(args.diagnostic_timing)),
                  '--setenv=OMB_DIAGNOSTIC_COMMIT_DELAY_US='+str(args.diagnostic_commit_delay_us),
+                 '--setenv=OMB_WAL_SYNC_METHOD='+args.wal_sync_method,
+                 '--setenv=OMB_APPEND_PLAN_VARIANT='+args.append_plan_variant,
                  '--setenv=OMB_SQL_VERSION='+sql_version,
                  '--setenv=OMB_CANDIDATE_PAIR='+str(int(args.candidate_pair)),
                  '--setenv=OMB_KAFKA_FLUSH_POLICY=background','--setenv=OMB_GATEWAY_PATH='+binary,
@@ -144,6 +162,13 @@ def main():
                 if (pair/(system+'-request.json')).exists():
                     try:
                         if handoff_client.advance(handoff_args,phase):break
+                    except handoff_client.TerminalClientFailure:
+                        # Stop only the same paired runner whose client is known
+                        # terminal. Observation failures never enter this branch.
+                        latest=service(unit)
+                        assert latest['InvocationID']==invocation,latest
+                        if latest['MainPID']!='0':command(['sudo','systemctl','stop',unit])
+                        raise
                     except subprocess.CalledProcessError as error:
                         # Durable handles in advance prevent a duplicate client launch.
                         save(phase='handoff-retry',system=system,last_error=str(error))
@@ -161,6 +186,11 @@ def main():
             if time.monotonic()>deadline:raise TimeoutError('Recovery observation expired; inspect original pair')
             time.sleep(10)
         assert (pair/'complete.txt').is_file()
+        if args.append_plan_variant != 'image':
+            expected_library=APPEND_PLAN_LIBRARIES[args.append_plan_variant]
+            for name in ('extension-binary.txt','extension-after-restart.txt'):
+                assert (pair/name).read_text().split()[0]==expected_library
+            assert (pair/'append-plan-variant.txt').read_text().strip()==args.append_plan_variant
         if args.diagnostic_broker_only:
             from summarize import summarize
             from measurement import verify_measurement
@@ -169,6 +199,9 @@ def main():
             assert json.loads((pair/'instrumentation.json').read_text())['acceptance_run'] is False
             sampling=json.loads((pair/'sampling-complete.json').read_text())
             assert sampling['samples'] > 0 and sampling['sample_errors'] == 0, sampling
+            expected_wal='off|on|16MB|'+args.wal_sync_method+'|on|on|on'
+            assert (pair/'wal-settings.txt').read_text().strip()==expected_wal
+            assert (pair/'wal-settings-after-restart.txt').read_text().strip()==expected_wal
             if args.diagnostic_timing:
                 for name in ('before','after'):
                     snapshot=json.loads((pair/f'diagnostic-stats-{name}.json').read_text())
@@ -183,8 +216,11 @@ def main():
             report=dict(result=summarize(pair/'broker.json'),measurement=timing,sampling=sampling,
                         scope='Instrumented broker-only diagnosis; not a matched acceptance comparison')
         else:
+            extension_contract = ({'expected_extension_sha256': APPEND_PLAN_LIBRARIES[args.append_plan_variant]}
+                                  if args.append_plan_variant != 'image' else {})
             report=compare([pair],verify_environment=True,expected_sql_version=sql_version,
-                           expected_gateway_sha256=binary_sha if args.candidate_pair else None)
+                           expected_gateway_sha256=binary_sha if args.candidate_pair else None,
+                           **extension_contract)
         (out/'comparison.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
         save(phase='complete',terminal_status=observed,results=str(pair))
     except BaseException as error:

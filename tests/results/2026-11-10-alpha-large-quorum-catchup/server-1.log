@@ -1,0 +1,14 @@
+2026-11-10 22:35:57.864 +04 [73863] LOG:  starting PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit
+2026-11-10 22:35:57.864 +04 [73863] LOG:  listening on IPv4 address "127.0.0.1", port 55434
+2026-11-10 22:35:57.865 +04 [73863] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55434"
+2026-11-10 22:35:57.867 +04 [73866] LOG:  database system was shut down at 2026-11-10 22:35:57 +04
+2026-11-10 22:35:57.869 +04 [73863] LOG:  database system is ready to accept connections
+2026-11-10 22:36:58.908 +04 [73864] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:58.917 +04 [73864] LOG:  checkpoint complete: wrote 177 buffers (8.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.006 s, total=0.010 s; sync files=137, longest=0.001 s, average=0.001 s; distance=5970 kB, estimate=5970 kB; lsn=0/1AEF1E8, redo lsn=0/1AEF190
+2026-11-10 22:37:02.402 +04 [73863] LOG:  received fast shutdown request
+2026-11-10 22:37:02.403 +04 [73863] LOG:  aborting any active transactions
+2026-11-10 22:37:02.404 +04 [73863] LOG:  background worker "logical replication launcher" (PID 73869) exited with exit code 1
+2026-11-10 22:37:02.404 +04 [73864] LOG:  shutting down
+2026-11-10 22:37:02.404 +04 [73864] LOG:  checkpoint starting: shutdown immediate
+2026-11-10 22:37:02.405 +04 [73864] LOG:  checkpoint complete: wrote 1 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.002 s; sync files=1, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=5373 kB; lsn=0/1AEF2F0, redo lsn=0/1AEF2F0
+2026-11-10 22:37:02.407 +04 [73863] LOG:  database system is shut down

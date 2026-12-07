@@ -1541,3 +1541,119 @@ The initial failed `2026-11-04-alpha-quorum-postgres-crash/` is retained: its re
 helper omitted the test port. That harness error was corrected with explicit
 restart settings before success was claimed. Production pins, gateway behavior,
 and the running cloud comparison remain unchanged.
+
+
+### Verified storage generations (2026-11-10)
+
+Opt-in SQL0.1.21 adds a durable active storage-generation pointer per partition.
+The former batches table becomes private `broker.batch_storage`; the automatically
+updatable `broker.batches` view exposes only the active generation. Legacy inserts
+select that generation under the partition lock. Existing rows keep the zero UUID;
+omitted generations use NULL before the insert trigger, preserving an explicitly
+stored zero UUID during logical restore. Internal non-owner table grants are reset
+so previously granted access cannot expose inactive generations. Function bodies
+referencing the old table are recreated to invalidate cached resolutions.
+
+This is the foundation for staged snapshot activation, not a snapshot installer.
+No public activation/staging API is exposed. A future installer must authorize and
+validate a complete image, reject conflicting capture pins, and atomically update
+bounds, applied state, membership and the generation pointer. Old-generation cleanup
+must be bounded. Installation, cleanup and performance measurements remain pending.
+Default SQL0.1.7 and the cloud SQL0.1.18 comparison are unchanged.
+
+All 61 native PostgreSQL/Kafka-client tests pass, including concurrent production,
+transaction rollback, group/offset recovery, database crashes, retention, generation
+visibility, cached reads across upgrade, ownership fencing and snapshot capture.
+The real logical archive/restore test preserves active and inactive records plus
+Raft state and verifies subsequent append. Opt-in restores preinstall the captured
+extension version because the dump's CREATE EXTENSION does not choose SQL0.1.21.
+The test suite checks that fsync, full_page_writes and synchronous_commit stay on.
+Evidence: `tests/results/2026-11-10-storage-generations/`.
+
+The implementation uses PostgreSQL's supported [automatically updatable views](https://www.postgresql.org/docs/17/sql-createview.html)
+and [row triggers](https://www.postgresql.org/docs/17/plpgsql-trigger.html).
+
+
+On 2026-11-10, four focused transaction/rollback fault-injection tests also
+passed against unchanged default SQL0.1.7 after adapting test hooks to identify
+the physical batch table. Evidence is in the `default-*` files within
+`tests/results/2026-11-10-storage-generations/`.
+
+
+### Alpha leader-bounded replication stream (2026-11-10)
+
+The isolated adapter now uses SQL20 pages for large uncommitted replication
+intervals, with durable vote/owner checks before yielding buffered records.
+The disposable three-PostgreSQL harness passes 11 unit and 12 integration tests;
+all-target Clippy passes with warnings denied. Coverage includes 5,001 entries,
+exact bytes/order, one-slot pool release, vote and ownership changes within a
+buffered page, bounds, lazy construction, and the existing quorum and immediate
+leader-database crash recovery tests. Full source hashes, upstream reader source,
+server identities, test and WAL recovery logs are preserved in
+`tests/results/2026-11-10-alpha-replication-stream-verified/`. The first test-only
+borrow-check failure is retained separately. No production alpha deployment,
+independent-host RF3, snapshot installation or scaling claim follows from this.
+
+
+### Opt-in SPI append-plan cache (2026-11-10)
+
+The `spi-plan-cache` extension feature reuses one PostgreSQL-managed prepared
+append-helper plan per backend through pgrx 0.16.1 `prepare_mut().keep()`. It is
+**disabled by default** and has not been deployed to the cloud benchmark. The
+query, validation, partition locking, durability and returned offsets are unchanged.
+The cache holds no records or transaction state. It takes ownership of the plan
+before SQL execution so trigger re-entry cannot retain a borrowed cache; errors
+drop the active plan and subsequent calls prepare again. PostgreSQL owns plan
+invalidation. The bounded cached plan has no Rust TLS destructor that could call
+PostgreSQL after backend teardown. No custom unsafe code was added.
+
+Source basis: pinned pgrx `src/spi/query.rs` and PostgreSQL 17
+[SPI_keepplan](https://www.postgresql.org/docs/17/spi-spi-keepplan.html).
+Build the candidate explicitly with:
+
+```sh
+PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build --locked -p pg_broker --features spi-plan-cache
+```
+
+The candidate passes 54 native PostgreSQL/Kafka-client tests on SQL7 and eight
+focused tests on SQL18. New coverage checks committed and rolled-back appends on
+a reused backend, helper replacement plus DDL rollback, and trigger re-entry.
+Existing tests cover malformed records, atomic multi-batch failure, permissions,
+concurrent ordering, groups and gateway behavior. Clippy passes with warnings
+denied, and the default build also succeeds. Initial fixture-startup and Clippy
+failures are retained in `tests/results/2026-11-10-spi-plan-first/`; verified
+source hashes, build/test logs and local microbenchmark evidence are in
+`tests/results/2026-11-10-spi-plan-verified/`.
+
+Three alternating local debug-build comparisons used 2,000 append calls per
+transaction, with 256 one-KiB records per call on fresh SQL18 topics. Cached /
+uncached elapsed-time ratios were 0.9856, 0.9601 and 0.9775. This modest 1.4–4.0%
+local reduction does not establish a Kafka throughput improvement: it amortizes
+commit across 2,000 calls and is neither the OMB request pattern nor the cloud
+release build. Keep it opt-in pending a separate controlled cloud trial; it must
+not change the frozen artifacts of the current 85k comparison.
+
+
+### Large real-engine replica catch-up (2026-11-10)
+
+The isolated alpha quorum suite now stops a leader after its first acknowledged
+append, elects a replacement, and acknowledges another 5,001 appends while the
+old replica is offline. It verifies a durable applied-log gap greater than 4,096,
+reopens the stopped engine under a fresh storage epoch, and requires all three
+replicas to reach the same applied offset within 60 seconds. A subsequent write
+succeeds; every stored offset and record byte matches across replicas. After
+stopping two engines, the minority cannot acknowledge the next write and cannot
+advance its applied offset. The existing small-gap tests retain their 15-second
+catch-up deadline. Snapshots remain disabled, so the missing suffix must arrive
+through log replication and SQL application.
+
+All 11 unit/probe tests and 13 PostgreSQL integration tests pass, including the
+existing separate-PostgreSQL-process crash case. Clippy passes with warnings
+denied. Source hashes, storage identities, test and restart logs are retained in
+`tests/results/2026-11-10-alpha-large-quorum-catchup/`. This establishes a real
+engine/network catch-up case beyond the direct 5,001-entry reader test; it does
+not assert the engine requested the whole suffix in a single stream call.
+The large-gap case uses three databases and loopback engines on one physical
+host. Independent-host RF3, atomic snapshot installation, production transport
+and horizontal performance scaling remain pending; production pins and the
+frozen cloud benchmark artifacts are unchanged.

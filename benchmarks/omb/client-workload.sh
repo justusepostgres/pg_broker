@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Execute on the dedicated OCI load-generator host, inside a bounded systemd unit.
 set -euo pipefail
-label=${1:?Usage: client-workload.sh unique-label smoke|32k|50k|75k|85k|100k|110k private-ip:port}
+label=${1:?Usage: client-workload.sh unique-label smoke|32k|50k|75k|85k|90k|95k|100k|110k private-ip:port}
 rate=${2:?workload required}
 bootstrap=${3:?private broker endpoint required}
 mode=${4:-run}
 case "$mode" in run|--preflight) ;; *) exit 2 ;; esac
 [[ "$label" =~ ^[a-z0-9][a-z0-9-]{0,55}$ ]] || exit 2
-case "$rate" in smoke|32k|50k|75k|85k|100k|110k) ;; *) exit 2 ;; esac
+case "$rate" in smoke|32k|50k|75k|85k|90k|95k|100k|110k) ;; *) exit 2 ;; esac
 python3 - "$bootstrap" <<'PY'
 import ipaddress, sys
 host, port = sys.argv[1].split(':')
@@ -31,7 +31,7 @@ export PATH="$JAVA_HOME/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/s
 export HEAP_OPTS='-Xms1G -Xmx1G'
 export OMB_CHECKOUT="$checkout"
 java -version 2>"$out/java.txt"
-grep -q 'openjdk version "17.0.20.1"' "$out/java.txt"
+grep -Fq 'openjdk version "17.0.21.0.3"' "$out/java.txt"
 uname -a >"$out/host.txt"
 nproc >"$out/cpu-count.txt"
 free -b >"$out/memory.txt"

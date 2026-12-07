@@ -1,0 +1,36 @@
+Nov 10 17:21:07 pg-broker-omb-verification-1 systemd[1]: Started omb-cloud-pair-018-capacity85k-3.service - /bin/bash /home/ubuntu/pg-broker/benchmarks/omb/oci-pair.sh 018-capacity85k-3 85k kafka-first off.
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407616]:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/docker ps -q
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407616]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407616]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407632]:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/docker volume inspect omb-pair-018-capacity85k-3-data
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407632]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407632]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407643]:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/docker image inspect sha256:6821d31236114005fd88bc092f63721b540538169b8f048e09771ed68e24da19 --format {{.Id}}
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407643]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407643]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407653]:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/docker run --rm sha256:6821d31236114005fd88bc092f63721b540538169b8f048e09771ed68e24da19 sha256sum /opt/pgsql/lib/pg_broker.so
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407653]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:07 pg-broker-omb-verification-1 sudo[407653]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:10 pg-broker-omb-verification-1 bash[408190]: Formatting /home/ubuntu/omb-pair-018-capacity85k-3-kafka-data with metadata.version 3.6-IV2.
+Nov 10 17:21:10 pg-broker-omb-verification-1 sudo[408573]:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/systemd-run --unit=omb-pair-018-capacity85k-3-kafka --uid=ubuntu --property=MemoryMax=9G --property=AllowedCPUs=0,1 '--setenv=KAFKA_HEAP_OPTS=-Xms1G -Xmx1G' /home/ubuntu/kafka-dist/kafka_2.13-3.6.1/bin/kafka-server-start.sh /home/ubuntu/results/omb-pair-018-capacity85k-3/kafka.properties
+Nov 10 17:21:10 pg-broker-omb-verification-1 sudo[408573]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:10 pg-broker-omb-verification-1 bash[408574]: Running as unit: omb-pair-018-capacity85k-3-kafka.service; invocation ID: ff4a7c4c2d91494889cbc64b596c1e28
+Nov 10 17:21:10 pg-broker-omb-verification-1 sudo[408573]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:21:13 pg-broker-omb-verification-1 sudo[409107]:   ubuntu : PWD=/home/ubuntu ; USER=root ; COMMAND=/usr/bin/systemctl show omb-pair-018-capacity85k-3-kafka -p MemoryMax -p AllowedCPUs
+Nov 10 17:21:13 pg-broker-omb-verification-1 sudo[409107]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:21:13 pg-broker-omb-verification-1 sudo[409107]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:24:22 pg-broker-omb-verification-1 systemd[1]: Stopping omb-cloud-pair-018-capacity85k-3.service - /bin/bash /home/ubuntu/pg-broker/benchmarks/omb/oci-pair.sh 018-capacity85k-3 85k kafka-first off...
+Nov 10 17:24:22 pg-broker-omb-verification-1 bash[407609]: Terminated
+Nov 10 17:24:22 pg-broker-omb-verification-1 sudo[409627]:   ubuntu : PWD=/home/ubuntu/pg-broker ; USER=root ; COMMAND=/usr/bin/systemctl stop omb-pair-018-capacity85k-3-kafka omb-pair-018-capacity85k-3-kafka-recovery
+Nov 10 17:24:22 pg-broker-omb-verification-1 sudo[409627]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409627]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409644]:   ubuntu : PWD=/home/ubuntu/pg-broker ; USER=root ; COMMAND=/usr/bin/docker stop omb-pair-018-capacity85k-3-gateway
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409644]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409644]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409655]:   ubuntu : PWD=/home/ubuntu/pg-broker ; USER=root ; COMMAND=/usr/bin/docker inspect --format {{.State.Running}} omb-pair-018-capacity85k-3-db
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409655]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1001)
+Nov 10 17:24:23 pg-broker-omb-verification-1 sudo[409655]: pam_unix(sudo:session): session closed for user root
+Nov 10 17:24:23 pg-broker-omb-verification-1 systemd[1]: omb-cloud-pair-018-capacity85k-3.service: Main process exited, code=exited, status=143/n/a
+Nov 10 17:24:23 pg-broker-omb-verification-1 systemd[1]: omb-cloud-pair-018-capacity85k-3.service: Failed with result 'exit-code'.
+Nov 10 17:24:23 pg-broker-omb-verification-1 systemd[1]: Stopped omb-cloud-pair-018-capacity85k-3.service - /bin/bash /home/ubuntu/pg-broker/benchmarks/omb/oci-pair.sh 018-capacity85k-3 85k kafka-first off.
+Nov 10 17:24:23 pg-broker-omb-verification-1 systemd[1]: omb-cloud-pair-018-capacity85k-3.service: Consumed 4.533s CPU time, 108.7M memory peak, 0B memory swap peak.

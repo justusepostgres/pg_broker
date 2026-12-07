@@ -2,10 +2,10 @@
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 checkout=${OMB_CHECKOUT:-"$root/.dev/openmessaging-benchmark"}
-workload=${1:?Usage: run.sh smoke|max-rate|10k|20k|32k|50k|75k|85k|100k|110k bootstrap-server output.json}
+workload=${1:?Usage: run.sh smoke|max-rate|10k|20k|32k|50k|75k|85k|90k|95k|100k|110k bootstrap-server output.json}
 bootstrap=${2:?bootstrap-server required}
 output=${3:?absolute output.json path required}
-case "$workload" in smoke|max-rate|10k|20k|32k|50k|75k|85k|100k|110k) ;; *) exit 2 ;; esac
+case "$workload" in smoke|max-rate|10k|20k|32k|50k|75k|85k|90k|95k|100k|110k) ;; *) exit 2 ;; esac
 [[ "$output" = /* && "$bootstrap" != *$'\n'* && "$bootstrap" != *$'\r'* ]] || exit 2
 [[ $(git -C "$checkout" rev-parse HEAD) = $(cat "$root/benchmarks/omb/revision") ]]
 [[ -z $(git -C "$checkout" status --porcelain --untracked-files=no) ]]

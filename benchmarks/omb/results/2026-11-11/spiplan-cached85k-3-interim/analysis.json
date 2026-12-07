@@ -1,0 +1,199 @@
+{
+  "periods": [
+    {
+      "name": "early_measurement",
+      "start": "2026-11-11T00:33:07.751+00:00",
+      "end": "2026-11-11T00:35:49.288+00:00",
+      "database_io_per_second": {
+        "8:0": {
+          "rbytes": 0.0,
+          "wbytes": 8441780.335713023,
+          "rios": 0.0,
+          "wios": 427.4090425716843,
+          "dbytes": 0.0,
+          "dios": 0.0
+        }
+      },
+      "analysis": {
+        "samples": 81,
+        "sample_errors": 0,
+        "valid_intervals": 80,
+        "host_cpu": {
+          "valid_intervals": 80,
+          "missing_intervals": 0,
+          "nonmonotonic_intervals": 0,
+          "counter_fractions": {
+            "cpu0": {
+              "user": 0.28690400508582325,
+              "nice": 0.0,
+              "system": 0.2034965034965035,
+              "idle": 0.34081373172282264,
+              "iowait": 0.059949141767323584,
+              "irq": 0.0,
+              "softirq": 0.0944055944055944,
+              "steal": 0.014431023521932613
+            },
+            "cpu1": {
+              "user": 0.27784826186247147,
+              "nice": 0.0,
+              "system": 0.20832276072062927,
+              "idle": 0.3761101243339254,
+              "iowait": 0.05912205024105557,
+              "irq": 0.0,
+              "softirq": 0.05208069018015732,
+              "steal": 0.026516112661760974
+            },
+            "cpu2": {
+              "user": 0.01614017459021541,
+              "nice": 0.0,
+              "system": 0.020599133329146518,
+              "idle": 0.8092696099981159,
+              "iowait": 0.060164541857690136,
+              "irq": 0.0,
+              "softirq": 0.03830936381335175,
+              "steal": 0.05551717641148025
+            },
+            "cpu3": {
+              "user": 0.015749015686519593,
+              "nice": 0.0,
+              "system": 0.02156115242797325,
+              "idle": 0.9065683394787826,
+              "iowait": 0.046622086119617524,
+              "irq": 0.0,
+              "softirq": 0.0024998437597650146,
+              "steal": 0.0069995625273420415
+            }
+          },
+          "scope": "Host-wide counters, not container attribution. First eight CPU fields only; guest columns are not added again. Linux iowait accounting is unreliable and is not database wait latency."
+        },
+        "covered_seconds": 160.010653,
+        "requested_seconds": 161.537,
+        "mean_cpu_cores": {
+          "db:usage_usec": 0.7811784756606175,
+          "gateway:usage_usec": 0.3337251676611807
+        },
+        "cpu_counter_deltas": {
+          "db:usage_usec": 124996878,
+          "db:user_usec": 73336754,
+          "db:system_usec": 51660124,
+          "db:throttled_usec": 0,
+          "gateway:usage_usec": 53399582,
+          "gateway:user_usec": 19004946,
+          "gateway:system_usec": 34394637,
+          "gateway:throttled_usec": 0
+        },
+        "max_memory_bytes": {
+          "db": 1084375040,
+          "gateway": 67158016
+        },
+        "active_backend_observations": {
+          "no_reported_wait:": 62,
+          "IO:WalSync": 26,
+          "IO:DataFileExtend": 2,
+          "IO:WalWrite": 1,
+          "LWLock:WALWrite": 6,
+          "Lock:transactionid": 1
+        },
+        "scope": "Instrumented samples, not acceptance. Wait counts are observations, not elapsed wait time; no_reported_wait does not prove CPU execution. CPU cores are usage-seconds per covered wall-second."
+      }
+    },
+    {
+      "name": "short_recovered_segment",
+      "start": "2026-11-11T00:35:49.288+00:00",
+      "end": "2026-11-11T00:36:17.630452+00:00",
+      "database_io_per_second": {
+        "8:0": {
+          "rbytes": 0.0,
+          "wbytes": 9027814.745582618,
+          "rios": 0.0,
+          "wios": 491.54659843292745,
+          "dbytes": 0.0,
+          "dios": 0.0
+        }
+      },
+      "analysis": {
+        "samples": 14,
+        "sample_errors": 0,
+        "valid_intervals": 13,
+        "host_cpu": {
+          "valid_intervals": 13,
+          "missing_intervals": 0,
+          "nonmonotonic_intervals": 0,
+          "counter_fractions": {
+            "cpu0": {
+              "user": 0.3389630793401414,
+              "nice": 0.0,
+              "system": 0.21091908876669285,
+              "idle": 0.27651217596229377,
+              "iowait": 0.05695208169677926,
+              "irq": 0.0,
+              "softirq": 0.10879811468970935,
+              "steal": 0.007855459544383346
+            },
+            "cpu1": {
+              "user": 0.33581796783052176,
+              "nice": 0.0,
+              "system": 0.21734013338564143,
+              "idle": 0.29972538250294234,
+              "iowait": 0.06316202432326402,
+              "irq": 0.0,
+              "softirq": 0.06080816006276971,
+              "steal": 0.02314633189486073
+            },
+            "cpu2": {
+              "user": 0.030911901081916538,
+              "nice": 0.0,
+              "system": 0.02472952086553323,
+              "idle": 0.8102782071097373,
+              "iowait": 0.03863987635239567,
+              "irq": 0.0,
+              "softirq": 0.038253477588871716,
+              "steal": 0.0571870170015456
+            },
+            "cpu3": {
+              "user": 0.01578137028483449,
+              "nice": 0.0,
+              "system": 0.024634334103156273,
+              "idle": 0.8729792147806005,
+              "iowait": 0.07467282525019246,
+              "irq": 0.0,
+              "softirq": 0.003464203233256351,
+              "steal": 0.008468052347959968
+            }
+          },
+          "scope": "Host-wide counters, not container attribution. First eight CPU fields only; guest columns are not added again. Linux iowait accounting is unreliable and is not database wait latency."
+        },
+        "covered_seconds": 26.001604,
+        "requested_seconds": 28.342452,
+        "mean_cpu_cores": {
+          "db:usage_usec": 0.9108549611016304,
+          "gateway:usage_usec": 0.3565960776881303
+        },
+        "cpu_counter_deltas": {
+          "db:usage_usec": 23683690,
+          "db:user_usec": 14387500,
+          "db:system_usec": 9296190,
+          "db:throttled_usec": 0,
+          "gateway:usage_usec": 9272070,
+          "gateway:user_usec": 3434426,
+          "gateway:system_usec": 5837643,
+          "gateway:throttled_usec": 0
+        },
+        "max_memory_bytes": {
+          "db": 1195388928,
+          "gateway": 67612672
+        },
+        "active_backend_observations": {
+          "IO:WalSync": 6,
+          "no_reported_wait:": 15,
+          "LWLock:WALInsert": 1,
+          "LWLock:WALWrite": 1
+        },
+        "scope": "Instrumented samples, not acceptance. Wait counts are observations, not elapsed wait time; no_reported_wait does not prove CPU execution. CPU cores are usage-seconds per covered wall-second."
+      }
+    }
+  ],
+  "total_samples": 130,
+  "discarded_bytes": 0,
+  "scope": "Incomplete descriptive capture; boundaries selected from observed client recovery, not independent acceptance windows. Full benchmark retains every measurement window. CPU differences and wait observations do not establish a cause. No complete-run latency or Kafka parity claim."
+}

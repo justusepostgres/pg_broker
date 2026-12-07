@@ -1,0 +1,58 @@
+{
+  "scope": "Local debug-build append-call microbenchmark, one transaction per 2000 calls; not Kafka throughput or request acknowledgment latency. Same Rust build flags, SQL18, 256 1KiB records per batch, three alternating fresh-topic comparisons.",
+  "payload_sha256": "3fbc3221e781a142b3b6515a2bc3f7d7b784dc1916568d7de4d9ab3efec26a8f",
+  "libraries": {
+    "default": "868245e8def9497b75c34f946a39b71fc07c5f73eb138aea14b745eed98fb58a",
+    "cache": "7942c18afeb4f7c7173326f0993336078b82099a350e0e89d057502e7dc25fa7"
+  },
+  "results": [
+    {
+      "round": 0,
+      "variant": "default",
+      "seconds": 1.9737237500376068,
+      "calls": 2000,
+      "records_per_call": 256,
+      "microseconds_per_call": 986.8618750188034
+    },
+    {
+      "round": 0,
+      "variant": "cache",
+      "seconds": 1.9452337919501588,
+      "calls": 2000,
+      "records_per_call": 256,
+      "microseconds_per_call": 972.6168959750794
+    },
+    {
+      "round": 1,
+      "variant": "cache",
+      "seconds": 1.984227875014767,
+      "calls": 2000,
+      "records_per_call": 256,
+      "microseconds_per_call": 992.1139375073835
+    },
+    {
+      "round": 1,
+      "variant": "default",
+      "seconds": 2.0667268749675713,
+      "calls": 2000,
+      "records_per_call": 256,
+      "microseconds_per_call": 1033.3634374837857
+    },
+    {
+      "round": 2,
+      "variant": "default",
+      "seconds": 2.022155417012982,
+      "calls": 2000,
+      "records_per_call": 256,
+      "microseconds_per_call": 1011.077708506491
+    },
+    {
+      "round": 2,
+      "variant": "cache",
+      "seconds": 1.9765570829622447,
+      "calls": 2000,
+      "records_per_call": 256,
+      "microseconds_per_call": 988.2785414811223
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+20:50:42.533 [main] INFO Benchmark - Starting benchmark with config: {
+  "drivers" : [ "/home/ubuntu/results/omb-client-018-capacity90k-1-kafka/result.json.driver.yaml" ],
+  "workers" : null,
+  "workersFile" : null,
+  "workloads" : [ "/home/ubuntu/results/omb-client-018-capacity90k-1-kafka/result.json.workload.yaml" ],
+  "output" : "/home/ubuntu/results/omb-client-018-capacity90k-1-kafka/result.json"
+}
+20:50:42.570 [main] INFO Benchmark - Workloads: {
+  "result.json.workload" : {
+    "name" : "90k-1-topic-16-partitions-1kb",
+    "topics" : 1,
+    "partitionsPerTopic" : 16,
+    "keyDistributor" : "NO_KEY",
+    "messageSize" : 1024,
+    "messageSizeDistribution" : null,
+    "useRandomizedPayloads" : false,
+    "randomBytesRatio" : 0.0,
+    "randomizedPayloadPoolSize" : 0,
+    "payloadFile" : "payload/payload-1Kb.data",
+    "subscriptionsPerTopic" : 1,
+    "producersPerTopic" : 1,
+    "consumerPerSubscription" : 1,
+    "producerRate" : 90000,
+    "consumerBacklogSizeGB" : 0,
+    "backlogDrainRatio" : 1.0,
+    "testDurationMinutes" : 15,
+    "warmupDurationMinutes" : 1
+  }
+}
+20:50:42.616 [main] INFO Benchmark - --------------- WORKLOAD : 90k-1-topic-16-partitions-1kb --- DRIVER : Kafka-compatible-RF1---------------
+20:50:42.902 [main] INFO LocalWorker - Driver: {
+  "name" : "Kafka-compatible-RF1",
+  "driverClass" : "io.openmessaging.benchmark.driver.kafka.KafkaBenchmarkDriver"
+}
+20:50:42.923 [main] INFO AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.servers = [10.84.0.247:19092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+20:50:42.982 [main] INFO AppInfoParser - Kafka version: 3.6.1
+20:50:42.983 [main] INFO AppInfoParser - Kafka commitId: 5e3c2b738d253ff5
+20:50:42.983 [main] INFO AppInfoParser - Kafka startTimeMs: 1794343842981
+20:50:43.388 [main] INFO LocalWorker - Created 1 topics in 400.092685 ms
+20:50:43.388 [main] INFO WorkloadGenerator - Created 1 topics in 400.578884 ms
+20:50:43.399 [main] INFO ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [10.84.0.247:19092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-sub-000-igwBpfA-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	exclude.internal.topics = true
+	fetch.max.bytes = 4194304
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = sub-000-igwBpfA
+	group.instance.id = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [org.apache.kafka.clients.consumer.RangeAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+20:50:43.433 [main] INFO AppInfoParser - Kafka version: 3.6.1
+20:50:43.434 [main] INFO AppInfoParser - Kafka commitId: 5e3c2b738d253ff5
+20:50:43.434 [main] INFO AppInfoParser - Kafka startTimeMs: 1794343843433
+20:50:43.436 [main] INFO KafkaConsumer - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Subscribed to topic(s): test-topic-0000000-rTNKcvc
+20:50:43.439 [main] INFO LocalWorker - Created 1 consumers in 50.745429 ms
+20:50:43.440 [main] INFO WorkloadGenerator - Created 1 consumers in 50.969109 ms
+20:50:43.447 [main] INFO ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 262144
+	bootstrap.servers = [10.84.0.247:19092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.type = none
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = false
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 1
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+
+20:50:43.478 [pool-3-thread-1] INFO Metadata - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Cluster ID: eEzx3YSTQv2LxVe2XNB6eQ
+20:50:43.479 [main] INFO ProducerConfig - These configurations '[default.api.timeout.ms]' were supplied but are not used yet.
+20:50:43.480 [main] INFO AppInfoParser - Kafka version: 3.6.1
+20:50:43.480 [main] INFO AppInfoParser - Kafka commitId: 5e3c2b738d253ff5
+20:50:43.480 [main] INFO AppInfoParser - Kafka startTimeMs: 1794343843480
+20:50:43.482 [main] INFO LocalWorker - Created 1 producers in 41.985924 ms
+20:50:43.482 [main] INFO WorkloadGenerator - Created 1 producers in 42.384244 ms
+20:50:43.484 [main] INFO WorkloadGenerator - Waiting for consumers to be ready
+20:50:43.497 [kafka-producer-network-thread | producer-1] INFO Metadata - [Producer clientId=producer-1] Cluster ID: eEzx3YSTQv2LxVe2XNB6eQ
+20:50:43.511 [main] INFO WorkloadGenerator - Waiting for topics to be ready -- Sent: 0, Received: 0
+20:50:43.649 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.651 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:43.681 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.681 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.681 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+20:50:43.682 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Client requested disconnect from node 2147483646
+20:50:43.688 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.688 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.688 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.747 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.748 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+20:50:43.749 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:43.760 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.760 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.761 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+20:50:43.761 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Client requested disconnect from node 2147483646
+20:50:43.765 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.765 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.765 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.851 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.852 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+20:50:43.852 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:43.859 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.859 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.859 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+20:50:43.860 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Client requested disconnect from node 2147483646
+20:50:43.865 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.865 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.865 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.951 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.952 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+20:50:43.953 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:43.963 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.963 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.963 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+20:50:43.964 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Client requested disconnect from node 2147483646
+20:50:43.967 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:43.968 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+20:50:43.968 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.053 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.054 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+20:50:44.055 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:44.063 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+20:50:44.063 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.063 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+20:50:44.063 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Client requested disconnect from node 2147483646
+20:50:44.067 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.067 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+20:50:44.067 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.149 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.150 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+20:50:44.151 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:44.155 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: error response NOT_COORDINATOR. isDisconnected: false. Rediscovery will be attempted.
+20:50:44.155 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.156 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] JoinGroup failed: This is not the correct coordinator. Marking coordinator unknown. Sent generation was Generation{generationId=-1, memberId='', protocol='null'}
+20:50:44.156 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Client requested disconnect from node 2147483646
+20:50:44.162 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.162 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: false. Rediscovery will be attempted.
+20:50:44.162 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Requesting disconnect from last known coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.251 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Discovered group coordinator 10.84.0.247:19092 (id: 2147483646 rack: null)
+20:50:44.252 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'This is not the correct coordinator.' (NotCoordinatorException)
+20:50:44.252 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:44.267 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: need to re-join with the given member-id: consumer-sub-000-igwBpfA-1-68c709e2-5545-48b6-a29b-8ceae4ed3f90
+20:50:44.267 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: rebalance failed due to 'The group member needs to have a valid member id before actually entering a consumer group.' (MemberIdRequiredException)
+20:50:44.268 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] (Re-)joining group
+20:50:44.288 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Successfully joined group with generation Generation{generationId=1, memberId='consumer-sub-000-igwBpfA-1-68c709e2-5545-48b6-a29b-8ceae4ed3f90', protocol='range'}
+20:50:44.299 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Finished assignment for group at generation 1: {consumer-sub-000-igwBpfA-1-68c709e2-5545-48b6-a29b-8ceae4ed3f90=Assignment(partitions=[test-topic-0000000-rTNKcvc-0, test-topic-0000000-rTNKcvc-1, test-topic-0000000-rTNKcvc-2, test-topic-0000000-rTNKcvc-3, test-topic-0000000-rTNKcvc-4, test-topic-0000000-rTNKcvc-5, test-topic-0000000-rTNKcvc-6, test-topic-0000000-rTNKcvc-7, test-topic-0000000-rTNKcvc-8, test-topic-0000000-rTNKcvc-9, test-topic-0000000-rTNKcvc-10, test-topic-0000000-rTNKcvc-11, test-topic-0000000-rTNKcvc-12, test-topic-0000000-rTNKcvc-13, test-topic-0000000-rTNKcvc-14, test-topic-0000000-rTNKcvc-15])}
+20:50:44.328 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Successfully synced group in generation Generation{generationId=1, memberId='consumer-sub-000-igwBpfA-1-68c709e2-5545-48b6-a29b-8ceae4ed3f90', protocol='range'}
+20:50:44.329 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Notifying assignor about the new Assignment(partitions=[test-topic-0000000-rTNKcvc-0, test-topic-0000000-rTNKcvc-1, test-topic-0000000-rTNKcvc-2, test-topic-0000000-rTNKcvc-3, test-topic-0000000-rTNKcvc-4, test-topic-0000000-rTNKcvc-5, test-topic-0000000-rTNKcvc-6, test-topic-0000000-rTNKcvc-7, test-topic-0000000-rTNKcvc-8, test-topic-0000000-rTNKcvc-9, test-topic-0000000-rTNKcvc-10, test-topic-0000000-rTNKcvc-11, test-topic-0000000-rTNKcvc-12, test-topic-0000000-rTNKcvc-13, test-topic-0000000-rTNKcvc-14, test-topic-0000000-rTNKcvc-15])
+20:50:44.331 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Adding newly assigned partitions: test-topic-0000000-rTNKcvc-0, test-topic-0000000-rTNKcvc-1, test-topic-0000000-rTNKcvc-2, test-topic-0000000-rTNKcvc-3, test-topic-0000000-rTNKcvc-4, test-topic-0000000-rTNKcvc-5, test-topic-0000000-rTNKcvc-6, test-topic-0000000-rTNKcvc-7, test-topic-0000000-rTNKcvc-8, test-topic-0000000-rTNKcvc-9, test-topic-0000000-rTNKcvc-10, test-topic-0000000-rTNKcvc-11, test-topic-0000000-rTNKcvc-12, test-topic-0000000-rTNKcvc-13, test-topic-0000000-rTNKcvc-14, test-topic-0000000-rTNKcvc-15
+20:50:44.354 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-0
+20:50:44.354 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-3
+20:50:44.354 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-4
+20:50:44.354 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-1
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-2
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-7
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-8
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-5
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-6
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-11
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-12
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-9
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-10
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-15
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-13
+20:50:44.355 [pool-3-thread-1] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Found no committed offset for partition test-topic-0000000-rTNKcvc-14
+20:50:44.374 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-3 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-4 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-7 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-8 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-5 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-6 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.375 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-11 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.376 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-12 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.376 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-9 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.376 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-10 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.376 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-15 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.376 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-13 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:44.376 [pool-3-thread-1] INFO SubscriptionState - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting offset for partition test-topic-0000000-rTNKcvc-14 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[10.84.0.247:19092 (id: 1 rack: null)], epoch=0}}.
+20:50:45.512 [main] INFO WorkloadGenerator - Waiting for topics to be ready -- Sent: 1, Received: 1
+20:50:45.512 [main] INFO WorkloadGenerator - All consumers are ready
+20:50:45.531 [main] INFO WorkloadGenerator - ----- Starting warm-up traffic (1m) ------
+20:50:55.856 [main] INFO WorkloadGenerator - Pub rate 88996.8 msg/s / 86.9 MB/s | Pub err     0.0 err/s | Cons rate 88996.9 msg/s / 86.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 180.6 - 50%: 159.0 - 99%: 692.9 - 99.9%: 818.9 - Max: 873.1 | Pub Delay Latency (us) avg: 115923.6 - 50%: 732.0 - 99%: 424339.0 - 99.9%: 431317.0 - Max: 433893.0
+20:51:05.993 [main] INFO WorkloadGenerator - Pub rate 90463.7 msg/s / 88.3 MB/s | Pub err     0.0 err/s | Cons rate 90386.2 msg/s / 88.3 MB/s | Backlog:  0.8 K | Pub Latency (ms) avg: 25.1 - 50%:  3.7 - 99%: 382.6 - 99.9%: 458.1 - Max: 482.7 | Pub Delay Latency (us) avg: 157.4 - 50%: 43.0 - 99%: 1683.0 - 99.9%: 16917.0 - Max: 24548.0
+20:51:16.045 [main] INFO WorkloadGenerator - Pub rate 90188.9 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90243.0 msg/s / 88.1 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  6.9 - 50%:  3.1 - 99%: 147.1 - 99.9%: 193.6 - Max: 212.7 | Pub Delay Latency (us) avg: 86.2 - 50%: 45.0 - 99%: 813.0 - 99.9%: 2575.0 - Max: 5724.0
+20:51:26.093 [main] INFO WorkloadGenerator - Pub rate 89994.0 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90019.7 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 22.1 - 50%:  3.4 - 99%: 222.6 - 99.9%: 270.1 - Max: 300.2 | Pub Delay Latency (us) avg: 89.0 - 50%: 45.0 - 99%: 787.0 - 99.9%: 3752.0 - Max: 8814.0
+20:51:36.186 [main] INFO WorkloadGenerator - Pub rate 89708.3 msg/s / 87.6 MB/s | Pub err     0.0 err/s | Cons rate 89686.1 msg/s / 87.6 MB/s | Backlog:  0.2 K | Pub Latency (ms) avg: 12.5 - 50%:  3.3 - 99%: 165.0 - 99.9%: 201.1 - Max: 211.8 | Pub Delay Latency (us) avg: 73.0 - 50%: 45.0 - 99%: 564.0 - 99.9%: 1550.0 - Max: 3524.0
+20:51:46.257 [main] INFO WorkloadGenerator - Pub rate 90216.5 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90238.7 msg/s / 88.1 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  7.7 - 50%:  3.1 - 99%: 154.5 - 99.9%: 215.2 - Max: 222.1 | Pub Delay Latency (us) avg: 78.3 - 50%: 45.0 - 99%: 775.0 - 99.9%: 1506.0 - Max: 2563.0
+20:51:46.381 [main] INFO WorkloadGenerator - ----- Aggregated Pub Latency (ms) avg: 42.2 - 50%:  3.5 - 95%: 307.7 - 99%: 474.8 - 99.9%: 743.9 - 99.99%: 831.6 - Max: 873.1 | Pub Delay (us)  avg: 19246.5 - 50%: 48.0 - 95%: 169802.0 - 99%: 405119.0 - 99.9%: 426087.0 - 99.99%: 431895.0 - Max: 433893.0
+20:51:46.741 [main] INFO WorkloadGenerator - ----- Starting benchmark traffic (15m)------
+20:51:56.853 [main] INFO WorkloadGenerator - Pub rate 93954.5 msg/s / 91.8 MB/s | Pub err     0.0 err/s | Cons rate 93954.5 msg/s / 91.8 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 33.9 - 50%:  3.1 - 99%: 488.3 - 99.9%: 549.4 - Max: 582.1 | Pub Delay Latency (us) avg: 2328.9 - 50%: 46.0 - 99%: 83642.0 - 99.9%: 105039.0 - Max: 109945.0
+20:52:06.931 [main] INFO WorkloadGenerator - Pub rate 90526.4 msg/s / 88.4 MB/s | Pub err     0.0 err/s | Cons rate 90501.1 msg/s / 88.4 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  5.6 - 50%:  2.9 - 99%: 102.5 - 99.9%: 145.2 - Max: 166.8 | Pub Delay Latency (us) avg: 68.3 - 50%: 45.0 - 99%: 444.0 - 99.9%: 1337.0 - Max: 2885.0
+20:52:16.983 [main] INFO WorkloadGenerator - Pub rate 89972.9 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89972.9 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.9 - 50%:  3.1 - 99%: 131.0 - 99.9%: 191.2 - Max: 204.3 | Pub Delay Latency (us) avg: 65.1 - 50%: 45.0 - 99%: 426.0 - 99.9%: 1235.0 - Max: 2456.0
+20:52:27.068 [main] INFO WorkloadGenerator - Pub rate 89780.5 msg/s / 87.7 MB/s | Pub err     0.0 err/s | Cons rate 89780.5 msg/s / 87.7 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  8.3 - 50%:  2.9 - 99%: 134.4 - 99.9%: 190.6 - Max: 214.5 | Pub Delay Latency (us) avg: 69.4 - 50%: 45.0 - 99%: 465.0 - 99.9%: 1396.0 - Max: 3282.0
+20:52:37.115 [main] INFO WorkloadGenerator - Pub rate 90267.3 msg/s / 88.2 MB/s | Pub err     0.0 err/s | Cons rate 90266.5 msg/s / 88.2 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 10.5 - 50%:  3.0 - 99%: 181.2 - 99.9%: 225.6 - Max: 242.8 | Pub Delay Latency (us) avg: 77.0 - 50%: 45.0 - 99%: 649.0 - 99.9%: 2069.0 - Max: 4470.0
+20:52:47.173 [main] INFO WorkloadGenerator - Pub rate 89880.9 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89879.3 msg/s / 87.8 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  9.1 - 50%:  3.0 - 99%: 127.9 - 99.9%: 163.1 - Max: 181.4 | Pub Delay Latency (us) avg: 75.8 - 50%: 45.0 - 99%: 675.0 - 99.9%: 1768.0 - Max: 4755.0
+20:52:57.232 [main] INFO WorkloadGenerator - Pub rate 90051.4 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90079.2 msg/s / 88.0 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 29.2 - 50%:  3.2 - 99%: 400.1 - 99.9%: 508.5 - Max: 570.4 | Pub Delay Latency (us) avg: 109.2 - 50%: 36.0 - 99%: 936.0 - 99.9%: 16269.0 - Max: 23523.0
+20:53:07.289 [main] INFO WorkloadGenerator - Pub rate 88664.4 msg/s / 86.6 MB/s | Pub err     0.0 err/s | Cons rate 88563.8 msg/s / 86.5 MB/s | Backlog:  1.0 K | Pub Latency (ms) avg:  8.5 - 50%:  3.1 - 99%: 148.8 - 99.9%: 193.9 - Max: 230.6 | Pub Delay Latency (us) avg: 57.5 - 50%: 36.0 - 99%: 530.0 - 99.9%: 1652.0 - Max: 2898.0
+20:53:17.338 [main] INFO WorkloadGenerator - Pub rate 91375.3 msg/s / 89.2 MB/s | Pub err     0.0 err/s | Cons rate 91476.1 msg/s / 89.3 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  9.6 - 50%:  3.0 - 99%: 170.3 - 99.9%: 234.2 - Max: 258.2 | Pub Delay Latency (us) avg: 57.1 - 50%: 36.0 - 99%: 501.0 - 99.9%: 1380.0 - Max: 3641.0
+20:53:27.388 [main] INFO WorkloadGenerator - Pub rate 90005.7 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89975.9 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 16.0 - 50%:  3.2 - 99%: 191.9 - 99.9%: 236.1 - Max: 245.9 | Pub Delay Latency (us) avg: 71.0 - 50%: 40.0 - 99%: 638.0 - 99.9%: 2395.0 - Max: 6676.0
+20:53:37.434 [main] INFO WorkloadGenerator - Pub rate 89992.5 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90022.4 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  3.7 - 50%:  3.2 - 99%: 21.2 - 99.9%: 77.3 - Max: 97.7 | Pub Delay Latency (us) avg: 72.4 - 50%: 45.0 - 99%: 538.0 - 99.9%: 1665.0 - Max: 3002.0
+20:53:47.484 [main] INFO WorkloadGenerator - Pub rate 90004.7 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90004.7 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 38.8 - 50%:  3.2 - 99%: 542.2 - 99.9%: 643.6 - Max: 654.4 | Pub Delay Latency (us) avg: 4422.6 - 50%: 46.0 - 99%: 138865.0 - 99.9%: 175831.0 - Max: 182057.0
+20:53:57.537 [main] INFO WorkloadGenerator - Pub rate 90006.2 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90006.2 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  5.6 - 50%:  3.1 - 99%: 77.8 - 99.9%: 108.8 - Max: 118.5 | Pub Delay Latency (us) avg: 86.6 - 50%: 46.0 - 99%: 747.0 - 99.9%: 1721.0 - Max: 3941.0
+20:54:07.581 [main] INFO WorkloadGenerator - Pub rate 90008.3 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90008.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 10.0 - 50%:  3.1 - 99%: 155.8 - 99.9%: 193.6 - Max: 227.6 | Pub Delay Latency (us) avg: 76.9 - 50%: 45.0 - 99%: 667.0 - 99.9%: 1582.0 - Max: 3072.0
+20:54:17.625 [main] INFO WorkloadGenerator - Pub rate 90039.8 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90039.8 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  9.4 - 50%:  3.0 - 99%: 162.8 - 99.9%: 231.9 - Max: 250.1 | Pub Delay Latency (us) avg: 50.9 - 50%: 36.0 - 99%: 373.0 - 99.9%: 1277.0 - Max: 2741.0
+20:54:27.676 [main] INFO WorkloadGenerator - Pub rate 89950.5 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89925.0 msg/s / 87.8 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 10.6 - 50%:  3.0 - 99%: 165.9 - 99.9%: 203.5 - Max: 221.3 | Pub Delay Latency (us) avg: 57.9 - 50%: 36.0 - 99%: 618.0 - 99.9%: 1998.0 - Max: 3388.0
+20:54:37.727 [main] INFO WorkloadGenerator - Pub rate 89999.5 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89999.6 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.3 - 50%:  2.9 - 99%: 134.5 - 99.9%: 166.9 - Max: 185.1 | Pub Delay Latency (us) avg: 54.4 - 50%: 36.0 - 99%: 462.0 - 99.9%: 1307.0 - Max: 3214.0
+20:54:47.808 [main] INFO WorkloadGenerator - Pub rate 89783.2 msg/s / 87.7 MB/s | Pub err     0.0 err/s | Cons rate 89808.5 msg/s / 87.7 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 24.4 - 50%:  3.2 - 99%: 267.8 - 99.9%: 356.4 - Max: 372.2 | Pub Delay Latency (us) avg: 67.7 - 50%: 37.0 - 99%: 814.0 - 99.9%: 1956.0 - Max: 7140.0
+20:54:57.882 [main] INFO WorkloadGenerator - Pub rate 90163.5 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90188.8 msg/s / 88.1 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 16.0 - 50%:  3.0 - 99%: 253.4 - 99.9%: 335.7 - Max: 407.6 | Pub Delay Latency (us) avg: 53.8 - 50%: 36.0 - 99%: 438.0 - 99.9%: 1491.0 - Max: 4341.0
+20:55:07.949 [main] INFO WorkloadGenerator - Pub rate 89933.9 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89872.0 msg/s / 87.8 MB/s | Backlog:  0.4 K | Pub Latency (ms) avg:  9.8 - 50%:  3.0 - 99%: 142.9 - 99.9%: 181.9 - Max: 224.2 | Pub Delay Latency (us) avg: 53.9 - 50%: 36.0 - 99%: 456.0 - 99.9%: 1227.0 - Max: 2258.0
+20:55:18.002 [main] INFO WorkloadGenerator - Pub rate 90121.6 msg/s / 88.0 MB/s | Pub err     0.0 err/s | Cons rate 90158.2 msg/s / 88.0 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 17.8 - 50%:  3.0 - 99%: 315.7 - 99.9%: 392.0 - Max: 403.9 | Pub Delay Latency (us) avg: 54.9 - 50%: 36.0 - 99%: 487.0 - 99.9%: 1318.0 - Max: 3100.0
+20:55:28.055 [main] INFO WorkloadGenerator - Pub rate 90031.5 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90006.1 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 16.7 - 50%:  3.3 - 99%: 180.8 - 99.9%: 201.9 - Max: 210.3 | Pub Delay Latency (us) avg: 63.6 - 50%: 37.0 - 99%: 691.0 - 99.9%: 1585.0 - Max: 2800.0
+20:55:38.106 [main] INFO WorkloadGenerator - Pub rate 89943.6 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89969.1 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  2.9 - 50%:  2.8 - 99%:  5.3 - 99.9%: 18.4 - Max: 20.9 | Pub Delay Latency (us) avg: 46.0 - 50%: 35.0 - 99%: 272.0 - 99.9%: 894.0 - Max: 2519.0
+20:55:43.408 [kafka-admin-client-thread | adminclient-1] INFO NetworkClient - [AdminClient clientId=adminclient-1] Node -1 disconnected.
+20:55:48.151 [main] INFO WorkloadGenerator - Pub rate 90036.2 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90036.2 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 43.3 - 50%:  3.6 - 99%: 453.9 - 99.9%: 596.0 - Max: 683.9 | Pub Delay Latency (us) avg: 1527.0 - 50%: 45.0 - 99%: 62197.0 - 99.9%: 91742.0 - Max: 99489.0
+20:55:58.209 [main] INFO WorkloadGenerator - Pub rate 89988.4 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89988.4 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 15.1 - 50%:  3.5 - 99%: 181.6 - 99.9%: 228.5 - Max: 250.9 | Pub Delay Latency (us) avg: 67.9 - 50%: 45.0 - 99%: 520.0 - 99.9%: 1307.0 - Max: 3197.0
+20:56:08.253 [main] INFO WorkloadGenerator - Pub rate 90055.3 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90029.8 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.8 - 50%:  3.1 - 99%: 144.7 - 99.9%: 195.5 - Max: 211.0 | Pub Delay Latency (us) avg: 93.8 - 50%: 45.0 - 99%: 1184.0 - 99.9%: 3531.0 - Max: 7045.0
+20:56:18.296 [main] INFO WorkloadGenerator - Pub rate 89983.4 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90008.9 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 11.3 - 50%:  3.0 - 99%: 180.9 - 99.9%: 236.9 - Max: 244.1 | Pub Delay Latency (us) avg: 77.7 - 50%: 45.0 - 99%: 750.0 - 99.9%: 1836.0 - Max: 4587.0
+20:56:28.344 [main] INFO WorkloadGenerator - Pub rate 89973.0 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89947.4 msg/s / 87.8 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.5 - 50%:  3.0 - 99%: 124.1 - 99.9%: 179.1 - Max: 229.6 | Pub Delay Latency (us) avg: 74.5 - 50%: 45.0 - 99%: 595.0 - 99.9%: 1808.0 - Max: 5682.0
+20:56:38.386 [main] INFO WorkloadGenerator - Pub rate 90071.2 msg/s / 88.0 MB/s | Pub err     0.0 err/s | Cons rate 90068.6 msg/s / 88.0 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 19.4 - 50%:  3.0 - 99%: 295.1 - 99.9%: 345.8 - Max: 467.2 | Pub Delay Latency (us) avg: 75.0 - 50%: 45.0 - 99%: 648.0 - 99.9%: 1978.0 - Max: 4311.0
+20:56:48.434 [main] INFO WorkloadGenerator - Pub rate 89960.4 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89962.9 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 10.2 - 50%:  3.0 - 99%: 175.9 - 99.9%: 245.0 - Max: 258.5 | Pub Delay Latency (us) avg: 75.0 - 50%: 45.0 - 99%: 674.0 - 99.9%: 1481.0 - Max: 3581.0
+20:56:58.489 [main] INFO WorkloadGenerator - Pub rate 88442.5 msg/s / 86.4 MB/s | Pub err     0.0 err/s | Cons rate 88292.0 msg/s / 86.2 MB/s | Backlog:  1.8 K | Pub Latency (ms) avg: 53.5 - 50%:  3.3 - 99%: 587.1 - 99.9%: 742.7 - Max: 764.5 | Pub Delay Latency (us) avg: 11587.9 - 50%: 48.0 - 99%: 226470.0 - 99.9%: 239956.0 - Max: 242906.0
+20:57:08.554 [main] INFO WorkloadGenerator - Pub rate 91499.4 msg/s / 89.4 MB/s | Pub err     0.0 err/s | Cons rate 91675.2 msg/s / 89.5 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  6.2 - 50%:  2.9 - 99%: 152.6 - 99.9%: 222.5 - Max: 241.8 | Pub Delay Latency (us) avg: 81.1 - 50%: 45.0 - 99%: 878.0 - 99.9%: 2003.0 - Max: 3752.0
+20:57:18.606 [main] INFO WorkloadGenerator - Pub rate 90019.6 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90019.6 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 11.5 - 50%:  3.1 - 99%: 148.7 - 99.9%: 202.0 - Max: 225.5 | Pub Delay Latency (us) avg: 52.0 - 50%: 36.0 - 99%: 433.0 - 99.9%: 1514.0 - Max: 2514.0
+20:57:28.656 [main] INFO WorkloadGenerator - Pub rate 89990.2 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89990.2 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  2.9 - 50%:  2.8 - 99%:  5.4 - 99.9%: 15.8 - Max: 18.3 | Pub Delay Latency (us) avg: 54.0 - 50%: 36.0 - 99%: 440.0 - 99.9%: 1776.0 - Max: 4720.0
+20:57:38.699 [main] INFO WorkloadGenerator - Pub rate 90011.1 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89985.5 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 17.4 - 50%:  3.3 - 99%: 174.6 - 99.9%: 236.4 - Max: 263.7 | Pub Delay Latency (us) avg: 58.3 - 50%: 36.0 - 99%: 558.0 - 99.9%: 1474.0 - Max: 4417.0
+20:57:48.761 [main] INFO WorkloadGenerator - Pub rate 89923.1 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89923.5 msg/s / 87.8 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  8.0 - 50%:  3.1 - 99%: 134.7 - 99.9%: 199.1 - Max: 228.7 | Pub Delay Latency (us) avg: 54.1 - 50%: 36.0 - 99%: 460.0 - 99.9%: 1607.0 - Max: 4032.0
+20:57:58.805 [main] INFO WorkloadGenerator - Pub rate 90143.1 msg/s / 88.0 MB/s | Pub err     0.0 err/s | Cons rate 90141.9 msg/s / 88.0 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  9.2 - 50%:  3.2 - 99%: 150.8 - 99.9%: 198.0 - Max: 205.2 | Pub Delay Latency (us) avg: 56.0 - 50%: 36.0 - 99%: 479.0 - 99.9%: 1426.0 - Max: 3538.0
+20:58:08.879 [main] INFO WorkloadGenerator - Pub rate 89702.3 msg/s / 87.6 MB/s | Pub err     0.0 err/s | Cons rate 89703.5 msg/s / 87.6 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  8.0 - 50%:  3.0 - 99%: 151.8 - 99.9%: 183.0 - Max: 187.8 | Pub Delay Latency (us) avg: 52.5 - 50%: 36.0 - 99%: 389.0 - 99.9%: 1357.0 - Max: 3250.0
+20:58:18.928 [main] INFO WorkloadGenerator - Pub rate 88997.9 msg/s / 86.9 MB/s | Pub err     0.0 err/s | Cons rate 88983.7 msg/s / 86.9 MB/s | Backlog:  0.4 K | Pub Latency (ms) avg:  7.2 - 50%:  3.0 - 99%: 120.4 - 99.9%: 161.4 - Max: 176.8 | Pub Delay Latency (us) avg: 59.8 - 50%: 37.0 - 99%: 559.0 - 99.9%: 1540.0 - Max: 4212.0
+20:58:28.979 [main] INFO WorkloadGenerator - Pub rate 91223.1 msg/s / 89.1 MB/s | Pub err     0.0 err/s | Cons rate 91236.6 msg/s / 89.1 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  9.8 - 50%:  3.0 - 99%: 157.7 - 99.9%: 205.4 - Max: 232.1 | Pub Delay Latency (us) avg: 58.0 - 50%: 36.0 - 99%: 539.0 - 99.9%: 1514.0 - Max: 2418.0
+20:58:39.065 [main] INFO WorkloadGenerator - Pub rate 89769.7 msg/s / 87.7 MB/s | Pub err     0.0 err/s | Cons rate 89770.0 msg/s / 87.7 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 25.4 - 50%:  3.2 - 99%: 253.9 - 99.9%: 346.0 - Max: 386.8 | Pub Delay Latency (us) avg: 65.2 - 50%: 37.0 - 99%: 706.0 - 99.9%: 1812.0 - Max: 4941.0
+20:58:49.137 [main] INFO WorkloadGenerator - Pub rate 90225.8 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90251.3 msg/s / 88.1 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  8.3 - 50%:  2.9 - 99%: 160.5 - 99.9%: 206.1 - Max: 226.9 | Pub Delay Latency (us) avg: 56.7 - 50%: 36.0 - 99%: 435.0 - 99.9%: 1422.0 - Max: 4855.0
+20:58:59.187 [main] INFO WorkloadGenerator - Pub rate 90022.8 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89997.1 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.3 - 50%:  3.0 - 99%: 131.7 - 99.9%: 183.2 - Max: 189.8 | Pub Delay Latency (us) avg: 58.8 - 50%: 37.0 - 99%: 481.0 - 99.9%: 1530.0 - Max: 4076.0
+20:59:09.248 [main] INFO WorkloadGenerator - Pub rate 89988.2 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90013.9 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 47.9 - 50%:  3.1 - 99%: 568.2 - 99.9%: 642.1 - Max: 664.0 | Pub Delay Latency (us) avg: 8064.1 - 50%: 40.0 - 99%: 184573.0 - 99.9%: 223377.0 - Max: 230595.0
+20:59:19.323 [main] INFO WorkloadGenerator - Pub rate 89975.3 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89975.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 14.4 - 50%:  3.1 - 99%: 202.2 - 99.9%: 264.1 - Max: 295.4 | Pub Delay Latency (us) avg: 62.7 - 50%: 37.0 - 99%: 633.0 - 99.9%: 1763.0 - Max: 3067.0
+20:59:29.384 [main] INFO WorkloadGenerator - Pub rate 89982.3 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89982.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 11.5 - 50%:  3.0 - 99%: 220.0 - 99.9%: 268.0 - Max: 290.7 | Pub Delay Latency (us) avg: 54.9 - 50%: 36.0 - 99%: 444.0 - 99.9%: 1337.0 - Max: 2921.0
+20:59:39.443 [main] INFO WorkloadGenerator - Pub rate 90020.3 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90020.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 15.4 - 50%:  3.1 - 99%: 192.9 - 99.9%: 242.5 - Max: 270.6 | Pub Delay Latency (us) avg: 62.7 - 50%: 37.0 - 99%: 703.0 - 99.9%: 2024.0 - Max: 5672.0
+20:59:43.479 [pool-3-thread-1] INFO NetworkClient - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Node -1 disconnected.
+20:59:43.496 [kafka-producer-network-thread | producer-1] INFO NetworkClient - [Producer clientId=producer-1] Node -1 disconnected.
+20:59:49.506 [main] INFO WorkloadGenerator - Pub rate 86930.0 msg/s / 84.9 MB/s | Pub err     0.0 err/s | Cons rate 86754.1 msg/s / 84.7 MB/s | Backlog:  1.8 K | Pub Latency (ms) avg: 26.7 - 50%:  3.0 - 99%: 439.9 - 99.9%: 537.3 - Max: 579.2 | Pub Delay Latency (us) avg: 870.1 - 50%: 38.0 - 99%: 39080.0 - 99.9%: 71087.0 - Max: 77396.0
+20:59:59.567 [main] INFO WorkloadGenerator - Pub rate 93117.9 msg/s / 90.9 MB/s | Pub err     0.0 err/s | Cons rate 93268.3 msg/s / 91.1 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 42.9 - 50%:  3.4 - 99%: 450.3 - 99.9%: 503.9 - Max: 522.9 | Pub Delay Latency (us) avg: 787.7 - 50%: 38.0 - 99%: 36092.0 - 99.9%: 73444.0 - Max: 81295.0
+21:00:09.620 [main] INFO WorkloadGenerator - Pub rate 90025.8 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90051.4 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  3.2 - 50%:  2.9 - 99%: 17.0 - 99.9%: 41.5 - Max: 48.9 | Pub Delay Latency (us) avg: 51.9 - 50%: 36.0 - 99%: 371.0 - 99.9%: 1301.0 - Max: 2841.0
+21:00:19.662 [main] INFO WorkloadGenerator - Pub rate 90016.6 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90016.6 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 15.9 - 50%:  3.1 - 99%: 194.5 - 99.9%: 261.1 - Max: 294.1 | Pub Delay Latency (us) avg: 60.6 - 50%: 37.0 - 99%: 616.0 - 99.9%: 1713.0 - Max: 2980.0
+21:00:29.707 [main] INFO WorkloadGenerator - Pub rate 89825.8 msg/s / 87.7 MB/s | Pub err     0.0 err/s | Cons rate 89800.0 msg/s / 87.7 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 10.1 - 50%:  3.1 - 99%: 171.8 - 99.9%: 220.6 - Max: 240.1 | Pub Delay Latency (us) avg: 56.8 - 50%: 36.0 - 99%: 526.0 - 99.9%: 1553.0 - Max: 3124.0
+21:00:39.761 [main] INFO WorkloadGenerator - Pub rate 90167.1 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90167.3 msg/s / 88.1 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 16.0 - 50%:  3.3 - 99%: 200.7 - 99.9%: 261.6 - Max: 300.3 | Pub Delay Latency (us) avg: 50.4 - 50%: 36.0 - 99%: 405.0 - 99.9%: 1337.0 - Max: 2385.0
+21:00:43.514 [kafka-admin-client-thread | adminclient-1] INFO NetworkClient - [AdminClient clientId=adminclient-1] Node 1 disconnected.
+21:00:49.824 [main] INFO WorkloadGenerator - Pub rate 89927.8 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89923.6 msg/s / 87.8 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 13.6 - 50%:  3.3 - 99%: 212.1 - 99.9%: 294.7 - Max: 317.6 | Pub Delay Latency (us) avg: 62.5 - 50%: 37.0 - 99%: 608.0 - 99.9%: 1509.0 - Max: 2724.0
+21:00:59.878 [main] INFO WorkloadGenerator - Pub rate 90015.0 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90044.8 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  6.1 - 50%:  3.1 - 99%: 110.8 - 99.9%: 162.1 - Max: 174.0 | Pub Delay Latency (us) avg: 56.9 - 50%: 36.0 - 99%: 498.0 - 99.9%: 1589.0 - Max: 3751.0
+21:01:09.926 [main] INFO WorkloadGenerator - Pub rate 90028.0 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90002.5 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 10.4 - 50%:  3.1 - 99%: 167.5 - 99.9%: 214.8 - Max: 229.6 | Pub Delay Latency (us) avg: 51.4 - 50%: 36.0 - 99%: 365.0 - 99.9%: 1267.0 - Max: 2456.0
+21:01:20.006 [main] INFO WorkloadGenerator - Pub rate 89299.6 msg/s / 87.2 MB/s | Pub err     0.0 err/s | Cons rate 89124.0 msg/s / 87.0 MB/s | Backlog:  2.0 K | Pub Latency (ms) avg: 31.9 - 50%:  3.2 - 99%: 437.0 - 99.9%: 524.1 - Max: 548.8 | Pub Delay Latency (us) avg: 1050.2 - 50%: 38.0 - 99%: 51434.0 - 99.9%: 90593.0 - Max: 98283.0
+21:01:30.067 [main] INFO WorkloadGenerator - Pub rate 90684.3 msg/s / 88.6 MB/s | Pub err     0.0 err/s | Cons rate 90859.8 msg/s / 88.7 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  9.5 - 50%:  3.0 - 99%: 169.1 - 99.9%: 223.3 - Max: 252.6 | Pub Delay Latency (us) avg: 61.9 - 50%: 37.0 - 99%: 662.0 - 99.9%: 1474.0 - Max: 3233.0
+21:01:40.123 [main] INFO WorkloadGenerator - Pub rate 89979.7 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90005.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  8.4 - 50%:  3.3 - 99%: 138.7 - 99.9%: 183.1 - Max: 187.8 | Pub Delay Latency (us) avg: 54.0 - 50%: 36.0 - 99%: 489.0 - 99.9%: 1419.0 - Max: 2600.0
+21:01:50.178 [main] INFO WorkloadGenerator - Pub rate 90019.9 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89994.5 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 16.1 - 50%:  3.2 - 99%: 287.7 - 99.9%: 378.0 - Max: 399.5 | Pub Delay Latency (us) avg: 53.3 - 50%: 36.0 - 99%: 494.0 - 99.9%: 1346.0 - Max: 2628.0
+21:02:00.236 [main] INFO WorkloadGenerator - Pub rate 90007.8 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90033.2 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  9.8 - 50%:  3.2 - 99%: 146.9 - 99.9%: 186.2 - Max: 205.4 | Pub Delay Latency (us) avg: 52.7 - 50%: 36.0 - 99%: 445.0 - 99.9%: 1418.0 - Max: 3316.0
+21:02:10.298 [main] INFO WorkloadGenerator - Pub rate 89986.6 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89986.6 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 41.3 - 50%:  3.4 - 99%: 615.4 - 99.9%: 700.2 - Max: 753.3 | Pub Delay Latency (us) avg: 8457.2 - 50%: 39.0 - 99%: 225334.0 - 99.9%: 262915.0 - Max: 270311.0
+21:02:20.366 [main] INFO WorkloadGenerator - Pub rate 90016.9 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89990.8 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 12.6 - 50%:  3.2 - 99%: 199.5 - 99.9%: 271.5 - Max: 292.2 | Pub Delay Latency (us) avg: 49.6 - 50%: 36.0 - 99%: 388.0 - 99.9%: 1106.0 - Max: 1995.0
+21:02:30.444 [main] INFO WorkloadGenerator - Pub rate 89793.5 msg/s / 87.7 MB/s | Pub err     0.0 err/s | Cons rate 89792.7 msg/s / 87.7 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  9.3 - 50%:  3.2 - 99%: 168.7 - 99.9%: 204.0 - Max: 225.1 | Pub Delay Latency (us) avg: 50.3 - 50%: 36.0 - 99%: 395.0 - 99.9%: 1078.0 - Max: 2380.0
+21:02:40.510 [main] INFO WorkloadGenerator - Pub rate 90140.2 msg/s / 88.0 MB/s | Pub err     0.0 err/s | Cons rate 90167.1 msg/s / 88.1 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 46.3 - 50%:  3.7 - 99%: 399.3 - 99.9%: 517.0 - Max: 546.0 | Pub Delay Latency (us) avg: 433.7 - 50%: 39.0 - 99%: 14647.0 - 99.9%: 47963.0 - Max: 55069.0
+21:02:50.578 [main] INFO WorkloadGenerator - Pub rate 90069.6 msg/s / 88.0 MB/s | Pub err     0.0 err/s | Cons rate 90044.0 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  2.9 - 50%:  2.8 - 99%:  4.8 - 99.9%: 19.6 - Max: 25.3 | Pub Delay Latency (us) avg: 55.4 - 50%: 38.0 - 99%: 364.0 - 99.9%: 1209.0 - Max: 2583.0
+21:03:00.623 [main] INFO WorkloadGenerator - Pub rate 90050.4 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90049.3 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 40.3 - 50%:  3.3 - 99%: 530.0 - 99.9%: 657.5 - Max: 683.6 | Pub Delay Latency (us) avg: 5032.4 - 50%: 40.0 - 99%: 148786.0 - 99.9%: 167087.0 - Max: 171418.0
+21:03:10.711 [main] INFO WorkloadGenerator - Pub rate 85802.8 msg/s / 83.8 MB/s | Pub err     0.0 err/s | Cons rate 85729.1 msg/s / 83.7 MB/s | Backlog:  1.0 K | Pub Latency (ms) avg: 28.9 - 50%:  3.0 - 99%: 611.5 - 99.9%: 681.5 - Max: 704.9 | Pub Delay Latency (us) avg: 1866.1 - 50%: 36.0 - 99%: 1202.0 - 99.9%: 258093.0 - Max: 266651.0
+21:03:20.819 [main] INFO WorkloadGenerator - Pub rate 93994.0 msg/s / 91.8 MB/s | Pub err     0.0 err/s | Cons rate 94068.6 msg/s / 91.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg: 17.1 - 50%:  3.0 - 99%: 240.9 - 99.9%: 523.6 - Max: 646.5 | Pub Delay Latency (us) avg: 5802.8 - 50%: 38.0 - 99%: 195982.0 - 99.9%: 248121.0 - Max: 261173.0
+21:03:30.915 [main] INFO WorkloadGenerator - Pub rate 90029.4 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90055.1 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 36.1 - 50%:  3.2 - 99%: 489.4 - 99.9%: 550.4 - Max: 583.4 | Pub Delay Latency (us) avg: 2446.7 - 50%: 37.0 - 99%: 100009.0 - 99.9%: 135809.0 - Max: 142274.0
+21:03:41.010 [main] INFO WorkloadGenerator - Pub rate 90050.2 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90050.2 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  7.1 - 50%:  3.0 - 99%: 133.7 - 99.9%: 203.5 - Max: 224.8 | Pub Delay Latency (us) avg: 54.7 - 50%: 36.0 - 99%: 493.0 - 99.9%: 1395.0 - Max: 2869.0
+21:03:51.061 [main] INFO WorkloadGenerator - Pub rate 90063.7 msg/s / 88.0 MB/s | Pub err     0.0 err/s | Cons rate 90063.7 msg/s / 88.0 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  4.0 - 50%:  2.9 - 99%: 47.4 - 99.9%: 89.6 - Max: 110.2 | Pub Delay Latency (us) avg: 54.3 - 50%: 36.0 - 99%: 461.0 - 99.9%: 1605.0 - Max: 3790.0
+21:04:01.110 [main] INFO WorkloadGenerator - Pub rate 90005.8 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90005.8 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 17.5 - 50%:  3.1 - 99%: 243.7 - 99.9%: 321.4 - Max: 339.3 | Pub Delay Latency (us) avg: 54.8 - 50%: 36.0 - 99%: 406.0 - 99.9%: 1955.0 - Max: 8911.0
+21:04:11.163 [main] INFO WorkloadGenerator - Pub rate 90008.1 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90008.1 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  6.3 - 50%:  3.1 - 99%: 104.7 - 99.9%: 152.2 - Max: 160.6 | Pub Delay Latency (us) avg: 57.5 - 50%: 38.0 - 99%: 457.0 - 99.9%: 1242.0 - Max: 2146.0
+21:04:21.209 [main] INFO WorkloadGenerator - Pub rate 90006.3 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90006.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 13.3 - 50%:  3.2 - 99%: 191.5 - 99.9%: 220.7 - Max: 239.3 | Pub Delay Latency (us) avg: 54.6 - 50%: 36.0 - 99%: 483.0 - 99.9%: 1427.0 - Max: 2766.0
+21:04:31.275 [main] INFO WorkloadGenerator - Pub rate 89955.2 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89955.2 msg/s / 87.8 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 34.6 - 50%:  3.2 - 99%: 484.8 - 99.9%: 598.4 - Max: 605.4 | Pub Delay Latency (us) avg: 3382.1 - 50%: 38.0 - 99%: 108569.0 - 99.9%: 152575.0 - Max: 158691.0
+21:04:41.338 [main] INFO WorkloadGenerator - Pub rate 90055.0 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90029.1 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.2 - 50%:  3.0 - 99%: 137.6 - 99.9%: 192.9 - Max: 212.5 | Pub Delay Latency (us) avg: 54.2 - 50%: 36.0 - 99%: 439.0 - 99.9%: 1386.0 - Max: 2716.0
+21:04:51.387 [main] INFO WorkloadGenerator - Pub rate 90017.7 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90043.7 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 21.5 - 50%:  3.2 - 99%: 296.3 - 99.9%: 413.3 - Max: 460.6 | Pub Delay Latency (us) avg: 61.5 - 50%: 37.0 - 99%: 549.0 - 99.9%: 1489.0 - Max: 4882.0
+21:05:01.433 [main] INFO WorkloadGenerator - Pub rate 89782.9 msg/s / 87.7 MB/s | Pub err     0.0 err/s | Cons rate 89782.9 msg/s / 87.7 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  6.9 - 50%:  3.1 - 99%: 121.2 - 99.9%: 183.8 - Max: 191.9 | Pub Delay Latency (us) avg: 55.3 - 50%: 36.0 - 99%: 433.0 - 99.9%: 1700.0 - Max: 3349.0
+21:05:11.485 [main] INFO WorkloadGenerator - Pub rate 90172.6 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90147.5 msg/s / 88.0 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  8.6 - 50%:  3.0 - 99%: 145.0 - 99.9%: 194.7 - Max: 216.8 | Pub Delay Latency (us) avg: 59.1 - 50%: 36.0 - 99%: 603.0 - 99.9%: 1567.0 - Max: 2985.0
+21:05:21.535 [main] INFO WorkloadGenerator - Pub rate 89987.1 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90012.3 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  8.3 - 50%:  3.0 - 99%: 146.4 - 99.9%: 188.4 - Max: 197.2 | Pub Delay Latency (us) avg: 49.4 - 50%: 36.0 - 99%: 363.0 - 99.9%: 1096.0 - Max: 2441.0
+21:05:31.602 [main] INFO WorkloadGenerator - Pub rate 89868.3 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89868.3 msg/s / 87.8 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  7.8 - 50%:  3.2 - 99%: 120.8 - 99.9%: 160.8 - Max: 180.2 | Pub Delay Latency (us) avg: 73.2 - 50%: 39.0 - 99%: 874.0 - 99.9%: 2069.0 - Max: 3491.0
+21:05:41.644 [main] INFO WorkloadGenerator - Pub rate 90214.0 msg/s / 88.1 MB/s | Pub err     0.0 err/s | Cons rate 90214.0 msg/s / 88.1 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  7.7 - 50%:  3.2 - 99%: 100.6 - 99.9%: 174.0 - Max: 207.4 | Pub Delay Latency (us) avg: 64.4 - 50%: 37.0 - 99%: 701.0 - 99.9%: 1551.0 - Max: 2384.0
+21:05:43.662 [kafka-admin-client-thread | adminclient-1] INFO NetworkClient - [AdminClient clientId=adminclient-1] Node 1 disconnected.
+21:05:51.683 [main] INFO WorkloadGenerator - Pub rate 90004.9 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90004.9 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  5.0 - 50%:  3.1 - 99%: 53.0 - 99.9%: 85.5 - Max: 91.3 | Pub Delay Latency (us) avg: 54.9 - 50%: 36.0 - 99%: 506.0 - 99.9%: 1442.0 - Max: 2720.0
+21:06:01.727 [main] INFO WorkloadGenerator - Pub rate 89926.4 msg/s / 87.8 MB/s | Pub err     0.0 err/s | Cons rate 89926.4 msg/s / 87.8 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg: 10.9 - 50%:  3.1 - 99%: 199.0 - 99.9%: 295.1 - Max: 323.7 | Pub Delay Latency (us) avg: 57.9 - 50%: 36.0 - 99%: 492.0 - 99.9%: 2021.0 - Max: 7454.0
+21:06:11.776 [main] INFO WorkloadGenerator - Pub rate 90025.8 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89999.9 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  4.6 - 50%:  3.2 - 99%: 50.4 - 99.9%: 107.0 - Max: 125.4 | Pub Delay Latency (us) avg: 53.2 - 50%: 36.0 - 99%: 446.0 - 99.9%: 1484.0 - Max: 3577.0
+21:06:21.823 [main] INFO WorkloadGenerator - Pub rate 89987.5 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 89986.9 msg/s / 87.9 MB/s | Backlog:  0.3 K | Pub Latency (ms) avg:  7.5 - 50%:  3.0 - 99%: 139.1 - 99.9%: 222.1 - Max: 245.7 | Pub Delay Latency (us) avg: 53.9 - 50%: 36.0 - 99%: 442.0 - 99.9%: 1322.0 - Max: 3827.0
+21:06:31.870 [main] INFO WorkloadGenerator - Pub rate 90014.7 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90041.2 msg/s / 87.9 MB/s | Backlog:  0.0 K | Pub Latency (ms) avg:  4.3 - 50%:  3.0 - 99%: 44.7 - 99.9%: 101.7 - Max: 153.1 | Pub Delay Latency (us) avg: 55.6 - 50%: 36.0 - 99%: 470.0 - 99.9%: 1424.0 - Max: 2539.0
+21:06:41.909 [main] INFO WorkloadGenerator - Pub rate 90047.1 msg/s / 87.9 MB/s | Pub err     0.0 err/s | Cons rate 90031.9 msg/s / 87.9 MB/s | Backlog:  0.2 K | Pub Latency (ms) avg:  7.7 - 50%:  3.3 - 99%: 114.6 - 99.9%: 178.8 - Max: 195.8 | Pub Delay Latency (us) avg: 52.7 - 50%: 36.0 - 99%: 463.0 - 99.9%: 1469.0 - Max: 2583.0
+21:06:51.953 [main] INFO WorkloadGenerator - Pub rate 89665.7 msg/s / 87.6 MB/s | Pub err     0.0 err/s | Cons rate 89630.5 msg/s / 87.5 MB/s | Backlog:  0.5 K | Pub Latency (ms) avg:  6.7 - 50%:  3.2 - 99%: 81.4 - 99.9%: 141.1 - Max: 168.7 | Pub Delay Latency (us) avg: 62.4 - 50%: 37.0 - 99%: 672.0 - 99.9%: 1559.0 - Max: 3409.0
+21:06:52.010 [main] INFO WorkloadGenerator - ----- Aggregated Pub Latency (ms) avg: 14.9 - 50%:  3.1 - 95%: 91.7 - 99%: 258.0 - 99.9%: 551.2 - 99.99%: 670.1 - Max: 764.5 | Pub Delay (us)  avg: 695.7 - 50%: 38.0 - 95%: 186.0 - 99%: 1068.0 - 99.9%: 176091.0 - 99.99%: 245682.0 - Max: 270311.0
+21:06:52.272 [main] INFO KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+21:06:52.277 [main] INFO Metrics - Metrics scheduler closed
+21:06:52.278 [main] INFO Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+21:06:52.278 [main] INFO Metrics - Metrics reporters closed
+21:06:52.279 [main] INFO AppInfoParser - App info kafka.producer for producer-1 unregistered
+21:06:52.379 [main] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Revoke previously assigned partitions test-topic-0000000-rTNKcvc-0, test-topic-0000000-rTNKcvc-1, test-topic-0000000-rTNKcvc-2, test-topic-0000000-rTNKcvc-3, test-topic-0000000-rTNKcvc-4, test-topic-0000000-rTNKcvc-5, test-topic-0000000-rTNKcvc-6, test-topic-0000000-rTNKcvc-7, test-topic-0000000-rTNKcvc-8, test-topic-0000000-rTNKcvc-9, test-topic-0000000-rTNKcvc-10, test-topic-0000000-rTNKcvc-11, test-topic-0000000-rTNKcvc-12, test-topic-0000000-rTNKcvc-13, test-topic-0000000-rTNKcvc-14, test-topic-0000000-rTNKcvc-15
+21:06:52.380 [main] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Member consumer-sub-000-igwBpfA-1-68c709e2-5545-48b6-a29b-8ceae4ed3f90 sending LeaveGroup request to coordinator 10.84.0.247:19092 (id: 2147483646 rack: null) due to the consumer is being closed
+21:06:52.381 [main] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Resetting generation and member id due to: consumer pro-actively leaving the group
+21:06:52.381 [main] INFO ConsumerCoordinator - [Consumer clientId=consumer-sub-000-igwBpfA-1, groupId=sub-000-igwBpfA] Request joining group due to: consumer pro-actively leaving the group
+21:06:52.580 [main] INFO Metrics - Metrics scheduler closed
+21:06:52.580 [main] INFO Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+21:06:52.580 [main] INFO Metrics - Metrics reporters closed
+21:06:52.583 [main] INFO AppInfoParser - App info kafka.consumer for consumer-sub-000-igwBpfA-1 unregistered
+21:06:52.583 [main] INFO KafkaProducer - [Producer clientId=producer-1] Closing the Kafka producer with timeoutMillis = 9223372036854775807 ms.
+21:06:52.583 [main] INFO Metrics - Metrics scheduler closed
+21:06:52.583 [main] INFO Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+21:06:52.583 [main] INFO Metrics - Metrics reporters closed
+21:06:52.583 [main] INFO AppInfoParser - App info kafka.producer for producer-1 unregistered
+21:06:52.584 [kafka-admin-client-thread | adminclient-1] INFO AppInfoParser - App info kafka.admin.client for adminclient-1 unregistered
+21:06:52.586 [kafka-admin-client-thread | adminclient-1] INFO Metrics - Metrics scheduler closed
+21:06:52.586 [kafka-admin-client-thread | adminclient-1] INFO Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+21:06:52.586 [kafka-admin-client-thread | adminclient-1] INFO Metrics - Metrics reporters closed
+21:06:52.586 [main] INFO Benchmark - Writing test result into /home/ubuntu/results/omb-client-018-capacity90k-1-kafka/result.json

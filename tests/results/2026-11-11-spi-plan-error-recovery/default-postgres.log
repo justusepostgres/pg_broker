@@ -1,0 +1,61 @@
+2026-11-11 03:39:02.731 +04 [99086] LOG:  starting PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit
+2026-11-11 03:39:02.732 +04 [99086] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-11-11 03:39:02.732 +04 [99086] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55432"
+2026-11-11 03:39:02.734 +04 [99089] LOG:  database system was shut down at 2026-11-11 03:39:02 +04
+2026-11-11 03:39:02.736 +04 [99086] LOG:  database system is ready to accept connections
+2026-11-11 03:39:04.307 +04 [99105] ERROR:  injected cached-plan SQL failure
+2026-11-11 03:39:04.307 +04 [99105] CONTEXT:  PL/pgSQL function test_735b0ee6f4a049f980cca63b4bfb46f6() line 3 at RAISE
+	SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-11 03:39:04.307 +04 [99105] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-11 03:39:04.310 +04 [99105] ERROR:  injected cached-plan SQL failure
+2026-11-11 03:39:04.310 +04 [99105] CONTEXT:  PL/pgSQL function test_3dd139895fb24492a630ea7e6212bd4d() line 3 at RAISE
+	SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-11 03:39:04.310 +04 [99105] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-11 03:39:04.312 +04 [99105] ERROR:  injected cached-plan SQL failure
+2026-11-11 03:39:04.312 +04 [99105] CONTEXT:  PL/pgSQL function test_ba75181f82164d73bf9a4bc49fed305c() line 3 at RAISE
+	SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-11 03:39:04.312 +04 [99105] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-11 03:39:05.092 +04 [99120] ERROR:  permission denied for function broker_append_bytes
+2026-11-11 03:39:05.092 +04 [99120] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-11 03:39:05.570 +04 [99128] ERROR:  new row for relation "batches" violates check constraint "test_183afcd5dcda4f3097cc9e1a60ae370d"
+2026-11-11 03:39:05.570 +04 [99128] DETAIL:  Failing row contains (test_9e56e541b50040dcb3a41b2086068386, 0, 1, 1, \x00000000000000000000004000000000024d22476800000000000000000000..., 2000, [2000], 2026-11-11 03:39:05.569941+04).
+2026-11-11 03:39:05.570 +04 [99128] CONTEXT:  SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-11 03:39:05.570 +04 [99128] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-11 03:39:05.932 +04 [99101] ERROR:  injected append failure
+2026-11-11 03:39:05.932 +04 [99101] CONTEXT:  PL/pgSQL function test_produce_test_2734768ac9fe4726a9e2e61c07d6b69d() line 1 at RAISE
+	SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-11 03:39:05.932 +04 [99101] STATEMENT:  
+	WITH RECURSIVE appended(ord, response) AS (
+	    VALUES (0, NULL::jsonb)
+	    UNION ALL
+	    SELECT a.ord + 1, public.broker_append_bytes(
+	        ($1::text[])[a.ord+1], ($2::integer[])[a.ord+1], ($3::bytea[])[a.ord+1])
+	    FROM appended a WHERE a.ord < cardinality($1::text[])
+	)
+	SELECT coalesce(jsonb_agg(response ORDER BY ord), '[]'::jsonb)
+	FROM appended WHERE ord > 0
+	
+2026-11-11 03:39:05.932 +04 [99101] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-11-11 03:39:05.932 +04 [99101] STATEMENT:  SET LOCAL statement_timeout=0
+2026-11-11 03:39:06.997 +04 [99086] LOG:  received fast shutdown request
+2026-11-11 03:39:06.997 +04 [99086] LOG:  aborting any active transactions
+2026-11-11 03:39:06.998 +04 [99086] LOG:  background worker "logical replication launcher" (PID 99092) exited with exit code 1
+2026-11-11 03:39:06.998 +04 [99087] LOG:  shutting down
+2026-11-11 03:39:06.998 +04 [99087] LOG:  checkpoint starting: shutdown immediate
+2026-11-11 03:39:07.005 +04 [99087] LOG:  checkpoint complete: wrote 199 buffers (1.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.007 s; sync files=135, longest=0.001 s, average=0.001 s; distance=1089 kB, estimate=1089 kB; lsn=0/162AFC0, redo lsn=0/162AFC0
+2026-11-11 03:39:07.007 +04 [99086] LOG:  database system is shut down

@@ -10,6 +10,8 @@ crate-type = ["cdylib", "lib"]
 default = ["pg17"]
 pg17 = ["pgrx/pg17"]
 pg_test = []
+# Experimental performance candidate; production builds retain the uncached path.
+spi-plan-cache = []
 [dependencies]
 pgrx = "=0.16.1"
 serde_json.workspace = true

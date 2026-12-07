@@ -89,7 +89,10 @@ async fn leader(nodes: &[Option<Node>]) -> usize {
     .unwrap()
 }
 async fn applied(pools: &[Pool], indices: &[usize], expected: i64) {
-    tokio::time::timeout(Duration::from_secs(15), async {
+    applied_within(pools, indices, expected, Duration::from_secs(15)).await;
+}
+async fn applied_within(pools: &[Pool], indices: &[usize], expected: i64, limit: Duration) {
+    tokio::time::timeout(limit, async {
         loop {
             let mut done = true;
             for &i in indices {
@@ -107,13 +110,19 @@ async fn applied(pools: &[Pool], indices: &[usize], expected: i64) {
 #[tokio::test]
 #[ignore = "requires disposable SQL0.1.20 with database creation privilege"]
 async fn tcp_quorum_replicates_elects_recovers_and_requires_majority() {
-    quorum_case(false).await;
+    quorum_case(false, 1).await;
 }
 
 #[tokio::test]
 #[ignore = "requires three explicitly disposable PostgreSQL servers"]
 async fn tcp_quorum_survives_leader_postgres_crash() {
-    quorum_case(true).await;
+    quorum_case(true, 1).await;
+}
+
+#[tokio::test]
+#[ignore = "requires disposable SQL0.1.20 with database creation privilege"]
+async fn tcp_quorum_recovers_replica_with_over_4096_missing_entries() {
+    quorum_case(false, 5001).await;
 }
 
 async fn postgres_control(index: usize, action: &str) {
@@ -157,7 +166,7 @@ async fn postgres_control(index: usize, action: &str) {
     .unwrap();
 }
 
-async fn quorum_case(crash: bool) {
+async fn quorum_case(crash: bool, offline_appends: u64) {
     let config: PgConfig = std::env::var("DATABASE_URL").unwrap().parse().unwrap();
     let configs: Vec<PgConfig> = if crash {
         let dsns: Vec<String> =
@@ -234,14 +243,52 @@ async fn quorum_case(crash: bool) {
     assert_ne!(first, second);
     let survivors: Vec<_> = (0..3).filter(|&i| i != first).collect();
     applied(&pools, &survivors, 1).await;
-    nodes[second]
-        .as_ref()
-        .unwrap()
-        .raft
-        .client_write(command(1))
-        .await
-        .unwrap();
-    applied(&pools, &survivors, 2).await;
+    tokio::time::timeout(Duration::from_secs(90), async {
+        for index in 1..=offline_appends {
+            nodes[second]
+                .as_ref()
+                .unwrap()
+                .raft
+                .client_write(command(index))
+                .await
+                .unwrap();
+        }
+    })
+    .await
+    .unwrap();
+    let before_rejoin = (offline_appends + 1) as i64;
+    applied(&pools, &survivors, before_rejoin).await;
+    if offline_appends > 4096 {
+        // The stopped replica has not participated in the acknowledged suffix.
+        assert!(offset(&pools[first], "quorum").await <= 1);
+        let oldest: Option<serde_json::Value> = pools[first]
+            .get()
+            .await
+            .unwrap()
+            .query_one(
+                "SELECT applied FROM broker.raft_partition_state WHERE group_key='quorum'",
+                &[],
+            )
+            .await
+            .unwrap()
+            .get(0);
+        let newest: serde_json::Value = pools[second]
+            .get()
+            .await
+            .unwrap()
+            .query_one(
+                "SELECT applied FROM broker.raft_partition_state WHERE group_key='quorum'",
+                &[],
+            )
+            .await
+            .unwrap()
+            .get(0);
+        let old_index = oldest
+            .as_ref()
+            .and_then(|id| id["index"].as_u64())
+            .unwrap_or(0);
+        assert!(newest["index"].as_u64().unwrap() - old_index > 4096);
+    }
     if crash {
         postgres_control(first, "start").await;
         pools[first].close();
@@ -258,16 +305,21 @@ async fn quorum_case(crash: bool) {
         )
         .await,
     );
-    applied(&pools, &[0, 1, 2], 2).await;
+    if offline_appends > 4096 {
+        applied_within(&pools, &[0, 1, 2], before_rejoin, Duration::from_secs(60)).await;
+    } else {
+        applied(&pools, &[0, 1, 2], before_rejoin).await;
+    }
     let current = leader(&nodes).await;
     nodes[current]
         .as_ref()
         .unwrap()
         .raft
-        .client_write(command(2))
+        .client_write(command(before_rejoin as u64))
         .await
         .unwrap();
-    applied(&pools, &[0, 1, 2], 3).await;
+    let complete = before_rejoin + 1;
+    applied(&pools, &[0, 1, 2], complete).await;
     let mut copies = Vec::new();
     for p in &pools {
         let rows = p.get().await.unwrap().query("SELECT base_offset,data FROM broker.batches WHERE topic='quorum' AND partition=0 ORDER BY base_offset", &[]).await.unwrap();
@@ -279,7 +331,7 @@ async fn quorum_case(crash: bool) {
     }
     assert_eq!(
         copies[0].iter().map(|r| r.0).collect::<Vec<_>>(),
-        vec![0, 1, 2]
+        (0..complete).collect::<Vec<_>>()
     );
     assert_eq!(copies[0], copies[1]);
     assert_eq!(copies[1], copies[2]);
@@ -294,14 +346,14 @@ async fn quorum_case(crash: bool) {
             .as_ref()
             .unwrap()
             .raft
-            .client_write(command(3)),
+            .client_write(command(complete as u64)),
     )
     .await;
     assert!(
         !matches!(result, Ok(Ok(_))),
         "minority must not acknowledge writes"
     );
-    assert_eq!(offset(&pools[current], "quorum").await, 3);
+    assert_eq!(offset(&pools[current], "quorum").await, complete);
     nodes[current].take().unwrap().stop().await;
     for (i, p) in pools.into_iter().enumerate() {
         p.close();

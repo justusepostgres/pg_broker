@@ -1,0 +1,21 @@
+{
+  "binary": "/home/ubuntu/candidate-queryreset018/pg-broker-gateway",
+  "binary_sha256": "9130352c6bdd0a78321ce4bbea5ea4badb9714f23222f2abfab86b433c6bf43e",
+  "sql_version": "0.1.18",
+  "phase": "handoff-retry",
+  "unit": "omb-cloud-pair-018-capacity85k-3.service",
+  "label": "018-capacity85k-3",
+  "order": "kafka-first",
+  "rate": "85k",
+  "runner_sha256": "01d3cc225a10f017813f283b2c1518d29a00ba9750de746a918c4ee3bf5ba29a",
+  "volume_size_gib": 1024,
+  "vpus_per_gb": 10,
+  "candidate_pair": true,
+  "diagnostic_broker_only": false,
+  "diagnostic_timing": false,
+  "diagnostic_commit_delay_us": 0,
+  "scope": "Cloud-hosted handoff; fixed RF1 measurement, not capacity or distributed acceptance",
+  "invocation": "66abc91e7ae9417392d02a95f1c0ddba",
+  "system": "kafka",
+  "last_error": "Command '['/usr/bin/python3', '/home/ubuntu/omb-cloud-controller/remote_client.py', 'collect', '/home/ubuntu/omb-cloud-controller/control-018-capacity85k-3/kafka/client']' returned non-zero exit status 1."
+}

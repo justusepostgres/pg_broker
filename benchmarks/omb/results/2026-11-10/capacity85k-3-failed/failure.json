@@ -1,0 +1,27 @@
+{
+  "reason": "Pinned Java preflight rejected updated 17.0.21.0.3; measurement never started",
+  "client": {
+    "MainPID": "0",
+    "Result": "exit-code",
+    "ExecMainStatus": "1",
+    "SubState": "failed",
+    "InvocationID": "b3c753cded20405086de5fa5ea2654e5"
+  },
+  "server_before_stop": {
+    "omb-cloud-controller-capacity85k-3.service": {
+      "MainPID": "407590",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "running",
+      "InvocationID": "a5d2845d0ff9493fbf060640264be4fd"
+    },
+    "omb-cloud-pair-018-capacity85k-3.service": {
+      "MainPID": "407609",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "SubState": "running",
+      "InvocationID": "66abc91e7ae9417392d02a95f1c0ddba"
+    }
+  },
+  "action": "Stopped exact original controller/pair after verified terminal client failure; no restart"
+}

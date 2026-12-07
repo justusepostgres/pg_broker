@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-10T18:37:41.759244+00:00",
+  "unit_tests": 11,
+  "postgres_tests": 13,
+  "offline_acknowledged_appends": 5001,
+  "clippy": "passed with warnings denied",
+  "source_sha256": {
+    "src/alpha_quorum_tests.rs": "53dd3e0f9610bf64464fe342504a3df8a223d9cbd72459a7a5787ce2aef84a20",
+    "src/alpha_replication.rs": "d1546a1f12f893db92eb753e0ad821f866733a88e213956cc3dca861080d3f17",
+    "src/alpha_log.rs": "a6d31830beeeb3737dbcd55fbe067d6c79941ed554fcd7deae25ab9dbdc48a90",
+    "Cargo.toml": "824fd519e3ccdd59ec2dc71090bf007ec595d48af12f3c8124aee5f26a8ae8b5",
+    "Cargo.lock": "3355066f5774bb30aa087e49ce7fcf72b2300df39db06fa5d74b7cb6a37ec052",
+    "run-postgres-tests.py": "f8113381fd7dd469edd63a3c61dbedfda76410c548eaf8c12601a636edafc44e"
+  },
+  "scope": "Real loopback TCP engines with separate databases on one physical host. Includes the existing three-PostgreSQL-process crash test. Not independent-host RF3, snapshot installation or performance acceptance."
+}

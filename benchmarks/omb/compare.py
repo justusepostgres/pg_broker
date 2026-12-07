@@ -93,8 +93,8 @@ def compare_pair(directory, reference_system, candidate_system):
 
 
 def compare(directories, reference_system='kafka', candidate_system='broker', verify_environment=False,
-            *, expected_sql_version='0.1.7', expected_gateway_sha256=None):
-    if (expected_sql_version != '0.1.7' or expected_gateway_sha256 is not None) and not verify_environment:
+            *, expected_sql_version='0.1.7', expected_gateway_sha256=None, expected_extension_sha256=None):
+    if (expected_sql_version != '0.1.7' or expected_gateway_sha256 is not None or expected_extension_sha256 is not None) and not verify_environment:
         raise ValueError('candidate contracts require environment verification')
     for system in (reference_system, candidate_system):
         if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', system):
@@ -117,7 +117,10 @@ def compare(directories, reference_system='kafka', candidate_system='broker', ve
         configurations.add(config)
         if verify_environment:
             from environment import verify
-            result['environment'] = verify(directory, expected_sql_version=expected_sql_version, expected_gateway_sha256=expected_gateway_sha256)
+            extension_contract = ({'expected_extension_sha256': expected_extension_sha256}
+                                  if expected_extension_sha256 is not None else {})
+            result['environment'] = verify(directory, expected_sql_version=expected_sql_version,
+                                           expected_gateway_sha256=expected_gateway_sha256, **extension_contract)
             identifiers = set(result['environment']['stores'])
             if stores & identifiers:
                 raise ValueError('trials reuse captured store or container identities')
@@ -144,5 +147,6 @@ if __name__ == '__main__':
     parser.add_argument('--candidate', default='broker')
     parser.add_argument('--expected-sql-version', choices=('0.1.7','0.1.18'), default='0.1.7')
     parser.add_argument('--expected-gateway-sha256')
+    parser.add_argument('--expected-extension-sha256')
     args = parser.parse_args()
-    print(json.dumps(compare(args.directories, args.reference, args.candidate, args.verify_environment, expected_sql_version=args.expected_sql_version, expected_gateway_sha256=args.expected_gateway_sha256), indent=2, allow_nan=False))
+    print(json.dumps(compare(args.directories, args.reference, args.candidate, args.verify_environment, expected_sql_version=args.expected_sql_version, expected_gateway_sha256=args.expected_gateway_sha256, expected_extension_sha256=args.expected_extension_sha256), indent=2, allow_nan=False))

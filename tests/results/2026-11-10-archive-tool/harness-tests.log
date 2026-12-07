@@ -1,0 +1,317 @@
+test_copy_only_retains_original (test_archive_kafka_store.ArchiveTests.test_copy_only_retains_original) ... ok
+test_corrupted_copy_never_reclaims_original (test_archive_kafka_store.ArchiveTests.test_corrupted_copy_never_reclaims_original) ... ok
+test_existing_target_is_never_overwritten (test_archive_kafka_store.ArchiveTests.test_existing_target_is_never_overwritten) ... ok
+test_inventory_rejects_symlinks_and_detects_changed_bytes (test_archive_kafka_store.ArchiveTests.test_inventory_rejects_symlinks_and_detects_changed_bytes) ... ok
+test_verified_reclaim_preserves_bytes_and_original_path (test_archive_kafka_store.ArchiveTests.test_verified_reclaim_preserves_bytes_and_original_path) ... ok
+test_wrong_invocation_or_running_workload_blocks_transfer (test_archive_kafka_store.ArchiveTests.test_wrong_invocation_or_running_workload_blocks_transfer) ... ok
+test_explicit_candidate_pair_preserves_mode_and_durability_constraints (test_candidate_pair.CandidatePairRunnerTests.test_explicit_candidate_pair_preserves_mode_and_durability_constraints) ... ok
+test_110k_preserves_full_duration_and_all_other_workload_fields (test_capacity_workload.CapacityWorkloadTests.test_110k_preserves_full_duration_and_all_other_workload_fields) ... ok
+test_real_runner_prefix_accepts_110k_only_with_candidate_contract (test_capacity_workload.CapacityWorkloadTests.test_real_runner_prefix_accepts_110k_only_with_candidate_contract) ... ok
+test_counts_events_not_exception_stack_frames (test_client_events.ClientEventsTests.test_counts_events_not_exception_stack_frames) ... ok
+test_empty_and_different_format_do_not_invent_events (test_client_events.ClientEventsTests.test_empty_and_different_format_do_not_invent_events) ... ok
+test_info_fetch_diagnostic_is_visible_without_inventing_errors (test_client_events.ClientEventsTests.test_info_fetch_diagnostic_is_visible_without_inventing_errors) ... ok
+test_100k_records_profile_and_enforces_larger_preflight (test_cloud_controller.CloudControllerTests.test_100k_records_profile_and_enforces_larger_preflight) ... ok
+test_100k_rejects_old_runner_before_creating_state (test_cloud_controller.CloudControllerTests.test_100k_rejects_old_runner_before_creating_state) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: 85k/100k/110k requires a reviewed runner supporting the selected rate, with its explicit digest
+ok
+test_110k_candidate_pair_uses_both_systems_and_larger_headroom (test_cloud_controller.CloudControllerTests.test_110k_candidate_pair_uses_both_systems_and_larger_headroom) ... ok
+test_110k_rejects_old_runner_before_creating_state (test_cloud_controller.CloudControllerTests.test_110k_rejects_old_runner_before_creating_state) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: 85k/100k/110k requires a reviewed runner supporting the selected rate, with its explicit digest
+ok
+test_85k_forwards_rate_and_requires_full_storage_headroom (test_cloud_controller.CloudControllerTests.test_85k_forwards_rate_and_requires_full_storage_headroom) ... ok
+test_85k_rejects_old_runner_before_creating_state (test_cloud_controller.CloudControllerTests.test_85k_rejects_old_runner_before_creating_state) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: 85k/100k/110k requires a reviewed runner supporting the selected rate, with its explicit digest
+ok
+test_bulk_candidate_records_artifacts_and_selects_sql (test_cloud_controller.CloudControllerTests.test_bulk_candidate_records_artifacts_and_selects_sql) ... ok
+test_bulk_candidate_rejects_ambiguous_or_unsafe_configuration (test_cloud_controller.CloudControllerTests.test_bulk_candidate_rejects_ambiguous_or_unsafe_configuration) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: bulk commit candidate requires timed diagnosis with default commit delay
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: candidate requires explicit SHA-256
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: invalid candidate binary path
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: bulk commit candidate requires timed diagnosis with default commit delay
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: invalid candidate binary path
+ok
+test_candidate_pair_rejects_missing_contract_or_instrumentation (test_cloud_controller.CloudControllerTests.test_candidate_pair_rejects_missing_contract_or_instrumentation) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: candidate pair requires SQL18, an explicit reviewed binary/runner, and no diagnostic instrumentation
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: candidate pair requires SQL18, an explicit reviewed binary/runner, and no diagnostic instrumentation
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: timing requires broker-only diagnostic mode
+usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: broker-only diagnosis requires 100k and broker-first
+ok
+test_commit_delay_requires_timing (test_cloud_controller.CloudControllerTests.test_commit_delay_requires_timing) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: commit-delay experiment requires diagnostic timing
+ok
+test_commit_delay_setting_forwarded_and_verified (test_cloud_controller.CloudControllerTests.test_commit_delay_setting_forwarded_and_verified) ... ok
+test_diagnostic_rejects_kafka_first (test_cloud_controller.CloudControllerTests.test_diagnostic_rejects_kafka_first) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: broker-only diagnosis requires 100k and broker-first
+ok
+test_diagnostic_runs_only_broker_and_never_compares (test_cloud_controller.CloudControllerTests.test_diagnostic_runs_only_broker_and_never_compares) ... ok
+test_partition_guard_candidate_selects_sql18 (test_cloud_controller.CloudControllerTests.test_partition_guard_candidate_selects_sql18) ... ok
+test_partition_guard_requires_explicit_candidate (test_cloud_controller.CloudControllerTests.test_partition_guard_requires_explicit_candidate) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: partition guard candidate requires the explicit bulk candidate binary
+ok
+test_reviewed_candidate_pair_runs_both_systems_without_instrumentation (test_cloud_controller.CloudControllerTests.test_reviewed_candidate_pair_runs_both_systems_without_instrumentation) ... ok
+test_success_and_duplicate_launch_guard (test_cloud_controller.CloudControllerTests.test_success_and_duplicate_launch_guard) ... ok
+test_terminal_client_failure_does_not_stop_replacement_invocation (test_cloud_controller.CloudControllerTests.test_terminal_client_failure_does_not_stop_replacement_invocation) ... ok
+test_terminal_client_failure_stops_only_the_original_pair_without_retry (test_cloud_controller.CloudControllerTests.test_terminal_client_failure_stops_only_the_original_pair_without_retry) ... ok
+test_terminal_server_failure_is_not_replayed (test_cloud_controller.CloudControllerTests.test_terminal_server_failure_is_not_replayed) ... ok
+test_timing_diagnostic_validates_settings (test_cloud_controller.CloudControllerTests.test_timing_diagnostic_validates_settings) ... ok
+test_timing_rejected_for_acceptance_mode (test_cloud_controller.CloudControllerTests.test_timing_rejected_for_acceptance_mode) ... usage: python3.14 -m unittest [-h] [--order {broker-first,kafka-first}]
+                              [--rate {75k,85k,100k,110k}]
+                              [--runner-sha256 RUNNER_SHA256]
+                              [--volume-size-gib VOLUME_SIZE_GIB]
+                              [--diagnostic-broker-only] [--diagnostic-timing]
+                              [--diagnostic-commit-delay-us {0,500}]
+                              [--bulk-commit-binary BULK_COMMIT_BINARY]
+                              [--bulk-commit-sha256 BULK_COMMIT_SHA256]
+                              [--partition-guard-candidate] [--candidate-pair]
+                              label
+python3.14 -m unittest: error: timing requires broker-only diagnostic mode
+ok
+test_transient_handoff_failure_reuses_same_phase (test_cloud_controller.CloudControllerTests.test_transient_handoff_failure_reuses_same_phase) ... Same-handle handoff retry: Command 'ssh' returned non-zero exit status 255.
+ok
+test_explicit_compression_labels_preserve_reference_direction (test_compare.CompareTests.test_explicit_compression_labels_preserve_reference_direction) ... ok
+test_pinned_producer_histogram_cap_is_visible_without_changing_raw_values (test_compare.CompareTests.test_pinned_producer_histogram_cap_is_visible_without_changing_raw_values) ... ok
+test_preserves_delay_growth_even_when_consumer_backlog_is_empty (test_compare.CompareTests.test_preserves_delay_growth_even_when_consumer_backlog_is_empty) ... ok
+test_preserves_rare_stalls_and_missing_tail_metrics (test_compare.CompareTests.test_preserves_rare_stalls_and_missing_tail_metrics) ... ok
+test_preserves_unsustainable_rate_errors_and_client_failures (test_compare.CompareTests.test_preserves_unsustainable_rate_errors_and_client_failures) ... ok
+test_rejects_booleans_and_nonfinite_metrics_in_standalone_summary (test_compare.CompareTests.test_rejects_booleans_and_nonfinite_metrics_in_standalone_summary) ... ok
+test_rejects_config_mismatch_and_duplicate_evidence (test_compare.CompareTests.test_rejects_config_mismatch_and_duplicate_evidence) ... ok
+test_rejects_incomplete_and_invalid_latency (test_compare.CompareTests.test_rejects_incomplete_and_invalid_latency) ... ok
+test_rejects_workload_and_revision_mismatch (test_compare.CompareTests.test_rejects_workload_and_revision_mismatch) ... ok
+test_reports_gateway_evidence_without_inventing_missing_logs (test_compare.CompareTests.test_reports_gateway_evidence_without_inventing_missing_logs) ... ok
+test_reports_ratio_trend_and_each_trial_without_parity_claim (test_compare.CompareTests.test_reports_ratio_trend_and_each_trial_without_parity_claim) ... ok
+test_rejects_changed_workload_and_commit_delay (test_compare_bulk_commit.BulkComparisonTests.test_rejects_changed_workload_and_commit_delay) ... ok
+test_rejects_migration_and_binary_substitution (test_compare_bulk_commit.BulkComparisonTests.test_rejects_migration_and_binary_substitution) ... ok
+test_rejects_unexercised_bulk_path (test_compare_bulk_commit.BulkComparisonTests.test_rejects_unexercised_bulk_path) ... ok
+test_reports_whole_candidate_and_preserves_overload (test_compare_bulk_commit.BulkComparisonTests.test_reports_whole_candidate_and_preserves_overload) ... ok
+test_keeps_overload_visible_without_acceptance_claim (test_compare_commit_delay.CommitDelayTests.test_keeps_overload_visible_without_acceptance_claim) ... ok
+test_missing_baseline_settings_require_explicit_observation (test_compare_commit_delay.CommitDelayTests.test_missing_baseline_settings_require_explicit_observation) ... ok
+test_rejects_unreviewed_source_and_mismatched_contract (test_compare_commit_delay.CommitDelayTests.test_rejects_unreviewed_source_and_mismatched_contract) ... ok
+test_rejects_binary_and_migration_changes (test_compare_partition_guard.PartitionGuardComparisonTests.test_rejects_binary_and_migration_changes) ... ok
+test_rejects_missing_ownership_checks (test_compare_partition_guard.PartitionGuardComparisonTests.test_rejects_missing_ownership_checks) ... ok
+test_same_binary_and_whole_lifetime_counts (test_compare_partition_guard.PartitionGuardComparisonTests.test_same_binary_and_whole_lifetime_counts) ... ok
+test_compares_only_expected_binary_change (test_compare_primary_pipeline.PrimaryPipelineComparisonTests.test_compares_only_expected_binary_change) ... ok
+test_next_revision_requires_explicit_matching_baseline (test_compare_primary_pipeline.PrimaryPipelineComparisonTests.test_next_revision_requires_explicit_matching_baseline) ... ok
+test_rejects_changed_resources (test_compare_primary_pipeline.PrimaryPipelineComparisonTests.test_rejects_changed_resources) ... ok
+test_rejects_unexpected_binary_or_sql (test_compare_primary_pipeline.PrimaryPipelineComparisonTests.test_rejects_unexpected_binary_or_sql) ... ok
+test_midnight_measurement_excludes_warmup_and_cleanup (test_compare_wal_init.WalDiagnosticTests.test_midnight_measurement_excludes_warmup_and_cleanup) ... ok
+test_rejects_missing_redo_lost_offsets_weaker_durability_and_bad_provenance (test_compare_wal_init.WalDiagnosticTests.test_rejects_missing_redo_lost_offsets_weaker_durability_and_bad_provenance) ... ok
+test_rejects_reused_topic_and_changed_client (test_compare_wal_init.WalDiagnosticTests.test_rejects_reused_topic_and_changed_client) ... ok
+test_rejects_truncated_or_out_of_order_measurement_logs (test_compare_wal_init.WalDiagnosticTests.test_rejects_truncated_or_out_of_order_measurement_logs) ... ok
+test_background_kafka_reference_is_labeled_and_cannot_mix_with_local_flush (test_environment.EnvironmentTests.test_background_kafka_reference_is_labeled_and_cannot_mix_with_local_flush) ... ok
+test_candidate_rejects_self_consistent_unreviewed_sql (test_environment.EnvironmentTests.test_candidate_rejects_self_consistent_unreviewed_sql) ... ok
+test_candidate_requires_explicit_version_and_reviewed_binary (test_environment.EnvironmentTests.test_candidate_requires_explicit_version_and_reviewed_binary) ... ok
+test_explicit_flush_policy_requires_matching_effective_start_and_restart_settings (test_environment.EnvironmentTests.test_explicit_flush_policy_requires_matching_effective_start_and_restart_settings) ... ok
+test_gateway_digest_is_captured_and_checked (test_environment.EnvironmentTests.test_gateway_digest_is_captured_and_checked) ... ok
+test_instrumentation_cannot_be_mixed_even_without_environment_check (test_environment.EnvironmentTests.test_instrumentation_cannot_be_mixed_even_without_environment_check) ... ok
+test_rejects_missing_and_contradictory_evidence (test_environment.EnvironmentTests.test_rejects_missing_and_contradictory_evidence) ... ok
+test_rejects_reused_stores_and_mixed_storage_profiles (test_environment.EnvironmentTests.test_rejects_reused_stores_and_mixed_storage_profiles) ... ok
+test_valid_evidence_is_not_performance_acceptance (test_environment.EnvironmentTests.test_valid_evidence_is_not_performance_acceptance) ... ok
+test_wal_settings_reject_weakened_durability_and_mixed_modes (test_environment.EnvironmentTests.test_wal_settings_reject_weakened_durability_and_mixed_modes) ... ok
+test_deadline_phases_and_unclassified_legacy_messages (test_gateway_events.GatewayEventsTests.test_deadline_phases_and_unclassified_legacy_messages) ... ok
+test_missing_is_not_zero_and_empty_is_explicitly_recorded (test_gateway_events.GatewayEventsTests.test_missing_is_not_zero_and_empty_is_explicitly_recorded) ... ok
+test_unknown_context_does_not_get_exonerated_as_idle (test_gateway_events.GatewayEventsTests.test_unknown_context_does_not_get_exonerated_as_idle) ... ok
+test_excludes_warmup_without_manufacturing_zero_pause (test_gc_pauses.PauseTests.test_excludes_warmup_without_manufacturing_zero_pause) ... ok
+test_keeps_overlapping_events_separate_and_normalizes_units (test_gc_pauses.PauseTests.test_keeps_overlapping_events_separate_and_normalizes_units) ... ok
+test_rejects_ambiguous_bounds_duplicates_and_incomplete_logs (test_gc_pauses.PauseTests.test_rejects_ambiguous_bounds_duplicates_and_incomplete_logs) ... ok
+test_window_alignment_requires_matching_bounds_and_sample_counts (test_gc_pauses.PauseTests.test_window_alignment_requires_matching_bounds_and_sample_counts) ... ok
+test_changed_request_is_rejected_before_touching_client (test_handoff.HandoffTests.test_changed_request_is_rejected_before_touching_client) ... ok
+test_lost_delivery_response_reuses_exact_archive_without_relaunch (test_handoff.HandoffTests.test_lost_delivery_response_reuses_exact_archive_without_relaunch) ... ok
+test_unverified_failure_stays_retryable_without_relaunch (test_handoff.HandoffTests.test_unverified_failure_stays_retryable_without_relaunch) ... ok
+test_verified_terminal_client_failure_is_not_a_transient_retry (test_handoff.HandoffTests.test_verified_terminal_client_failure_is_not_a_transient_retry) ... ok
+test_wait_observation_failure_is_not_retried_as_a_new_launch (test_handoff.HandoffTests.test_wait_observation_failure_is_not_retried_as_a_new_launch) ... ok
+test_wait_reuses_same_control_directory_until_delivery (test_handoff.HandoffTests.test_wait_reuses_same_control_directory_until_delivery) ... ok
+test_wait_timeout_does_not_delete_or_replace_durable_handle (test_handoff.HandoffTests.test_wait_timeout_does_not_delete_or_replace_durable_handle) ... ok
+test_duplicate_start_and_backward_clock_are_rejected (test_measurement.MeasurementTests.test_duplicate_start_and_backward_clock_are_rejected) ... ok
+test_legacy_nominal_fallback_is_explicit_and_disallowed_by_runner (test_measurement.MeasurementTests.test_legacy_nominal_fallback_is_explicit_and_disallowed_by_runner) ... ok
+test_missing_or_shortened_completion_is_rejected (test_measurement.MeasurementTests.test_missing_or_shortened_completion_is_rejected) ... ok
+test_slow_reporting_windows_and_midnight_still_complete_full_duration (test_measurement.MeasurementTests.test_slow_reporting_windows_and_midnight_still_complete_full_duration) ... ok
+test_legacy_timings_are_not_invented_and_invalid_samples_fail (test_measurement.TimedRateTests.test_legacy_timings_are_not_invented_and_invalid_samples_fail) ... ok
+test_unequal_intervals_use_elapsed_time_including_midnight (test_measurement.TimedRateTests.test_unequal_intervals_use_elapsed_time_including_midnight) ... ok
+test_rejects_absent_or_contradictory_placement (test_placement.PlacementTests.test_rejects_absent_or_contradictory_placement) ... ok
+test_rejects_changed_client_resources_or_handoff (test_placement.PlacementTests.test_rejects_changed_client_resources_or_handoff) ... ok
+test_rejects_mixed_placement_even_without_environment_verification (test_placement.PlacementTests.test_rejects_mixed_placement_even_without_environment_verification) ... ok
+test_valid_separate_client_is_recorded_without_capacity_claim (test_placement.PlacementTests.test_valid_separate_client_is_recorded_without_capacity_claim) ... ok
+test_download_retry_truncates_partial_stream_and_checks_same_service (test_read_only_collection.ReadOnlyCollectionTests.test_download_retry_truncates_partial_stream_and_checks_same_service) ... ok
+test_nontransport_failure_is_not_retried (test_read_only_collection.ReadOnlyCollectionTests.test_nontransport_failure_is_not_retried) ... ok
+test_running_or_failed_run_cannot_be_downloaded (test_read_only_collection.ReadOnlyCollectionTests.test_running_or_failed_run_cannot_be_downloaded) ... ok
+test_service_transport_retry_preserves_identity (test_read_only_collection.ReadOnlyCollectionTests.test_service_transport_retry_preserves_identity) ... ok
+test_failed_evidence_download_does_not_claim_retained_terminal_evidence (test_remote_client_failure.RemoteFailureTests.test_failed_evidence_download_does_not_claim_retained_terminal_evidence) ... ok
+test_retained_failed_run_has_durable_terminal_marker (test_remote_client_failure.RemoteFailureTests.test_retained_failed_run_has_durable_terminal_marker) ... ok
+test_private_upload_becomes_readable_migration (test_runner_permissions.MigrationPermissionTests.test_private_upload_becomes_readable_migration) ... ok
+test_invalid_or_ambiguous_paths_rejected (test_sample_server.SamplerTests.test_invalid_or_ambiguous_paths_rejected) ... ok
+test_unified_container_cgroup (test_sample_server.SamplerTests.test_unified_container_cgroup) ... ok
+test_counter_reset_and_reversed_clock_rejected (test_summarize_server.SummaryTests.test_counter_reset_and_reversed_clock_rejected) ... ok
+test_cpu_units_and_wait_observation_counts (test_summarize_server.SummaryTests.test_cpu_units_and_wait_observation_counts) ... ok
+test_database_statistics_reset_rejected (test_summarize_server.SummaryTests.test_database_statistics_reset_rejected) ... ok
+test_decreasing_host_iowait_is_reported_as_a_gap (test_summarize_server.SummaryTests.test_decreasing_host_iowait_is_reported_as_a_gap) ... ok
+test_disabled_wal_timing_is_missing_not_zero_latency (test_summarize_server.SummaryTests.test_disabled_wal_timing_is_missing_not_zero_latency) ... ok
+test_enabled_wal_timing_uses_counter_deltas (test_summarize_server.SummaryTests.test_enabled_wal_timing_uses_counter_deltas) ... ok
+test_errors_are_gaps_not_zero_cpu_or_interpolated_samples (test_summarize_server.SummaryTests.test_errors_are_gaps_not_zero_cpu_or_interpolated_samples) ... ok
+test_function_deltas_preserve_nested_total_and_self_time (test_summarize_server.SummaryTests.test_function_deltas_preserve_nested_total_and_self_time) ... ok
+test_host_cpu_guest_columns_are_not_double_counted (test_summarize_server.SummaryTests.test_host_cpu_guest_columns_are_not_double_counted) ... ok
+test_untracked_functions_are_missing_not_empty_measurements (test_summarize_server.SummaryTests.test_untracked_functions_are_missing_not_empty_measurements) ... ok
+
+----------------------------------------------------------------------
+Ran 117 tests in 0.855s
+
+OK
+Completed client evidence atomically delivered to the waiting server runner.
+Completed client phase already delivered; no launch or transfer repeated.
+{
+  "LoadState": "loaded",
+  "ActiveState": "failed",
+  "SubState": "failed",
+  "Result": "exit-code",
+  "ExecMainStatus": "1",
+  "InvocationID": "original"
+}
+{
+  "LoadState": "loaded",
+  "ActiveState": "failed",
+  "SubState": "failed",
+  "Result": "exit-code",
+  "ExecMainStatus": "1",
+  "InvocationID": "original"
+}

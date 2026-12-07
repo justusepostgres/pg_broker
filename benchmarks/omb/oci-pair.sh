@@ -2,7 +2,7 @@
 # Fresh Kafka 3.6.1 / SQL 0.1.7 pair on the dedicated four-core OCI host.
 # No builds, profiling, or storage-policy changes during measurement.
 set -euo pipefail
-label=${1:?Usage: oci-pair.sh unique-label 10k|20k|32k|50k|75k|85k|100k|110k [kafka-first|broker-first] [on|off]}
+label=${1:?Usage: oci-pair.sh unique-label 10k|20k|32k|50k|75k|85k|90k|95k|100k|110k [kafka-first|broker-first] [on|off]}
 rate=${2:?offered-rate required}
 order=${3:-kafka-first}
 wal_init_zero=${4:-on}
@@ -12,10 +12,12 @@ diagnostic_timing=${OMB_DIAGNOSTIC_TIMING:-0}
 sql_version=${OMB_SQL_VERSION:-0.1.7}
 candidate_pair=${OMB_CANDIDATE_PAIR:-0}
 diagnostic_commit_delay=${OMB_DIAGNOSTIC_COMMIT_DELAY_US:-0}
+wal_sync_method=${OMB_WAL_SYNC_METHOD:-fdatasync}
+append_plan_variant=${OMB_APPEND_PLAN_VARIANT:-image}
 server_host=${OMB_SERVER_HOST:-127.0.0.1}
 kafka_flush_policy=${OMB_KAFKA_FLUSH_POLICY:-per-append}
 [[ "$label" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] || exit 2
-case "$rate" in 10k|20k|32k|50k|75k|85k|100k|110k) ;; *) exit 2 ;; esac
+case "$rate" in 10k|20k|32k|50k|75k|85k|90k|95k|100k|110k) ;; *) exit 2 ;; esac
 case "$order" in kafka-first|broker-first) ;; *) exit 2 ;; esac
 case "$wal_init_zero" in on|off) ;; *) exit 2 ;; esac
 case "$external_client" in 0|1) ;; *) exit 2 ;; esac
@@ -35,12 +37,22 @@ case "$diagnostic_timing" in 0|1) ;; *) exit 2 ;; esac
 [[ "$diagnostic_timing" != 1 || "$diagnostic" = 1 ]] || exit 2
 case "$diagnostic_commit_delay" in 0|500) ;; *) exit 2 ;; esac
 [[ "$diagnostic_commit_delay" = 0 || "$diagnostic_timing" = 1 ]] || exit 2
+case "$wal_sync_method" in fdatasync|open_datasync) ;; *) exit 2 ;; esac
+if [[ "$wal_sync_method" != fdatasync ]]; then
+ [[ "$diagnostic" = 1 && "$diagnostic_timing" = 1 && "$diagnostic_commit_delay" = 0 && "$candidate_pair" = 0 ]] || exit 2
+fi
+case "$append_plan_variant" in image|default|cached) ;; *) exit 2 ;; esac
+if [[ "$append_plan_variant" != image ]]; then
+ [[ "$sql_version" = 0.1.18 && "$diagnostic_commit_delay" = 0 && "$wal_sync_method" = fdatasync ]] || exit 2
+ [[ "$candidate_pair" = 1 || ( "$diagnostic" = 1 && "$diagnostic_timing" = 1 ) ]] || exit 2
+fi
 if [[ "$diagnostic" = 1 ]]; then
- [[ "$external_client" = 1 && "$rate" = 100k && "$order" = broker-first ]] || exit 2
+ [[ "$external_client" = 1 && "$order" = broker-first ]] || exit 2
+ case "$rate" in 85k|90k|95k|100k) ;; *) exit 2 ;; esac
 fi
 case "$kafka_flush_policy" in per-append|background) ;; *) exit 2 ;; esac
 if [[ "$external_client" = 1 ]]; then
- case "$rate" in 32k|50k|75k|85k|100k|110k) ;; *) exit 2 ;; esac
+ case "$rate" in 32k|50k|75k|85k|90k|95k|100k|110k) ;; *) exit 2 ;; esac
 fi
 python3 - "$external_client" "$server_host" <<'PY'
 import ipaddress, sys
@@ -69,7 +81,7 @@ flock -n 9
 minimum_free=25
 [[ "$rate" != 50k ]] || minimum_free=65
 [[ "$rate" != 75k ]] || minimum_free=95
-[[ "$rate" != 85k && "$rate" != 100k ]] || minimum_free=125
+[[ "$rate" != 85k && "$rate" != 90k && "$rate" != 95k && "$rate" != 100k ]] || minimum_free=125
 [[ "$rate" != 110k ]] || minimum_free=150
 [[ $(df --output=avail -BG /home/ubuntu | tail -1 | tr -dc 0-9) -gt $minimum_free ]]
 [[ ! -e "/home/ubuntu/$name-kafka-data" ]]
@@ -77,7 +89,18 @@ minimum_free=25
 printf '%s  %s\n' "$candidate_sha" "$candidate" >"$out/gateway-sha256.txt"
 sha256sum -c "$out/gateway-sha256.txt" >"$out/binaries.txt"
 sudo docker image inspect "$image" --format '{{.Id}}' >"$out/image.txt"
-sudo docker run --rm "$image" sha256sum /opt/pgsql/lib/pg_broker.so >"$out/extension-binary.txt"
+extension_mount=()
+if [[ "$append_plan_variant" != image ]]; then
+ library="/home/ubuntu/candidate-spiplan018/pg_broker-$append_plan_variant.so"
+ case "$append_plan_variant" in
+  default) library_sha=6cb0bce459ca32035f45105e6d974df2574258696088a51307ec5634c2ddc7d3 ;;
+  cached) library_sha=54980f7a3ceab591e9bfd3eda0c040b6fc26bb6e20096237d341192c8272fa3f ;;
+ esac
+ printf '%s  %s\n' "$library_sha" "$library" | sha256sum -c -
+ extension_mount=(-v "$library:/opt/pgsql/lib/pg_broker.so:ro")
+fi
+printf '%s\n' "$append_plan_variant" >"$out/append-plan-variant.txt"
+sudo docker run --rm "${extension_mount[@]}" "$image" sha256sum /opt/pgsql/lib/pg_broker.so >"$out/extension-binary.txt"
 printf '%s\n' "$order" >"$out/order.txt"
 printf '%s\n' "$wal_init_zero" >"$out/wal-init-zero.txt"
 printf '%s\n' "$kafka_flush_policy" >"$out/kafka-flush-policy.txt"
@@ -106,7 +129,10 @@ trap cleanup EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 uname -a >"$out/host.txt"
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-arm64
+export PATH="$JAVA_HOME/bin:$PATH"
 java -version 2>"$out/java.txt"
+grep -Fq 'openjdk version "17.0.21.0.3"' "$out/java.txt"
 lsblk -b -o NAME,SIZE,FSTYPE,MOUNTPOINTS >"$out/disks.txt"
 cp /home/ubuntu/omb-volume-profile.json "$out/volume-profile.json"
 df -B1 /home/ubuntu >"$out/free-before.txt"
@@ -115,13 +141,14 @@ cp "$repo/benchmarks/omb/measurement.py" "$out/measurement.py"
 if [[ "$diagnostic" = 1 ]]; then
  cp "$repo/benchmarks/omb/sample-server.py" "$out/sample-server.py"
  printf '%s\n' '{"kind":"broker-only-process-io-postgres-waits","acceptance_run":false,"interval_seconds":2,"maximum_samples":550,"slow_sql_logging":false,"gateway_changed":false}' >"$out/instrumentation.json"
- python3 - "$out/instrumentation.json" "$diagnostic_timing" "$diagnostic_commit_delay" "$sql_version" <<'PY'
+ python3 - "$out/instrumentation.json" "$diagnostic_timing" "$diagnostic_commit_delay" "$sql_version" "$wal_sync_method" <<'PY'
 import json,sys
 from pathlib import Path
 p=Path(sys.argv[1]);d=json.loads(p.read_text())
 d.update(io_and_wal_timing=sys.argv[2]=='1',track_functions='all' if sys.argv[2]=='1' else 'unchanged',host_proc_stat=True)
 d.update(sql_version=sys.argv[4],gateway_changed=sys.argv[4]!='0.1.7')
 d.update(commit_delay_us=int(sys.argv[3]),commit_siblings=1 if sys.argv[3]!='0' else 5)
+d['wal_sync_method']=sys.argv[5]
 p.write_text(json.dumps(d,indent=2)+'\n')
 PY
 fi
@@ -175,7 +202,7 @@ assert not (source / 'tracked-changes.txt').read_text().strip()
 assert (source / 'result.json.workload.yaml').read_bytes() == (repo / f'benchmarks/omb/{rate}.yaml').read_bytes()
 result = json.loads((source / 'result.json').read_text())
 verify_measurement(result, (source / 'result.json.log').read_text(),
-                   15 if rate in ('50k', '75k', '85k', '100k', '110k') else 5, require_timing=True)
+                   15 if rate in ('50k', '75k', '85k', '90k', '95k', '100k', '110k') else 5, require_timing=True)
 for file in source.glob('result.json*'):
     assert file.is_file()
     shutil.copyfile(file, p / (system + file.name[len('result'):]))
@@ -215,7 +242,7 @@ run_kafka() {
 run_broker() {
  cd /home/ubuntu
  sudo docker run -d --name "$name-db" --cpuset-cpus=0,1 --memory=8g --network host \
-  --env-file broker-omb.env -v "$name-data:/data" "$image" container-db.sh
+  --env-file broker-omb.env -v "$name-data:/data" "${extension_mount[@]}" "$image" container-db.sh
  local ready=false
  for attempt in $(seq 1 60); do
   if sudo docker exec "$name-db" test -f /data/.broker-ready && \
@@ -230,7 +257,8 @@ run_broker() {
   -c "ALTER EXTENSION pg_broker UPDATE TO '$sql_version'" \
   -c "ALTER TABLE broker.batches ALTER data SET COMPRESSION lz4"
  sudo docker exec "$name-db" psql -U postgres -v ON_ERROR_STOP=1 \
-  -c "ALTER SYSTEM SET wal_init_zero = '$wal_init_zero'" -c 'SELECT pg_reload_conf()'
+  -c "ALTER SYSTEM SET wal_init_zero = '$wal_init_zero'" \
+  -c "ALTER SYSTEM SET wal_sync_method = '$wal_sync_method'" -c 'SELECT pg_reload_conf()'
  if [[ "$diagnostic_timing" = 1 ]]; then
   sudo docker exec "$name-db" pg_test_timing -d 3 >"$out/pg-test-timing.txt"
   sudo docker exec "$name-db" psql -U postgres -v ON_ERROR_STOP=1 \
@@ -253,7 +281,7 @@ run_broker() {
   [[ $(cat "$out/commit-delay-settings.txt") = "$diagnostic_commit_delay|$expected_siblings" ]]
  fi
  sudo docker exec "$name-db" psql -U postgres -Atc "SELECT current_setting('wal_init_zero'),current_setting('wal_recycle'),current_setting('wal_segment_size'),current_setting('wal_sync_method'),current_setting('fsync'),current_setting('full_page_writes'),current_setting('synchronous_commit')" >"$out/wal-settings.txt"
- [[ $(cat "$out/wal-settings.txt") = "$wal_init_zero|on|16MB|fdatasync|on|on|on" ]]
+ [[ $(cat "$out/wal-settings.txt") = "$wal_init_zero|on|16MB|$wal_sync_method|on|on|on" ]]
  sudo docker run -d --name "$name-gateway" --cpuset-cpus=0,1 --memory=1g --network host \
   --env-file broker-omb.env --env "LISTEN_ADDR=$server_host:9092" --env "ADVERTISED_HOST=$server_host" \
   -v "$candidate:/usr/local/bin/pg-broker-gateway:ro" "$image"
@@ -278,7 +306,11 @@ run_broker() {
   if sudo docker exec "$name-db" pg_isready -U postgres >/dev/null; then break; fi
   sleep 1
  done
+ sudo docker exec "$name-db" sha256sum /opt/pgsql/lib/pg_broker.so >"$out/extension-after-restart.txt"
+ cmp "$out/extension-binary.txt" "$out/extension-after-restart.txt"
  sudo docker exec -i "$name-db" psql -U postgres -At < "$out/verify-storage.sql" >"$out/storage.txt"
+ sudo docker exec "$name-db" psql -U postgres -Atc "SELECT current_setting('wal_init_zero'),current_setting('wal_recycle'),current_setting('wal_segment_size'),current_setting('wal_sync_method'),current_setting('fsync'),current_setting('full_page_writes'),current_setting('synchronous_commit')" >"$out/wal-settings-after-restart.txt"
+ [[ $(cat "$out/wal-settings-after-restart.txt") = "$wal_init_zero|on|16MB|$wal_sync_method|on|on|on" ]]
  sudo docker exec "$name-db" psql -U postgres -Atc "SELECT count(*) FILTER (WHERE pg_column_compression(data)='lz4'), bool_and(coalesce(pg_column_compression(data),'lz4')='lz4') FROM broker.batches" >"$out/compression.txt"
  cleanup
  cd /home/ubuntu
@@ -305,7 +337,7 @@ if sys.argv[3] == '0':
 for system in (('broker',) if sys.argv[3] == '1' else ('kafka', 'broker')):
     d = json.loads((p/f'{system}.json').read_text())
     verify_measurement(d, (p/f'{system}.json.log').read_text(),
-                       15 if sys.argv[2] in ('50k', '75k', '85k', '100k', '110k') else 5, require_timing=True)
+                       15 if sys.argv[2] in ('50k', '75k', '85k', '90k', '95k', '100k', '110k') else 5, require_timing=True)
     # Preserve errors and warnings as results, never hide a failed load.
     print(system, 'max publish errors/s', max(d['publishErrorRate']),
           'client warnings/errors', len(re.findall(r'\b(?:WARN|WARNING|ERROR|Exception)\b',

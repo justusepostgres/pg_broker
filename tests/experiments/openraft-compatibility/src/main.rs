@@ -95,6 +95,10 @@ mod alpha_log;
 mod alpha_machine;
 #[cfg(test)]
 mod alpha_network;
+#[cfg(test)]
+mod alpha_replication;
+#[cfg(test)]
+mod alpha_replication_tests;
 
 #[cfg(test)]
 mod alpha_node_tests;

@@ -1,0 +1,40 @@
+2026-11-10 21:55:34.609 +04 [46422] LOG:  starting PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit
+2026-11-10 21:55:34.610 +04 [46422] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-11-10 21:55:34.610 +04 [46422] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55432"
+2026-11-10 21:55:34.612 +04 [46425] LOG:  database system was shut down at 2026-11-10 21:55:34 +04
+2026-11-10 21:55:34.614 +04 [46422] LOG:  database system is ready to accept connections
+2026-11-10 21:55:36.613 +04 [46451] ERROR:  permission denied for function broker_append_bytes
+2026-11-10 21:55:36.613 +04 [46451] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-10 21:55:37.097 +04 [46464] ERROR:  new row for relation "batches" violates check constraint "test_9de62a01953040ce8425444747368c30"
+2026-11-10 21:55:37.097 +04 [46464] DETAIL:  Failing row contains (test_fed0865607094f9fa5f2c3e857dda54b, 0, 1, 1, \x00000000000000000000004000000000024d22476800000000000000000000..., 2000, [2000], 2026-11-10 21:55:37.09687+04).
+2026-11-10 21:55:37.097 +04 [46464] CONTEXT:  SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-10 21:55:37.097 +04 [46464] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-10 21:55:37.453 +04 [46437] ERROR:  injected append failure
+2026-11-10 21:55:37.453 +04 [46437] CONTEXT:  PL/pgSQL function test_produce_test_d393aeb675f7490cba2845b53f671732() line 1 at RAISE
+	SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-10 21:55:37.453 +04 [46437] STATEMENT:  
+	WITH RECURSIVE appended(ord, response) AS (
+	    VALUES (0, NULL::jsonb)
+	    UNION ALL
+	    SELECT a.ord + 1, public.broker_append_bytes(
+	        ($1::text[])[a.ord+1], ($2::integer[])[a.ord+1], ($3::bytea[])[a.ord+1])
+	    FROM appended a WHERE a.ord < cardinality($1::text[])
+	)
+	SELECT coalesce(jsonb_agg(response ORDER BY ord), '[]'::jsonb)
+	FROM appended WHERE ord > 0
+	
+2026-11-10 21:55:37.453 +04 [46437] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-11-10 21:55:37.453 +04 [46437] STATEMENT:  SET LOCAL statement_timeout=0
+2026-11-10 21:55:38.463 +04 [46422] LOG:  received fast shutdown request
+2026-11-10 21:55:38.463 +04 [46422] LOG:  aborting any active transactions
+2026-11-10 21:55:38.464 +04 [46422] LOG:  background worker "logical replication launcher" (PID 46428) exited with exit code 1
+2026-11-10 21:55:38.464 +04 [46423] LOG:  shutting down
+2026-11-10 21:55:38.464 +04 [46423] LOG:  checkpoint starting: shutdown immediate
+2026-11-10 21:55:38.471 +04 [46423] LOG:  checkpoint complete: wrote 197 buffers (1.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.004 s, total=0.008 s; sync files=135, longest=0.001 s, average=0.001 s; distance=1064 kB, estimate=1064 kB; lsn=0/1624B28, redo lsn=0/1624B28
+2026-11-10 21:55:38.472 +04 [46422] LOG:  database system is shut down

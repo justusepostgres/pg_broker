@@ -1,0 +1,31 @@
+2026-11-10 22:36:56.257 +04 [74460] LOG:  starting PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit
+2026-11-10 22:36:56.257 +04 [74460] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+2026-11-10 22:36:56.258 +04 [74460] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55433"
+2026-11-10 22:36:56.260 +04 [74463] LOG:  database system was interrupted; last known up at 2026-11-10 22:36:54 +04
+2026-11-10 22:36:56.311 +04 [74463] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-11-10 22:36:56.312 +04 [74463] LOG:  redo starts at 0/61C7DF0
+2026-11-10 22:36:56.313 +04 [74463] WARNING:  could not open directory "base/17811": No such file or directory
+2026-11-10 22:36:56.313 +04 [74463] CONTEXT:  WAL redo at 0/61C7EC0 for Database/DROP: dir 1663/17811
+2026-11-10 22:36:56.313 +04 [74463] WARNING:  some useless files may be left behind in old database directory "base/17811"
+2026-11-10 22:36:56.313 +04 [74463] CONTEXT:  WAL redo at 0/61C7EC0 for Database/DROP: dir 1663/17811
+2026-11-10 22:36:56.325 +04 [74463] LOG:  invalid record length at 0/6683B48: expected at least 24, got 0
+2026-11-10 22:36:56.325 +04 [74463] LOG:  redo done at 0/6683B20 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-11-10 22:36:56.327 +04 [74461] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-11-10 22:36:56.410 +04 [74461] LOG:  checkpoint complete: wrote 1032 buffers (50.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.072 s, sync=0.011 s, total=0.083 s; sync files=359, longest=0.001 s, average=0.001 s; distance=4847 kB, estimate=4847 kB; lsn=0/6683B48, redo lsn=0/6683B48
+2026-11-10 22:36:56.412 +04 [74460] LOG:  database system is ready to accept connections
+2026-11-10 22:36:58.878 +04 [74461] LOG:  checkpoint starting: immediate force wait
+2026-11-10 22:36:58.880 +04 [74461] LOG:  checkpoint complete: wrote 9 buffers (0.4%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=6, longest=0.001 s, average=0.001 s; distance=22 kB, estimate=4364 kB; lsn=0/6689670, redo lsn=0/6689618
+2026-11-10 22:37:01.224 +04 [74538] ERROR:  Raft vote writer fenced
+2026-11-10 22:37:01.224 +04 [74538] CONTEXT:  PL/pgSQL function public.broker_raft_vote_read(text,bigint) line 5 at RAISE
+2026-11-10 22:37:01.224 +04 [74538] STATEMENT:  SELECT public.broker_raft_vote_read($1,$2)
+2026-11-10 22:37:01.224 +04 [74538] LOG:  could not receive data from client: Connection reset by peer
+2026-11-10 22:37:02.208 +04 [74541] ERROR:  Committed reader fenced
+2026-11-10 22:37:02.208 +04 [74541] CONTEXT:  PL/pgSQL function public.broker_raft_committed_page(text,bigint,jsonb) line 13 at RAISE
+2026-11-10 22:37:02.208 +04 [74541] STATEMENT:  SELECT public.broker_raft_committed_page($1,$2,$3)
+2026-11-10 22:37:02.277 +04 [74460] LOG:  received fast shutdown request
+2026-11-10 22:37:02.277 +04 [74460] LOG:  aborting any active transactions
+2026-11-10 22:37:02.278 +04 [74460] LOG:  background worker "logical replication launcher" (PID 74471) exited with exit code 1
+2026-11-10 22:37:02.278 +04 [74461] LOG:  shutting down
+2026-11-10 22:37:02.278 +04 [74461] LOG:  checkpoint starting: shutdown immediate
+2026-11-10 22:37:02.288 +04 [74461] LOG:  checkpoint complete: wrote 1154 buffers (56.3%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.004 s, sync=0.006 s, total=0.010 s; sync files=9, longest=0.003 s, average=0.001 s; distance=11286 kB, estimate=11286 kB; lsn=0/718F198, redo lsn=0/718F198
+2026-11-10 22:37:02.290 +04 [74460] LOG:  database system is shut down

@@ -1,0 +1,81 @@
+{
+  "samples": 452,
+  "sample_errors": 0,
+  "valid_intervals": 451,
+  "host_cpu": {
+    "valid_intervals": 451,
+    "missing_intervals": 0,
+    "nonmonotonic_intervals": 0,
+    "counter_fractions": {
+      "cpu0": {
+        "user": 0.3737353206865402,
+        "nice": 0.0,
+        "system": 0.17523712737127373,
+        "idle": 0.25601851851851853,
+        "iowait": 0.058378500451671186,
+        "irq": 0.0,
+        "softirq": 0.11677958446251128,
+        "steal": 0.019850948509485093
+      },
+      "cpu1": {
+        "user": 0.3570152473623299,
+        "nice": 0.0,
+        "system": 0.17658625377813233,
+        "idle": 0.29121675524444096,
+        "iowait": 0.06668614254092743,
+        "irq": 0.0,
+        "softirq": 0.08685490848211777,
+        "steal": 0.021640692592051595
+      },
+      "cpu2": {
+        "user": 0.017715270969268736,
+        "nice": 0.0,
+        "system": 0.018380157093433405,
+        "idle": 0.884411237702424,
+        "iowait": 0.03868735702131016,
+        "irq": 0.0,
+        "softirq": 0.015168419036027813,
+        "steal": 0.025637558177535866
+      },
+      "cpu3": {
+        "user": 0.016256912519155172,
+        "nice": 0.0,
+        "system": 0.017289626224265442,
+        "idle": 0.9263441934839096,
+        "iowait": 0.0346569835876252,
+        "irq": 0.0,
+        "softirq": 0.0004885957314500189,
+        "steal": 0.00496368845359451
+      }
+    },
+    "scope": "Host-wide counters, not container attribution. First eight CPU fields only; guest columns are not added again. Linux iowait accounting is unreliable and is not database wait latency."
+  },
+  "covered_seconds": 902.0619730000025,
+  "requested_seconds": 904.337,
+  "mean_cpu_cores": {
+    "db:usage_usec": 0.9046205454001526,
+    "gateway:usage_usec": 0.37299826849036133
+  },
+  "cpu_counter_deltas": {
+    "db:usage_usec": 816023794,
+    "db:user_usec": 545395409,
+    "db:system_usec": 270628386,
+    "db:throttled_usec": 0,
+    "gateway:usage_usec": 336467554,
+    "gateway:user_usec": 126404222,
+    "gateway:system_usec": 210063332,
+    "gateway:throttled_usec": 0
+  },
+  "max_memory_bytes": {
+    "db": 3270045696,
+    "gateway": 66584576
+  },
+  "active_backend_observations": {
+    "IO:WalWrite": 148,
+    "no_reported_wait:": 387,
+    "LWLock:WALWrite": 31,
+    "Client:ClientRead": 4,
+    "IO:DataFileExtend": 9
+  },
+  "scope": "Instrumented samples, not acceptance. Wait counts are observations, not elapsed wait time; no_reported_wait does not prove CPU execution. CPU cores are usage-seconds per covered wall-second."
+}

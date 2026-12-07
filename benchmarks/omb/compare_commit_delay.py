@@ -30,7 +30,7 @@ def require(value, message):
         raise ValueError(message)
 
 
-def inspect(directory, delay, observed_baseline_settings=None, *, sources=None, sql_version='0.1.7'):
+def inspect(directory, delay, observed_baseline_settings=None, *, sources=None, sql_version='0.1.7', wal_sync_method='fdatasync'):
     p = Path(directory)
     for name,digest in (SOURCES[delay] if sources is None else sources).items():
         require(hashlib.sha256((p/name).read_bytes()).hexdigest() == digest, 'unreviewed diagnostic source')
@@ -38,7 +38,8 @@ def inspect(directory, delay, observed_baseline_settings=None, *, sources=None, 
     instrument = json.loads((p/'instrumentation.json').read_text())
     require(instrument.get('acceptance_run') is False and instrument.get('io_and_wal_timing') is True
             and instrument.get('track_functions') == 'all', 'timed diagnostic required')
-    require((p/'wal-settings.txt').read_text().strip() == 'off|on|16MB|fdatasync|on|on|on', 'durability settings differ')
+    require(wal_sync_method in ('fdatasync','open_datasync'), 'unsupported WAL sync method')
+    require((p/'wal-settings.txt').read_text().strip() == 'off|on|16MB|'+wal_sync_method+'|on|on|on', 'durability settings differ')
     require((p/'storage.txt').read_text().splitlines() == [sql_version+'|on|on|on|t|t','16|t'], 'restart/storage check failed')
     require((p/'timing-settings.txt').read_text().strip() == 'on|on|all', 'timing settings differ')
     sampling = json.loads((p/'sampling-complete.json').read_text())

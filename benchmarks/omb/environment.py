@@ -99,12 +99,24 @@ def offsets(text):
     return sorted((r[0], int(r[1]), int(r[2])) for r in rows)
 
 
-def verify(directory, *, expected_sql_version="0.1.7", expected_gateway_sha256=None):
+def verify(directory, *, expected_sql_version="0.1.7", expected_gateway_sha256=None, expected_extension_sha256=None):
     require(expected_sql_version in ("0.1.7", "0.1.18"), "unsupported expected SQL version")
     if expected_sql_version != "0.1.7" or expected_gateway_sha256 is not None:
         require(isinstance(expected_gateway_sha256, str) and re.fullmatch("[a-f0-9]{64}", expected_gateway_sha256),
                 "explicit reviewed gateway digest required")
     p = Path(directory)
+    variant_path = p/'append-plan-variant.txt'
+    variant = variant_path.read_text().strip() if variant_path.exists() else 'image'
+    require(variant in ('image','default','cached'), 'unsupported append plan variant')
+    if variant != 'image' or expected_extension_sha256 is not None:
+        require(expected_sql_version == '0.1.18' and variant != 'image', 'extension candidate requires explicit SQL18 variant')
+        require(isinstance(expected_extension_sha256, str) and re.fullmatch('[a-f0-9]{64}', expected_extension_sha256),
+                'explicit reviewed extension digest required')
+        for name in ('extension-binary.txt','extension-after-restart.txt'):
+            require((p/name).read_text().split()[0] == expected_extension_sha256,
+                    'extension digest differs from reviewed candidate')
+        require((p/'wal-settings-after-restart.txt').read_text().strip() == 'off|on|16MB|fdatasync|on|on|on',
+                'extension candidate restart durability differs')
     require(bool((p / 'complete.txt').read_text().strip()), 'missing completion marker')
     order = (p / 'order.txt').read_text().strip()
     require(order in ('kafka-first', 'broker-first'), 'invalid run order')

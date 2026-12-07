@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-11-10T17:42:38.530765+00:00",
+  "unit_tests": 11,
+  "postgres_tests": 12,
+  "clippy": "all targets, warnings denied",
+  "sql_version": "0.1.20",
+  "source_sha256": {
+    "tests/experiments/openraft-compatibility/src/alpha_log.rs": "a6d31830beeeb3737dbcd55fbe067d6c79941ed554fcd7deae25ab9dbdc48a90",
+    "tests/experiments/openraft-compatibility/src/alpha_replication.rs": "d1546a1f12f893db92eb753e0ad821f866733a88e213956cc3dca861080d3f17",
+    "tests/experiments/openraft-compatibility/src/alpha_replication_tests.rs": "5d408ee7d18a654003b67aad4574e69f83e77bce714f7ea2f03143d39c366a15",
+    "tests/experiments/openraft-compatibility/src/main.rs": "525341b61a63374729150b0da5e342b422bcc11ad28b2c14c99b324f7cd43eff",
+    "tests/experiments/openraft-compatibility/Cargo.toml": "824fd519e3ccdd59ec2dc71090bf007ec595d48af12f3c8124aee5f26a8ae8b5",
+    "tests/experiments/openraft-compatibility/Cargo.lock": "3355066f5774bb30aa087e49ce7fcf72b2300df39db06fa5d74b7cb6a37ec052",
+    "tests/experiments/openraft-compatibility/run-postgres-tests.py": "f8113381fd7dd469edd63a3c61dbedfda76410c548eaf8c12601a636edafc44e"
+  },
+  "upstream_reader_sha256": "91d3187543c66ae9e91cecc2d5676d9a38d09f3b17bbbd84393f6aa709a9afaa",
+  "scope": "Isolated alpha engine on three local PostgreSQL instances; not independent-host RF3, snapshot installation, production deployment, or performance acceptance"
+}

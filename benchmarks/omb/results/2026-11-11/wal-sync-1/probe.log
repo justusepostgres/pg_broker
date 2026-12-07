@@ -1,0 +1,37 @@
+pg_test_fsync (PostgreSQL) 17.5
+5 seconds per test
+O_DIRECT supported on this platform for open_datasync and open_sync.
+
+Compare file sync methods using one 8kB write:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                      2001.720 ops/sec     500 usecs/op
+        fdatasync                          1470.987 ops/sec     680 usecs/op
+        fsync                               772.302 ops/sec    1295 usecs/op
+        fsync_writethrough                              n/a
+        open_sync                           775.655 ops/sec    1289 usecs/op
+
+Compare file sync methods using two 8kB writes:
+(in "wal_sync_method" preference order, except fdatasync is Linux's default)
+        open_datasync                       978.244 ops/sec    1022 usecs/op
+        fdatasync                          1470.985 ops/sec     680 usecs/op
+        fsync                               693.436 ops/sec    1442 usecs/op
+        fsync_writethrough                              n/a
+        open_sync                           384.641 ops/sec    2600 usecs/op
+
+Compare open_sync with different write sizes:
+(This is designed to compare the cost of writing 16kB in different write
+open_sync sizes.)
+         1 * 16kB open_sync write           738.799 ops/sec    1354 usecs/op
+         2 *  8kB open_sync writes          370.081 ops/sec    2702 usecs/op
+         4 *  4kB open_sync writes          194.120 ops/sec    5151 usecs/op
+         8 *  2kB open_sync writes           83.147 ops/sec   12027 usecs/op
+        16 *  1kB open_sync writes           41.125 ops/sec   24316 usecs/op
+
+Test if fsync on non-write file descriptor is honored:
+(If the times are similar, fsync() can sync data written on a different
+descriptor.)
+        write, fsync, close                 750.509 ops/sec    1332 usecs/op
+        write, close, fsync                 784.140 ops/sec    1275 usecs/op
+
+Non-sync'ed 8kB writes:
+        write                           1198612.845 ops/sec       1 usecs/op

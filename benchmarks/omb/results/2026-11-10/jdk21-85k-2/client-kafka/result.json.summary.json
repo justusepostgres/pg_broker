@@ -1,0 +1,38 @@
+[
+  {
+    "file": "/home/ubuntu/results/omb-client-018-jdk21-85k-2-kafka/result.json",
+    "workload": "85k-1-topic-16-partitions-1kb",
+    "samples": 90,
+    "publish_msg_s_mean": 85034.58868818104,
+    "consume_msg_s_mean": 85034.3049581257,
+    "publish_error_msg_s_max": 0.0,
+    "backlog_first": 0,
+    "backlog_last": 260,
+    "backlog_max": 1771,
+    "publish_p99_ms": 221.993,
+    "publish_delay_p99_us": 661,
+    "end_to_end_p99_ms": 231.0,
+    "publish_delay_avg_windows": {
+      "first_us": 53.73523328397643,
+      "last_us": 51.9246824987033,
+      "max_us": 26838.734256769178,
+      "change_us": -1.8105507852731293,
+      "linear_trend_us_per_sample": -11.012122462635507
+    },
+    "publish_p999_ms": 511.229,
+    "publish_p9999_ms": 795.991,
+    "publish_max_ms": 898.479,
+    "publish_delay_p999_us": 193732,
+    "publish_delay_p9999_us": 399269,
+    "publish_delay_max_us": 447221,
+    "end_to_end_p999_ms": 519.001,
+    "end_to_end_p9999_ms": 811.003,
+    "end_to_end_max_ms": 912.003,
+    "producer_histogram_limit": {
+      "cap_us": 60000000,
+      "publish_at_cap": false,
+      "scheduling_delay_at_cap": false,
+      "scope": "Pinned upstream producer metrics clamp at 60s; values at the cap may be censored. This cap does not apply to the end-to-end histogram."
+    }
+  }
+]

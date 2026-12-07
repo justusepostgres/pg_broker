@@ -1,0 +1,112 @@
+FF....................................................                   [100%]
+=================================== FAILURES ===================================
+___________ test_cached_plan_survives_commit_rollback_and_helper_ddl ___________
+
+    def test_cached_plan_survives_commit_rollback_and_helper_ddl():
+>       topic = create()
+                ^^^^^^^^
+
+tests/test_spi_plan_cache.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_broker.py:18: in create
+    admin = KafkaAdminClient(bootstrap_servers=BOOTSTRAP, request_timeout_ms=10000)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/kafka/admin/client.py:208: in __init__
+    self._client = KafkaClient(metrics=self._metrics,
+.venv/lib/python3.11/site-packages/kafka/client_async.py:244: in __init__
+    self.config['api_version'] = self.check_version(timeout=check_timeout)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kafka.client_async.KafkaClient object at 0x10a2c9d90>, node_id = None
+timeout = 2.0, strict = False
+
+    def check_version(self, node_id=None, timeout=2, strict=False):
+        """Attempt to guess the version of a Kafka broker.
+    
+        Note: It is possible that this method blocks longer than the
+            specified timeout. This can happen if the entire cluster
+            is down and the client enters a bootstrap backoff sleep.
+            This is only possible if node_id is None.
+    
+        Returns: version tuple, i.e. (0, 10), (0, 9), (0, 8, 2), ...
+    
+        Raises:
+            NodeNotReadyError (if node_id is provided)
+            NoBrokersAvailable (if node_id is None)
+            UnrecognizedBrokerVersion: please file bug if seen!
+            AssertionError (if strict=True): please file bug if seen!
+        """
+        self._lock.acquire()
+        end = time.time() + timeout
+        while time.time() < end:
+    
+            # It is possible that least_loaded_node falls back to bootstrap,
+            # which can block for an increasing backoff period
+            try_node = node_id or self.least_loaded_node()
+            if try_node is None:
+                self._lock.release()
+>               raise Errors.NoBrokersAvailable()
+E               kafka.errors.NoBrokersAvailable: NoBrokersAvailable
+
+.venv/lib/python3.11/site-packages/kafka/client_async.py:900: NoBrokersAvailable
+------------------------------ Captured log call -------------------------------
+ERROR    kafka.conn:conn.py:418 Connect attempt to <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:19092 <connecting> [IPv4 ('127.0.0.1', 19092)]> returned error 61. Disconnecting.
+ERROR    kafka.conn:conn.py:418 Connect attempt to <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:19092 <connecting> [IPv4 ('127.0.0.1', 19092)]> returned error 61. Disconnecting.
+__________________ test_cached_plan_supports_trigger_reentry ___________________
+
+    def test_cached_plan_supports_trigger_reentry():
+>       topic = create(partitions=2)
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_spi_plan_cache.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_broker.py:18: in create
+    admin = KafkaAdminClient(bootstrap_servers=BOOTSTRAP, request_timeout_ms=10000)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/kafka/admin/client.py:208: in __init__
+    self._client = KafkaClient(metrics=self._metrics,
+.venv/lib/python3.11/site-packages/kafka/client_async.py:244: in __init__
+    self.config['api_version'] = self.check_version(timeout=check_timeout)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <kafka.client_async.KafkaClient object at 0x10bf38790>, node_id = None
+timeout = 2.0, strict = False
+
+    def check_version(self, node_id=None, timeout=2, strict=False):
+        """Attempt to guess the version of a Kafka broker.
+    
+        Note: It is possible that this method blocks longer than the
+            specified timeout. This can happen if the entire cluster
+            is down and the client enters a bootstrap backoff sleep.
+            This is only possible if node_id is None.
+    
+        Returns: version tuple, i.e. (0, 10), (0, 9), (0, 8, 2), ...
+    
+        Raises:
+            NodeNotReadyError (if node_id is provided)
+            NoBrokersAvailable (if node_id is None)
+            UnrecognizedBrokerVersion: please file bug if seen!
+            AssertionError (if strict=True): please file bug if seen!
+        """
+        self._lock.acquire()
+        end = time.time() + timeout
+        while time.time() < end:
+    
+            # It is possible that least_loaded_node falls back to bootstrap,
+            # which can block for an increasing backoff period
+            try_node = node_id or self.least_loaded_node()
+            if try_node is None:
+                self._lock.release()
+>               raise Errors.NoBrokersAvailable()
+E               kafka.errors.NoBrokersAvailable: NoBrokersAvailable
+
+.venv/lib/python3.11/site-packages/kafka/client_async.py:900: NoBrokersAvailable
+------------------------------ Captured log call -------------------------------
+ERROR    kafka.conn:conn.py:418 Connect attempt to <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:19092 <connecting> [IPv4 ('127.0.0.1', 19092)]> returned error 61. Disconnecting.
+ERROR    kafka.conn:conn.py:418 Connect attempt to <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:19092 <connecting> [IPv4 ('127.0.0.1', 19092)]> returned error 61. Disconnecting.
+=========================== short test summary info ============================
+FAILED tests/test_spi_plan_cache.py::test_cached_plan_survives_commit_rollback_and_helper_ddl
+FAILED tests/test_spi_plan_cache.py::test_cached_plan_supports_trigger_reentry
+2 failed, 52 passed in 45.97s

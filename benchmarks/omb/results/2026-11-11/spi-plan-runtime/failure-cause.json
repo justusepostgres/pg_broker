@@ -1,0 +1,6 @@
+{
+  "stage": "gateway fixture startup",
+  "tests_executed": 0,
+  "cause": "PostgreSQL initdb trust rules covered loopback only; Docker bridge source 172.17.0.1 was rejected",
+  "correction": "Fresh attempt permits postgres from 172.17.0.1/32 through loopback-bound Docker port; no benchmark config change"
+}

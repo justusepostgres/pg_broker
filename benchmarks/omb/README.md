@@ -1156,3 +1156,703 @@ sequence; its frozen artifacts remain the comparison contract. The broker's
 previous 100k overload remains evidence against claiming sustained 100k, regardless
 of whether a later 110k test is run. Any overloaded trial must be retained and
 reported, not averaged into a successful capacity claim.
+
+
+### Resumed comparison and runtime drift (2026-11-10)
+
+The second 85k pair completed successfully on November 4 under invocation
+`1ba291f55e794f53a2d0d8a1f81bf376`. Broker/Kafka publish rates were
+85,037.05 / 85,034.17 msg/s, with p99 end-to-end latency 211 / 284.001 ms,
+zero publish errors and measured durations 904.190 / 905.064 seconds. The two
+completed trials validate together against the same environment and artifacts;
+their p99 ratios are 0.7863 and 0.7430. Combined evidence:
+`results/2026-11-10/capacity85k-trials-1-2.json`. Two trials do not satisfy the
+three-trial gate, and neither locates maximum sustainable capacity.
+
+The attempted third trial on November 10 failed before measurement: the client's
+Java runtime was now 17.0.21.0.3, while the frozen preflight required 17.0.20.1.
+Client invocation `b3c753cded20405086de5fa5ea2654e5` is terminally failed. Its
+pair invocation `66abc91e7ae9417392d02a95f1c0ddba` must not be replayed or counted
+as a completed comparison. The controller's same-handle collection retry did not
+distinguish this terminal client failure from a transient collection failure;
+that handling has now been corrected. A verified terminal client failure with
+retained artifacts stops only the original paired invocation. Transient collection
+errors retain same-invocation retries. All 111 harness tests pass; evidence is in
+`tests/results/2026-11-10-runtime-preparation/`. The failed run is preserved under
+`results/2026-11-10/capacity85k-3-failed/`.
+
+A separate series, `018-jdk21-85k-1`, was launched after verifying Java
+17.0.21.0.3 on both hosts. Despite the short label, this is **Java 17**, not Java 21.
+Its frozen deployment manifest is in `results/2026-11-10/jdk21-85k-deployment/`.
+It retains SQL18, the reviewed query-reset gateway, 85k offered load, and the
+1024 GiB / 10 VPU benchmark disk. Do not merge this runtime contract into the
+older matched series. A launched run is not a completed performance result.
+
+
+### Historical-store archival preparation (2026-11-10)
+
+A separate 512 GiB / 0 VPU OCI archive volume has been provisioned and is still
+unattached. Its resource record is in `results/2026-11-10/archive-provisioning/`.
+The benchmark boot volume remains 1024 GiB / 10 VPU. Do not attach, format or
+transfer archive data during a measurement.
+
+`archive_kafka_store.py` relocates one explicitly selected completed Kafka store
+while holding the benchmark lock. It requires the original successful systemd
+invocation, retained completion evidence, no running containers/Java, and an
+explicit UUID for a dedicated `/mnt/omb-archive` filesystem. It rejects symlinks,
+special files and existing destination/journal paths. It compares SHA-256 hashes,
+file sizes, ownership and modes before and after copying, then flushes archive
+files/directories before publishing the archive. The default retains the source.
+Explicit `--reclaim` replaces the original path with a symlink to the verified
+archive and removes only the verified source copy. An interrupted attempt is
+retained for inspection; do not blindly retry or remove its journal.
+
+Example, only after mounting and verifying the new archive disk and confirming
+both benchmark hosts are idle (supply the actual filesystem UUID):
+
+```sh
+sudo python3 archive_kafka_store.py 018-capacity85k-1 \
+  --invocation e3e4046642094bc19b7be1ccfe9f093e \
+  --archive-uuid UUID --reclaim
+```
+
+All 117 benchmark harness tests pass, including six new tests for byte/metadata
+preservation, corrupt-copy refusal, existing-destination refusal, wrong or active
+run refusal, copy-only behavior and link rejection. Evidence:
+`tests/results/2026-11-10-archive-tool/`. This validates the tool locally; no cloud
+transfer or source-space reclamation is claimed yet. PostgreSQL Docker volumes
+are outside this tool's scope and remain in place.
+
+
+### Opt-in SPI append-plan cache (2026-11-10)
+
+The `spi-plan-cache` extension feature reuses one PostgreSQL-managed prepared
+append-helper plan per backend through pgrx 0.16.1 `prepare_mut().keep()`. It is
+**disabled by default** and has not been deployed to the cloud benchmark. The
+query, validation, partition locking, durability and returned offsets are unchanged.
+The cache holds no records or transaction state. It takes ownership of the plan
+before SQL execution so trigger re-entry cannot retain a borrowed cache; errors
+drop the active plan and subsequent calls prepare again. PostgreSQL owns plan
+invalidation. The bounded cached plan has no Rust TLS destructor that could call
+PostgreSQL after backend teardown. No custom unsafe code was added.
+
+Source basis: pinned pgrx `src/spi/query.rs` and PostgreSQL 17
+[SPI_keepplan](https://www.postgresql.org/docs/17/spi-spi-keepplan.html).
+Build the candidate explicitly with:
+
+```sh
+PGRX_PG_CONFIG_PATH=/path/to/pg_config cargo build --locked -p pg_broker --features spi-plan-cache
+```
+
+The candidate passes 54 native PostgreSQL/Kafka-client tests on SQL7 and eight
+focused tests on SQL18. New coverage checks committed and rolled-back appends on
+a reused backend, helper replacement plus DDL rollback, and trigger re-entry.
+Existing tests cover malformed records, atomic multi-batch failure, permissions,
+concurrent ordering, groups and gateway behavior. Clippy passes with warnings
+denied, and the default build also succeeds. Initial fixture-startup and Clippy
+failures are retained in `tests/results/2026-11-10-spi-plan-first/`; verified
+source hashes, build/test logs and local microbenchmark evidence are in
+`tests/results/2026-11-10-spi-plan-verified/`.
+
+Three alternating local debug-build comparisons used 2,000 append calls per
+transaction, with 256 one-KiB records per call on fresh SQL18 topics. Cached /
+uncached elapsed-time ratios were 0.9856, 0.9601 and 0.9775. This modest 1.4–4.0%
+local reduction does not establish a Kafka throughput improvement: it amortizes
+commit across 2,000 calls and is neither the OMB request pattern nor the cloud
+release build. Keep it opt-in pending a separate controlled cloud trial; it must
+not change the frozen artifacts of the current 85k comparison.
+
+
+### Prepared 90k and 95k capacity steps (2026-11-10)
+
+`90k.yaml` and `95k.yaml` narrow the interval between the measured 85k fixed load
+and the overloaded 100k broker result. They change only the workload name and
+offered rate, retaining one topic, 16 partitions, one producer, one group/consumer,
+1 KiB records, one-minute warmup and fifteen-minute measurement. The local
+controller, pair runner and client handoff accept both rates and require an
+explicit reviewed runner digest and more than 125 GiB free. All 120 harness tests
+and shell syntax checks pass, including the actual shell validation prefix and
+controller forwarding/storage checks. Evidence:
+`tests/results/2026-11-10-capacity-midpoints/`.
+
+Neither workload has been deployed or measured. Further repeats of the running
+Java17.0.21.0.3 85k series must use its frozen deployment artifacts, not these local
+runner changes. Intermediate offered-load tests help bracket the broker ceiling;
+they do not replace locating Kafka's ceiling, matched repeat trials, RF3 or scaling.
+
+
+### First Java17.0.21.0.3 matched pair verified (2026-11-10)
+
+`018-jdk21-85k-1` completed under pair invocation
+`a08fd45b97b441af8b872bb6175a3967`, with Kafka first and the frozen SQL18/query-reset
+binary. Kafka/broker mean publish rates were 85,034.60 / 85,061.42 msg/s, with
+p99 end-to-end latency 235 / 224 ms (broker/Kafka ratio 0.9532). Both measured
+90 windows: 904.996 / 904.285 seconds. Both reported zero publish errors and
+uncensored producer histograms; broker scheduling-delay p99 was 729 microseconds.
+Environment, storage and clean restart checks passed. The broker client log had
+zero warnings/errors/offset-commit failures and one invalid-full-fetch INFO event.
+The gateway recorded 19 header deadlines of unknown cause, with zero payload,
+request, response-write or database deadlines; these are full-log counts.
+
+Raw evidence is in `results/2026-11-10/jdk21-85k-1/`, with
+`jdk21-85k-1-comparison.json`. This is the first completed trial under the new
+runtime contract and is not pooled with the two Java17.0.20.1 trials. It satisfies
+this offered load once; maximum capacity, repeatability, RF3 and scaling remain
+unproven. The next 85k repeat must retain this deployment manifest and reverse
+system order. Neither the local SPI cache nor 90k/95k runner changes are deployed.
+
+
+The archive volume is now attached and mounted at `/mnt/omb-archive`, filesystem
+UUID `ffd8bab5-9b2f-436b-9db3-7942a2771c03`. Formatting checked the new blank
+512 GiB device and excluded the benchmark boot device. The old first 85k Kafka
+store was transferred successfully under `omb-archive-capacity85k-1.service`,
+invocation `31b4f229402e4e5986e4e4fec37ec9d4`. The exact service exited successfully
+and its retained journal reports `complete`: 85,041,333,919 bytes were verified
+before reclaiming the original copy. The original path now resolves to the archive;
+benchmark disk free space rose to approximately 142 GiB. Evidence is retained in
+`results/2026-11-10/archive-provisioning/capacity85k-1-completed-journal.json`
+and `capacity85k-1-service.json`. PostgreSQL stores and matched-pair artifacts
+remain in place. The archive volume performance increase from 0 to 10 VPU/GB
+was requested during verification; this does not alter the benchmark boot volume.
+
+
+The second Java17.0.21.0.3 85k pair was launched broker-first after archival,
+with the same frozen deployment manifest. Controller invocation:
+`9604f942b0674b16abb48972c1c2d8bf`; pair invocation:
+`891c63d514904ec0a24bd5c99fee5154`. Its exact-invocation collector is active.
+This is a launch observation, not a completed measurement or repeatability claim.
+
+
+The third repeat continuation is now waiting on the exact second pair and its
+verified local collection. It will archive the completed historical
+`018-capacity85k-2` Kafka store using the same checksum-verified relocation tool,
+then run `018-jdk21-85k-3` Kafka-first with the frozen deployment artifacts.
+Each mutation has a unique intent marker and no automatic retry. The continuation
+stops on failed verification; observation timeouts do not restart workloads.
+Prepared scripts and their hashes are retained in
+`results/2026-11-10/jdk21-85k-repeat3-preparation/`. No third-trial result is
+claimed until its full collection and comparison pass.
+
+
+A local capacity-step deployment bundle is frozen in
+`results/2026-11-10/capacity-next-deployment/`. Its 51 archive members were checked
+against the manifest; the modified runner sources match the retained 120-test
+verification. It contains 90k/95k/100k/110k workloads, preserving the SQL18 gateway
+binary and producer/consumer configuration from the current series. It has not
+been deployed. Deployment requires completed verification of all three frozen
+85k trials, idle-host locks, sufficient space after verified archival, and fresh
+environment/hash checks. Higher-load failures and overloads must be retained.
+
+
+### Second Java17.0.21.0.3 matched pair verified (2026-11-10)
+
+`018-jdk21-85k-2` completed broker-first under pair invocation
+`891c63d514904ec0a24bd5c99fee5154`. Kafka/broker mean publish rates were
+85,034.59 / 85,030.60 msg/s; p99 end-to-end latency was 231 / 198 ms, a ratio
+of 0.8571. Both measured 90 windows (904.953 / 904.031 seconds), with zero
+publish errors and uncensored producer histograms. Broker scheduling-delay
+p99 was 686 microseconds. Timing, environment, storage and clean restart checks
+passed. Both clients recorded zero warnings, errors or offset-commit failures;
+the broker client retained one invalid-full-fetch INFO event. The gateway had
+18 header deadlines of unknown cause, and zero payload, request, response-write
+or database deadlines. These counts cover the entire retained logs.
+
+Evidence: `results/2026-11-10/jdk21-85k-2/` and `jdk21-85k-2-comparison.json`.
+The combined `jdk21-85k-trials-1-2.json` verifies matching environments/configuration
+and distinct stores across both completed trials; their p99 ratios are 0.9532
+and 0.8571. The third trial, maximum sustainable rates, independent-host RF3 and
+horizontal scaling remain pending. Neither offered-load success nor these two
+trials establish the full performance goal.
+
+
+After the second matched pair completed, the historical `018-capacity85k-2`
+Kafka store began archival under `omb-archive-capacity85k-2.service`, invocation
+`46251780b6a64858ac76d55287127aa9`. Its original benchmark invocation is
+`1ba291f55e794f53a2d0d8a1f81bf376`. This transfer is still active; no reclaimed
+space is claimed yet. OCI now confirms the separate 512 GiB archive volume is
+AVAILABLE at 10 VPU/GB (`archive-provisioning/balanced-performance-observed.json`).
+The benchmark boot volume remains unchanged. The existing third-trial continuation
+requires the exact archive invocation and complete journal before launch.
+
+
+Prepared 90k deployment/collection scripts are retained under
+`results/2026-11-10/capacity90k-launch-preparation/`, with source hashes and syntax
+checks covering the embedded remote installer. They require three completed,
+environment-verified 85k pairs; exact successful predecessor invocations;
+matching frozen bundle hashes; and more than 125 GiB free before recording intent.
+The installer rechecks space, idle-host locks, Java, volume and gateway identity.
+The collector requires the frozen 90k workload, broker-first order, full timing
+and environment/restart verification. These scripts have not executed; syntax
+checks are not deployment or measurement evidence.
+
+
+The same preparation directory also retains the next historical archive launcher
+and archive-to-90k continuation. They target the first completed new-runtime 85k
+Kafka store only after all three pairs verify. The archive tool still checks the
+original first-pair invocation, idle-host lock, mounted UUID, and all copied bytes
+before reclamation. These follow-on scripts are prepared only and have not started;
+the second historical archive and third 85k continuation remain the active chain.
+
+
+The second historical archive completed successfully under invocation
+`46251780b6a64858ac76d55287127aa9`. Its completed journal and service evidence are
+retained as `archive-provisioning/capacity85k-2-completed-journal.json` and
+`capacity85k-2-service.json`. Source and destination verification preceded original
+copy reclamation; benchmark free space rose to approximately 139 GiB. The original
+historical path resolves to the archive. The third-repeat continuation is now
+performing its frozen-configuration preflight; no third result is claimed yet.
+
+
+The third new-runtime 85k pair is now running Kafka-first, with controller
+invocation `16d7700c134842019ddf73e233ecdeb0` and pair invocation
+`b765fa4355294a9dac37c77e34143578`. Its exact-invocation collector will publish the
+combined three-trial report only after full verification. A separate guarded
+observer now waits for this exact pair and verified collection, then performs the
+prepared historical archival and 90k deployment/collection sequence. The 90k
+workload has not been deployed or started. No observation timeout retries a launch.
+
+
+Five local launch-gate tests now pass for the prepared 90k launcher. Simulated
+cloud operations verify that a running predecessor or changed frozen source
+prevents all SSH calls; insufficient disk space prevents intent/installation;
+installation failure preserves intent without launching; and success launches
+exactly once with the frozen 90k contract, refusing a repeat. Evidence is in
+`capacity90k-launch-preparation/launch-gate-tests.log`. These tests do not claim
+remote installation or performance success; the live third 85k pair is unchanged.
+
+
+### Three-trial 85k series: latency repeatability not achieved
+
+The third pair, `018-jdk21-85k-3`, completed under invocation
+`b765fa4355294a9dac37c77e34143578` with Kafka first. Kafka/broker mean publish rates
+were 85,030.79 / 85,180.69 msg/s. End-to-end p99 was 234 / 500.001 ms, giving a
+broker/Kafka ratio of 2.1368. Both measured 90 windows (905.150 / 904.457 seconds),
+with zero publish errors and uncensored producer histograms. Timing, captured
+environment, distinct stores and clean restart checks passed. Both client logs
+had zero warnings/errors/commit failures; the broker retained one invalid-fetch
+INFO event. The gateway retained 18 header deadlines of unknown cause and no
+payload, request, response-write or database deadlines.
+
+The broker's first six measured windows had average scheduling delays of roughly
+1.383s, 1.617s, 1.242s, 0.891s, 0.499s and 0.077s before settling. Full-run producer
+scheduling-delay p99 was 1,573,103 microseconds. Catch-up throughput above the
+configured rate does not erase those delays. Their cause is not established.
+
+All three results are preserved in `results/2026-11-10/jdk21-85k-trials-1-3.json`;
+raw third-trial evidence is `jdk21-85k-3/`. The p99 ratios are 0.9532, 0.8571 and
+2.1368. The third result fails the working <=1.25 latency-ratio target, so the
+series does **not** establish repeatable comparable latency. Do not select only
+the first two trials, discard early measurement windows, or report their average
+as passing. Maximum sustainable rates, root-cause diagnosis, independent-host
+RF3 and horizontal scaling remain pending. The queued 90k run is a capacity
+measurement, not an acceptance declaration or a fix for this observed latency.
+
+
+### Prepared diagnostics for the observed 85k delay
+
+The local controller and shell runner now accept broker-only diagnostics at 85k,
+90k and 95k as well as 100k. This allows profiling at the load where the third
+trial showed its early delay, instead of requiring an already-overloaded 100k
+workload. Diagnostics still require broker-first order and a separate client;
+timed SQL18 candidates require explicit reviewed runner/binary digests. They
+remain marked non-acceptance and cannot be mixed with an uninstrumented candidate
+pair. The sampler and 15-minute workload duration are unchanged.
+
+All 123 harness tests and shell syntax checks pass, including actual shell-prefix
+validation, candidate forwarding, single broker handoff, rejection of invalid
+rates/order/placement, and preservation of non-acceptance scope. Evidence:
+`tests/results/2026-11-11-diagnostic-rates/`. These changes are local only. The
+queued 90k capacity comparison continues to use its separately frozen, hash-checked
+bundle. No profiling result or latency fix is claimed by this preparation.
+
+The retained startup comparison, `results/2026-11-10/jdk21-85k-startup-diagnosis.json`,
+includes all six warmup windows and the first seven measured windows for both
+systems in all three trials, with source-log hashes and full-duration validation.
+The third broker trial's delay was already present during warmup: its largest
+window-average scheduling delay was 1.338 seconds, compared with 0.080 and 0.166
+seconds in the first two broker trials. Its first measured window averaged 1.383
+seconds, while the first two averaged 295 and 75 microseconds. This narrows the
+next diagnostic to startup as well as measurement; it does not establish whether
+the delay originated in the client, gateway, database, or storage. The complete
+15-minute results, including these early windows, remain the acceptance evidence.
+
+A frozen diagnostic package is retained at
+`results/2026-11-11/startup-diagnostic-deployment/`. It includes the sampler,
+tested rate validation, unchanged SQL18 migrations and client settings, and an
+explicit binary digest. All 52 archive members round-trip exactly; manifest,
+shell and Python syntax checks passed. It is **not deployed**. Deployment must
+wait for the existing 90k sequence to finish and pass idle-host, space, runtime
+and digest checks. Instrumented results will guide diagnosis, not replace the
+unmodified benchmark comparisons.
+
+The pinned upstream source explains why startup needs to be included in the
+diagnosis. `WorkloadGenerator` starts load once before warmup;
+`LocalWorker.resetStats()` resets latency counters but preserves the producer and
+its rate limiter. `UniformRateLimiter` retains the schedule anchored at its first
+acquisition. Consequently a producer still behind at the warmup boundary can
+carry scheduling delay into measurement and later catch up. Four source files
+were verified byte-for-byte against commit
+`5b1fa70951a323da26bd587174b58bb2c65b0b5c`; hashes and findings are in
+`results/2026-11-10/jdk21-85k-startup-source-verification.json`. This explains the
+measurement semantics, not the origin of the third trial's slowdown. The
+upstream workload and all measurement windows remain unchanged.
+
+An exploratory split of the earlier instrumented 100k query-reset run is retained
+in `results/2026-11-11/queryreset-prior-halves.json`. Both halves contain 225 valid
+samples. Active-backend `IO:WalSync` observations decrease from 79 to 51 and
+`LWLock:WALWrite` from 17 to 7, while combined database/gateway CPU usage rises
+from about 1.08 to 1.20 cores. These are sampled observations, not wait durations
+or proof of a storage bottleneck. The older run used a different Java runtime;
+it cannot explain the current 90k run by itself. The next instrumented run will
+check whether the same pattern recurs, preserving its full measurement period.
+
+### Completed 90k comparison: latency target missed
+
+The broker-first `018-capacity90k-1` pair completed and was collected with SQL18,
+the query-reset gateway, Java 17.0.21.0.3, fresh stores, and the same durability
+settings as the three recent 85k trials. Both systems have 90 verified measurement
+windows: broker 908.445 seconds, Kafka 905.212 seconds. Environment checks and
+clean-restart storage checks passed. Results are retained in
+`results/2026-11-10/capacity90k-1/`, with the complete comparison in
+`results/2026-11-10/capacity90k-1-comparison.json`.
+
+| Full-run metric | Broker | Kafka |
+| --- | ---: | ---: |
+| Mean publish messages/sec | 90,421.02 | 90,047.23 |
+| End-to-end p99 | 597.003 ms | 286.001 ms |
+| Producer scheduling-delay p99 | 14,831,807 us | 1,068 us |
+| Maximum reported publish errors/sec | 0 | 0 |
+
+The end-to-end p99 ratio is **2.0874**, exceeding the working <=1.25 target.
+The broker eventually caught up after multi-second scheduling delays; its
+whole-run average rate does not establish sustainable capacity or comparable
+latency. Neither producer histogram reached its 60-second cap. No client warnings,
+errors or offset-commit failures were recorded; the broker client recorded one
+invalid-fetch response event. The gateway recorded 18 header deadlines of unknown
+cause and no payload/request/response/database deadlines. These event counts do
+not prove absence of loss or unlogged faults.
+
+This is one pair, not a repeatability result, and Kafka's background-flush
+acknowledgments still differ from PostgreSQL's synchronous commit durability.
+The queued instrumented 85k diagnosis targets the unresolved startup delay;
+it will not replace these full-run results or count as acceptance evidence.
+
+`probe-wal-sync.sh` is a prepared, separate filesystem diagnostic for an idle
+benchmark host. It uses the pinned PostgreSQL image, takes the workload lock,
+refuses active containers/Java processes, verifies that its fresh output directory
+shares the completed trial's WAL filesystem, and bounds the probe's resources and
+runtime. Cleanup targets only the container ID created by that invocation. It
+does not start a database or change `wal_sync_method`. Shell syntax and invalid-label
+rejection were checked locally; the probe has **not been deployed or run** and
+is not part of the queued 85k experiment.
+
+PostgreSQL's [pg_test_fsync documentation](https://www.postgresql.org/docs/17/pgtestfsync.html)
+describes this as a filesystem-level indication, not a guarantee of better database
+throughput. Any promising method still needs a separate durable, matched workload
+comparison before adoption.
+
+### Completed startup diagnostic and WAL filesystem probe
+
+`results/2026-11-11/startup85k-1/` passed the diagnostic collector: 90 measurement
+windows over 904.098 seconds, 496 sampler records with no sampling errors, SQL18
+storage/restart checks, pinned source/binary checks, and enabled durability and
+timing settings. It averaged 85,041.996 messages/sec with end-to-end p99 202 ms,
+scheduling-delay p99 680 us, and no reported publish errors. This instrumented
+run did **not** reproduce the failing third 85k trial's multi-second delay and
+does not establish repeatability or Kafka parity. The complete report and sampled
+CPU/wait analysis are `startup85k-1-comparison.json` and
+`startup85k-1-sampling-analysis.json` in the same dated parent directory.
+
+Across the diagnostic lifetime, including warmup, 395,952 WAL syncs averaged
+0.943 ms; database/gateway CPU usage during measurement averaged 0.901/0.384
+cores. Sampled waits are observations, not elapsed wait durations. These counters
+identify costs to investigate without establishing the earlier slowdown's cause.
+
+The subsequent isolated PostgreSQL 17.5 `pg_test_fsync` probe completed on the
+same filesystem and unchanged 1024 GiB/10 VPU volume profile. Its retained output
+is `results/2026-11-11/wal-sync-1/`. For one 8 KiB write, `open_datasync` measured
+500 us/op versus `fdatasync` 680 us/op; for two 8 KiB writes, the ordering reversed
+to 1022 versus 680 us/op. Thus `open_datasync` is a candidate for a controlled
+workload experiment, not an established improvement. No database setting changed
+during this probe, and `fdatasync` remains the benchmark default. These single
+five-second microbenchmarks do not establish workload throughput or crash safety.
+
+### Controlled WAL sync workload experiment
+
+The harness now accepts `--wal-sync-method open_datasync` only for a timed,
+broker-only diagnostic with zero commit delay. `fdatasync` remains the default;
+matched Kafka acceptance runs cannot select this variant. Both paths require
+`fsync`, `full_page_writes`, and `synchronous_commit` enabled, and capture the
+actual WAL settings before measurement and after the storage restart check.
+
+The frozen `results/2026-11-11/wal-sync-deployment/` package changes only the
+controller and runner relative to the completed startup diagnostic. SQL18,
+gateway binary, client, sampler, Java, workload, and resource limits are unchanged.
+`compare_wal_sync.py` checks these contracts and distinct store identities, then
+reports all measurement windows including scheduling delay, errors, and tails.
+The preparation passed 133 harness tests and two additional launch/collection
+checks using synthetic evidence. Synthetic results are not measurements.
+
+Run `018-walsync85k-1` was launched on the existing OCI hosts with a fresh store
+at 85,000 messages/sec. Results remain pending until its exact service invocation
+finishes and the strict collector verifies the full 15-minute measurement and
+restart checks. This single diagnostic cannot establish repeatable improvement,
+Kafka parity, sustainable capacity, or distributed scaling. With `open_datasync`,
+synchronization happens during writes; zero separate `wal_sync` calls must not
+be interpreted as zero durability cost.
+
+The completed `018-walsync85k-1` diagnostic did **not** justify adopting
+`open_datasync`. Both services exited successfully, and collection verified all
+90 windows (904.337 seconds), source/resource contracts, distinct stores, and
+SQL18 storage plus durability settings after restart. Its average publish rate
+was 85,042.853 messages/sec with zero publish errors, but end-to-end p99 was
+292.001 ms versus the baseline's 202 ms (1.446×). Scheduling-delay p99 was
+703 us versus 680 us; maximum observed backlog was 8,108 versus 1,937 messages.
+Neither producer histogram was censored. Client logs contained no warnings,
+errors, or offset-commit failures; both runs had one invalid-fetch INFO event.
+
+Whole-lifetime combined WAL write/sync time per WAL write was 0.959 ms for the
+candidate versus 0.977 ms for the baseline. This small counter difference did
+not translate into lower end-to-end tail latency. `open_datasync` reports zero
+separate sync calls because that work is included in write time, as documented
+in PostgreSQL's [WAL statistics](https://www.postgresql.org/docs/17/monitoring-stats.html#MONITORING-PG-STAT-WAL-VIEW).
+These are aggregate I/O timers, not CPU utilization or transaction latency.
+A single sequential diagnostic cannot establish causality or repeatability.
+`fdatasync` remains the default. Full evidence is retained under
+`results/2026-11-11/walsync85k-1/`, with the comparison and sampling analysis in
+that dated parent directory. The next optimization must preserve durability and
+address another measured cost; this result is not Kafka parity or capacity proof.
+
+### Append-plan-cache Linux correctness gate
+
+Both freshly built Linux release extensions now pass the same SQL18/PostgreSQL
+17.5 runtime checks: eight correctness cases, followed by five append cases after
+a database restart. Partition offsets, loaded-library hashes and enabled
+`fsync`/`full_page_writes`/`synchronous_commit` with `fdatasync` were verified
+across restart. The gateway remained the pinned query-reset binary; the unchanged
+kafka-python 2.0.2 client ran under pinned Python 3.11.14 on the same cloud host.
+
+Evidence: `results/2026-11-11/spi-plan-runtime-7/` (cached) and
+`results/2026-11-11/spi-plan-runtime-default/` (uncached), with build provenance in
+`spi-plan-build/`. Earlier setup failures are retained separately and do not
+count as successful tests. Failed gateway startup now cleans up its test process.
+
+The uncached library was rebuilt with the same toolchain and source as the cached
+variant and differs from the older benchmark image's library hash. Consequently,
+the next controlled performance experiment must compare these two new libraries
+with identical gateway, SQL, client, storage and durability settings. Neither
+library has replaced the benchmark image or established a performance gain.
+
+The diagnostic harness now supports `--append-plan-variant default|cached` for
+these two hash-pinned libraries only. The selection requires timed, broker-only
+SQL18 mode, `fdatasync`, and zero commit delay; it is rejected for Kafka acceptance
+pairs and mixed WAL experiments. A read-only mount supplies the selected library,
+and its hash is checked before the run and after restart. The default selection
+remains the historical image library.
+
+`compare_append_plan.py` compares fresh uncached/cached stores under the same
+reviewed runner, sampler, SQL, gateway, Java, client, and resource contract. It
+retains every measurement window, error and latency tail. The frozen package is
+`results/2026-11-11/spi-plan-deployment/`; 139 harness tests pass.
+
+The controlled sequence under
+`results/2026-11-11/spi-plan-benchmark-preparation/` runs an uncached 85k diagnostic
+followed by a cached 85k diagnostic, each on a fresh store with the complete
+15-minute measurement. Launchers and strict collectors are source-hash pinned.
+The sequence checks verified archive completion, both runtime verification
+services, disk headroom, idle hosts and workload locks. It collects the control
+before launching the candidate. Failed gates stop the sequence; observation
+timeouts never trigger replacement workloads.
+
+The historical `018-jdk21-85k-3` archive completed on November 10, 2026 UTC:
+619 files totaling 85,001,401,786 bytes were verified before source reclamation.
+The control and candidate use the validated uncached/cached libraries, respectively,
+with `fdatasync` and all durability settings enabled. The host reported 201 GiB
+free after the control launch.
+
+The uncached control completed and passed collection: 90 windows over 906.896
+seconds, 496 sampler records without errors, and successful library/storage/
+durability restart checks. It averaged 85,142.618 messages/sec with no publish
+errors, but end-to-end p99 was 615.003 ms and scheduling-delay p99 was 3,900,527 us.
+The first measured window averaged 1.183 seconds of scheduling delay; the maximum
+window average reached 3.906 seconds before later catch-up. These windows are
+retained; the overall offered-rate average does not establish smooth sustainable
+capacity. Evidence is `results/2026-11-11/spiplan-default85k-1/` and its adjacent
+comparison report.
+
+A reverse-order repeat (cached, then uncached) is prepared with unique labels and
+fresh stores. It cannot launch before the first cached run passes full collection
+and both its original controller and workload invocations exit successfully.
+Four preparation tests cover collector validation, wrong-library rejection,
+archive gates and predecessor gates without modifying existing launch evidence.
+The reverse sequence was launched after the first candidate passed collection
+and both exact services reached terminal success. A single sequential pair cannot
+separate cache effects from run-order or transient storage effects; this diagnostic
+is not an acceptance run against Kafka.
+
+The first cached run also completed all 90 windows (904.067 seconds) and passed
+collection, library verification and restart checks. Both runs had zero publish
+errors. The complete paired report is
+`results/2026-11-11/spiplan-cached85k-1-comparison.json`.
+
+| First diagnostic pair | Uncached | Cached |
+|---|---:|---:|
+| Mean publish messages/sec | 85,142.618 | 85,040.043 |
+| End-to-end p99, ms | 615.003 | 203.000 |
+| Scheduling-delay p99, us | 3,900,527 | 729 |
+| Peak observed backlog, records | 3,795 | 21,194 |
+| Last observed backlog, records | 0 | 2,987 |
+
+This is a promising latency observation, not proof that caching caused the
+improvement: the uncached run immediately followed a large archive operation,
+and prior uncached diagnostics also achieved approximately 202 ms p99. CPU use
+is not lower in the cached run (database 0.908 vs 0.828 mean cores over sampled
+measurement intervals). All windows and backlog peaks remain in the report.
+The cache remains opt-in and disabled by default.
+
+`spi-plan-benchmark-preparation/analyze-phases.py` reproduces full-measurement and
+equal-half CPU/wait summaries from the measurement log and UTC snapshot bounds.
+Three tests cover midnight, missing/duplicate/out-of-bounds timestamps and the
+complete control fixture. Adjacent `*-phase-analysis.json` files retain input
+hashes. Wait samples are observations, not durations or causal evidence; database
+lifetime counters include warmup and shutdown. These subdivisions do not replace
+the complete measurement or establish Kafka parity, capacity or RF3 scaling.
+
+`spi-plan-benchmark-preparation/compare-series.py --pairs N` validates and reports
+every consecutive pair from trial 1 through N. It rejects missing trials, reused
+stores, overlapping diagnostic lifetimes and cross-pair configuration drift.
+Individual full measurements are retained rather than replaced by an average
+that could hide a failing trial. Three tests cover observed run order, overlap/
+reuse rejection, the complete first pair and an absent second pair. The current
+one-pair report is `results/2026-11-11/spiplan-series-through-trial-1.json`; it is
+not repeatability or performance-acceptance evidence.
+
+Additional native correctness coverage injects a SQL exception after INSERT, then
+checks offset rollback and repeated successful append on the same backend. Both
+verified native cached/uncached libraries pass nine focused SQL18 cases with full
+durability enabled. Evidence: `tests/results/2026-11-11-spi-plan-error-recovery/`
+from the repository root. This new case has not yet been repeated on Linux; the
+frozen cloud runtime and running performance workloads remain unchanged.
+
+The reverse-order cached run `018-spiplan-cached85k-2` completed and passed full
+collection and restart checks: 90 windows over 904.117 seconds, 85,034.152
+messages/sec, zero publish errors, 200 ms end-to-end p99 and 673 us scheduling-delay
+p99. Peak/last observed backlog were 4,048/1,265 records. Its sampler retained
+498 records with zero errors. Results and phase analysis are under
+`results/2026-11-11/spiplan-cached85k-2*`. Both cached trials are now complete
+(203 and 200 ms p99); the second uncached control is pending. Prior uncached
+diagnostics near 202 ms still prevent attributing the first pair's large latency
+difference to caching. The optimization remains disabled by default.
+
+Both reverse-order runs now pass collection and restart checks. The second
+uncached control averaged 85,039.988 messages/sec with zero publish errors,
+247 ms end-to-end p99 and 711 us scheduling-delay p99. Peak/last observed backlog
+were 32,851/759 records. The corresponding cached run had 200 ms p99, giving
+a cached/uncached ratio of 0.8097, about 19% lower in this pair.
+
+The complete consecutive report is
+`results/2026-11-11/spiplan-series-through-trial-2.json`. Chronological order is
+uncached-1, cached-1, cached-2, uncached-2; all stores are distinct, diagnostic
+lifetimes do not overlap and the checked configuration is consistent across
+both pairs. Individual uncached/cached p99 values are 615.003/203 ms and
+247/200 ms. All four complete measurements and their delays/backlogs are retained.
+This supports further evaluation, not default enablement: only two instrumented
+pairs exist, earlier uncached diagnostics reached roughly 202 ms, and matching
+Kafka capacity and distributed RF3/scaling acceptance remain incomplete.
+
+The additional SQL-error recovery case is now verified on both pinned Linux
+release libraries. Each passes nine focused tests and six tests repeated after
+database restart, with unchanged offsets, expected library hashes and fsync,
+full_page_writes, synchronous_commit and fdatasync verified. Both exact runtime
+services exited successfully after the performance pair had finished. Evidence:
+`results/2026-11-11/spi-plan-runtime-errors-cached/`,
+`spi-plan-runtime-errors-default/` and `spi-plan-error-runtime-verification.json`.
+The test bundle changed only the new error-recovery test; no release binary,
+production default or benchmark configuration changed.
+
+The third controlled pair has started: `018-spiplan-default85k-3` first, then
+`018-spiplan-cached85k-3` after successful full collection and terminal predecessor
+checks. Both use the original frozen deployment package, pinned libraries,
+SQL18, 85k workload and durability/resource contract on new stores. The control's
+running service and loaded uncached library were directly verified. Expanded
+Linux runtime checks are required by both launchers. Six preparation tests pass,
+including collector validation, archive/predecessor/runtime gates and source-hash
+coverage of all three sequences. Results remain pending; the two-pair report
+continues to describe only completed evidence.
+
+A locally prepared harness now permits either pinned append-plan library in an
+explicit uninstrumented SQL18 candidate pair against Kafka, while preserving the
+existing instrumented broker-only mode. Both modes verify the library before and
+after restart. Matched collection requires an explicit expected extension digest
+and verifies restart durability; incompatible diagnostic settings are rejected.
+142 harness tests and six diagnostic preparation tests pass, and the existing
+two-pair diagnostic report is unchanged. Source and verification evidence are in
+`results/2026-11-11/spi-plan-matched-harness-preparation/`. This change is not
+deployed; the active third diagnostic pair uses its original frozen package.
+
+The matched-comparison harness is frozen as
+`results/2026-11-11/spi-plan-matched-deployment/`: 51 source/configuration files
+plus a manifest in a deterministic 52-entry archive. Only the controller, paired
+runner, comparison entry point and environment verifier differ from the diagnostic
+package; clients, workloads, SQL and binaries remain unchanged. Two package tests
+pass, covering round-trip reproducibility and unreviewed-source rejection. This
+package is local preparation only; no matched append-plan Kafka run has launched.
+
+The first matched cached/Kafka launcher and strict collector are prepared under
+`results/2026-11-11/spi-plan-matched-launch-preparation/`. The proposed fresh pair
+is Kafka-first at 85k. Launch is gated on complete evidence for all three
+diagnostic pairs, successful expanded Linux checks, exact terminal predecessor
+services, source/binary checks, host locks and disk headroom. Three preparation
+tests pass, including pending-run rejection before network/mutation and full
+collector checks against a clearly synthetic temporary fixture. No matched
+append-plan Kafka comparison has been launched yet.
+
+The third uncached control passed collection and restart checks: 85,044.638
+messages/sec, zero publish errors, 230 ms end-to-end p99 and 701 us scheduling-delay
+p99. Peak/last backlog were 3,795/0 records. Full evidence and phase analysis are
+under `results/2026-11-11/spiplan-default85k-3*`. Uncached p99 values across the
+three diagnostics are 615.003, 247 and 230 ms; the final cached diagnostic remains
+pending. Do not replace this variation with a best-run score or claim a completed
+three-pair series until the cached run is also collected.
+
+The prepared matched-run workflow now includes `run.py`, which verifies the
+launcher/collector hashes, launches once and follows the exact recorded pair
+invocation through collection and controller completion. Five preparation tests
+pass, including a forced observation timeout that cannot replay launch and an
+unreviewed-launcher rejection. The matched workflow remains unexecuted while the
+final cached diagnostic is running.
+
+A bounded partial capture of the third cached run is preserved under
+`results/2026-11-11/spiplan-cached85k-3-interim/`. It shows scheduling delay already
+present during warmup and recovery about three minutes into measurement. Existing
+CPU, wait and disk counters do not identify its cause. The complete result must
+retain those early windows; this is evidence against assuming the first two
+cached results establish consistent latency improvement.
+
+A separate default-library 110k ceiling probe is prepared under
+`results/2026-11-11/capacity110k-launch-preparation/`, with six local preparation
+tests passing. It uses the same frozen matched bundle, a fresh Kafka-first pair,
+full 15-minute measurements and unchanged client/durability/resource settings.
+The earlier cached 85k launcher remains unexecuted. The 110k probe requires all six
+diagnostics collected and reviewed, exact terminal predecessor/runtime checks,
+idle locked hosts and over 150 GiB free. Its purpose is to locate the capacity gap;
+previous broker overload at 100k remains contrary evidence, and overload at 110k
+must be reported rather than treated as successful parity. No 110k launch has
+occurred at this point.
+
+All three append-plan diagnostic pairs are now complete and validated together in
+`results/2026-11-11/spiplan-series-through-trial-3.json`, including distinct stores,
+non-overlapping lifetimes and the frozen environment contract. End-to-end p99
+(default/cached) was 615.003/203, 247/200 and 230/558.003 ms. Every run had zero
+publish errors. The final cached run averaged 85,152.474 messages/sec, with
+1,187,023 us scheduling-delay p99, peak backlog 22,475 and final backlog 1,012.
+The full slow initial windows are included. Restart and library/durability checks
+passed; the original controller and pair services terminated successfully.
+
+Decision: do not enable cached plans by default or claim a repeatable latency
+improvement. Both variants exhibited startup sensitivity. The prepared cached
+85k Kafka comparison remains unexecuted. Instead, proceed with the uncached 110k
+capacity probe to measure the reference ceiling and capacity gap. Its results
+must retain overload evidence and cannot establish parity at unequal achieved
+rates. Maximum sustainable capacity, repeatable equal-load latency, independent
+RF3 and distributed scaling remain incomplete.

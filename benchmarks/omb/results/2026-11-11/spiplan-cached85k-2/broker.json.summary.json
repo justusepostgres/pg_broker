@@ -1,0 +1,38 @@
+[
+  {
+    "file": "/home/ubuntu/results/omb-client-018-spiplan-cached85k-2-broker/result.json",
+    "workload": "85k-1-topic-16-partitions-1kb",
+    "samples": 90,
+    "publish_msg_s_mean": 85034.1523149595,
+    "consume_msg_s_mean": 85033.32678469732,
+    "publish_error_msg_s_max": 0.0,
+    "backlog_first": 4048,
+    "backlog_last": 1265,
+    "backlog_max": 4048,
+    "publish_p99_ms": 123.076,
+    "publish_delay_p99_us": 673,
+    "end_to_end_p99_ms": 200.0,
+    "publish_delay_avg_windows": {
+      "first_us": 112.55682252397506,
+      "last_us": 57.84676401616384,
+      "max_us": 985.6162357023735,
+      "change_us": -54.71005850781122,
+      "linear_trend_us_per_sample": 0.7902343526424789
+    },
+    "publish_p999_ms": 328.495,
+    "publish_p9999_ms": 489.285,
+    "publish_max_ms": 585.983,
+    "publish_delay_p999_us": 3268,
+    "publish_delay_p9999_us": 52424,
+    "publish_delay_max_us": 68064,
+    "end_to_end_p999_ms": 458.001,
+    "end_to_end_p9999_ms": 651.003,
+    "end_to_end_max_ms": 868.003,
+    "producer_histogram_limit": {
+      "cap_us": 60000000,
+      "publish_at_cap": false,
+      "scheduling_delay_at_cap": false,
+      "scope": "Pinned upstream producer metrics clamp at 60s; values at the cap may be censored. This cap does not apply to the end-to-end histogram."
+    }
+  }
+]

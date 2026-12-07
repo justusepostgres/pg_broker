@@ -1,0 +1,27 @@
+{
+  "source_sha256": {
+    "deploy-capacity90k1.py": "32212bfb38fd3aa70d9c58a06932fe21e217ef04d2c7551e907163f373c96cb4",
+    "collect-cloud-capacity90k1.py": "a198821eb06304ae347c0d09c2569ef321f8f9598fdd205d49c7f5aa6ccd6030",
+    "start-omb-archive-jdk21-85k1.py": "0ccaf99152764f6d1e4795cb89d276dd38bd5ad783f094fdad3fbbd41b00afb7",
+    "after-archive-capacity90k1.py": "2b15bc07f20436333cf4232fbc876b910e73a23d0b70a04fcacef7d879030227",
+    "after-repeat3-capacity90k.py": "fdda4217ae1191ed7dbbe3f9de3fd5ffad2698edf0805f28580d24e65f065624"
+  },
+  "python_syntax": "passed including remote installer",
+  "preconditions": [
+    "Three verified completed 85k pairs",
+    "Exact third controller and pair terminal success",
+    "Frozen bundle hashes",
+    "More than 125 GiB free before intent and under installation lock",
+    "Idle server and client, correct Java, volume, binary"
+  ],
+  "archive_precondition": "All three Java17.0.21.0.3 pairs verified; exact third controller/pair terminal success; archive tool separately requires original first-pair success and idle lock",
+  "observer_started": true,
+  "deployment_executed": false,
+  "capacity_trial_started": false,
+  "observed_predecessor_pair": "b765fa4355294a9dac37c77e34143578",
+  "launch_gate_tests": {
+    "passed": 5,
+    "cloud_operations": "simulated; no deployment",
+    "test_sha256": "527c959dcc9b648cfb6d547557f43f4c2baf082a562e7fa424e62f58d1eaf367"
+  }
+}

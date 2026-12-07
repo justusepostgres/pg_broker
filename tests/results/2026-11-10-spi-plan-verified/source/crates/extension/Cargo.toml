@@ -1,0 +1,19 @@
+[package]
+name = "pg_broker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+[lib]
+crate-type = ["cdylib", "lib"]
+[features]
+default = ["pg17"]
+pg17 = ["pgrx/pg17"]
+pg_test = []
+# Experimental performance candidate; production builds retain the uncached path.
+spi-plan-cache = []
+[dependencies]
+pgrx = "=0.16.1"
+serde_json.workspace = true
+broker-protocol = { path = "../protocol" }
+hex = "=0.4.3"

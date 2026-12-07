@@ -27,7 +27,7 @@ def main():
     parser.add_argument('--key', type=Path)
     parser.add_argument('--known-hosts', type=Path)
     parser.add_argument('--label')
-    parser.add_argument('--rate', choices=('smoke', '32k', '50k', '75k', '85k', '100k', '110k'))
+    parser.add_argument('--rate', choices=('smoke', '32k', '50k', '75k', '85k', '90k', '95k', '100k', '110k'))
     parser.add_argument('--bootstrap')
     parser.add_argument('--preflight', action='store_true')
     args = parser.parse_args()
@@ -103,6 +103,8 @@ def main():
     marker = 'preflight-complete.txt' if state['preflight'] else 'complete.txt'
     if status.get('Result') != 'success' or status.get('ExecMainStatus') != '0' or not (
             directory / 'artifacts' / marker).is_file():
+        state.update(phase='failed', terminal_failure=status)
+        path.write_text(json.dumps(state, indent=2) + '\n')
         raise RuntimeError('client run failed; retained service and workload evidence')
     state['phase'] = 'complete'
     path.write_text(json.dumps(state, indent=2) + '\n')

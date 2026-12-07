@@ -1,0 +1,27 @@
+   Compiling openraft-format-probe v0.0.0 (/Users/salah/Documents/ChatGPT/pg_kafka/tests/experiments/openraft-compatibility)
+error[E0499]: cannot borrow `reader` as mutable more than once at a time
+   --> src/alpha_replication_tests.rs:133:9
+    |
+118 |     let stream = reader.leader_bounded_stream(leader(), 0..300).await;
+    |                  ------ first mutable borrow occurs here
+...
+133 |         reader.leader_bounded_stream(leader(), 0..300),
+    |         ^^^^^^ second mutable borrow occurs here
+...
+139 | }
+    | - first borrow might be used here, when `stream` is dropped and runs the destructor for type `impl Stream<Item = Result<<Next as openraft::RaftTypeConfig>::Entry, LeaderBoundedStreamError<Next>>> + std::marker::Send`
+
+error[E0499]: cannot borrow `reader` as mutable more than once at a time
+   --> src/alpha_replication_tests.rs:163:18
+    |
+151 |     let stream = reader.leader_bounded_stream(leader(), 2..4).await;
+    |                  ------ first mutable borrow occurs here
+...
+163 |     let stream = reader.leader_bounded_stream(leader(), 0..5).await;
+    |                  ^^^^^^ second mutable borrow occurs here
+...
+170 | }
+    | - first borrow might be used here, when `stream` is dropped and runs the destructor for type `impl Stream<Item = Result<<Next as openraft::RaftTypeConfig>::Entry, LeaderBoundedStreamError<Next>>> + std::marker::Send`
+
+For more information about this error, try `rustc --explain E0499`.
+error: could not compile `openraft-format-probe` (bin "openraft-format-probe" test) due to 2 previous errors

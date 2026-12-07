@@ -1,0 +1,17 @@
+{
+  "revision": "5b1fa70951a323da26bd587174b58bb2c65b0b5c",
+  "sha256": {
+    "benchmark-framework/src/main/java/io/openmessaging/benchmark/WorkloadGenerator.java": "2baa0eae32275806b6b75b1da0d709e750102e2e9518827496769fb591635439",
+    "benchmark-framework/src/main/java/io/openmessaging/benchmark/worker/LocalWorker.java": "f92ee5fcaf1e2e0382342b37a6a80c9ec6e99154b533c54de81837fd366e448c",
+    "benchmark-framework/src/main/java/io/openmessaging/benchmark/worker/MessageProducer.java": "6dd74d0b5380b69ad85f380b6dfe1439a9f5441796584c188320b2b31cc40dee",
+    "benchmark-framework/src/main/java/io/openmessaging/benchmark/utils/UniformRateLimiter.java": "e1b33e67f94ef521d873502761ebc49b37be3bda6129e4d3c3221a3c484827f3"
+  },
+  "source_matches_git_commit": true,
+  "findings": [
+    "WorkloadGenerator starts load once, runs warmup, calls resetStats, then measures.",
+    "LocalWorker.resetStats resets latency counters without replacing MessageProducer or its rate limiter.",
+    "UniformRateLimiter.acquire advances a schedule anchored at the first acquisition; it does not reset when late.",
+    "MessageProducer records intended and actual send times on successful completion."
+  ],
+  "scope": "Source semantics explain how warmup scheduling delay can persist into measurement. They do not identify why the third broker trial fell behind, and do not justify excluding windows or modifying the benchmark."
+}

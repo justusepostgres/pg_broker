@@ -94,6 +94,25 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(advance.call_count, 1)
         sleep.assert_not_called()
 
+    def test_verified_terminal_client_failure_is_not_a_transient_retry(self):
+        control=self.root/'client'
+        state=json.loads((control/'control.json').read_text())
+        state.update(phase='failed',terminal_failure=dict(InvocationID='fixture-id',SubState='failed',Result='exit-code'))
+        (control/'control.json').write_text(json.dumps(state))
+        with patch.object(handoff_client.subprocess,'run',side_effect=subprocess.CalledProcessError(1,['collect'])):
+            with self.assertRaises(handoff_client.TerminalClientFailure):
+                handoff_client.collect_or_raise(['collect'],control)
+
+    def test_unverified_failure_stays_retryable_without_relaunch(self):
+        control=self.root/'client'
+        state=json.loads((control/'control.json').read_text())
+        for failure in ({},dict(InvocationID='different',SubState='failed'),dict(InvocationID='fixture-id',SubState='running')):
+            state.update(phase='failed',terminal_failure=failure)
+            (control/'control.json').write_text(json.dumps(state))
+            with self.subTest(failure=failure),patch.object(handoff_client.subprocess,'run',side_effect=subprocess.CalledProcessError(255,['collect'])):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    handoff_client.collect_or_raise(['collect'],control)
+
 
 if __name__ == '__main__':
     unittest.main()

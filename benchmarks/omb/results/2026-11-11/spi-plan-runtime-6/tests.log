@@ -1,0 +1,76 @@
+...F....                                                                 [100%]
+=================================== FAILURES ===================================
+________________ test_binary_append_grant_and_gateway_fallback _________________
+
+gateway = <conftest.Gateway object at 0xf50ece218a90>
+
+    def test_binary_append_grant_and_gateway_fallback(gateway):
+        topic, role = create(), name()
+        actor = Gateway(make_conninfo(DSN, user=role), 19099)
+        batch = make_batch(b'granted')
+        with psycopg.connect(DSN, autocommit=True) as admin:
+            admin.execute(sql.SQL('CREATE ROLE {} LOGIN').format(sql.Identifier(role)))
+            try:
+                admin.execute(sql.SQL('GRANT EXECUTE ON FUNCTION public.broker_call(jsonb) TO {}').format(sql.Identifier(role)))
+                with pytest.raises(psycopg.errors.InsufficientPrivilege):
+>                   with psycopg.connect(make_conninfo(DSN, user=role)) as conn:
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_binary_append.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 'psycopg.Connection'>
+conninfo = 'user=test_dbf124b2a45b405bb47b03d746d50933 dbname=postgres host=127.0.0.1 port=55433 hostaddr=127.0.0.1'
+autocommit = False, prepare_threshold = 5, context = None, row_factory = None
+cursor_factory = None, kwargs = {}
+params = {'dbname': 'postgres', 'host': '127.0.0.1', 'port': '55433', 'user': 'test_dbf124b2a45b405bb47b03d746d50933'}
+timeout = 130
+
+    @classmethod
+    def connect(
+        cls,
+        conninfo: str = "",
+        *,
+        autocommit: bool = False,
+        prepare_threshold: int | None = 5,
+        context: AdaptContext | None = None,
+        row_factory: RowFactory[Row] | None = None,
+        cursor_factory: type[Cursor[Row]] | None = None,
+        **kwargs: ConnParam,
+    ) -> Self:
+        """
+        Connect to a database server and return a new `Connection` instance.
+        """
+    
+        params = cls._get_connection_params(conninfo, **kwargs)
+        timeout = timeout_from_conninfo(params)
+        rv = None
+        attempts = conninfo_attempts(params)
+        conn_errors: list[tuple[e.Error, str]] = []
+        for attempt in attempts:
+            tdescr = (attempt.get("host"), attempt.get("port"), attempt.get("hostaddr"))
+            descr = "host: %r, port: %r, hostaddr: %r" % tdescr
+            logger.debug("connection attempt: %s", descr)
+            try:
+                conninfo = make_conninfo("", **attempt)
+                gen = cls._connect_gen(conninfo, timeout=timeout)
+                rv = waiting.wait_conn(gen, interval=_WAIT_INTERVAL)
+            except e.Error as ex:
+                logger.debug("connection failed: %s: %s", descr, str(ex))
+                conn_errors.append((ex, descr))
+            except e._NO_TRACEBACK as ex:
+                raise ex.with_traceback(None)
+            else:
+                logger.debug("connection succeeded: %s", descr)
+                break
+    
+        if not rv:
+            last_ex = conn_errors[-1][0]
+            if len(conn_errors) == 1:
+>               raise last_ex.with_traceback(None)
+E               psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 55433 failed: FATAL:  no pg_hba.conf entry for host "172.17.0.1", user "test_dbf124b2a45b405bb47b03d746d50933", database "postgres", no encryption
+
+venv311/lib/python3.11/site-packages/psycopg/connection.py:120: OperationalError
+=========================== short test summary info ============================
+FAILED tests/test_binary_append.py::test_binary_append_grant_and_gateway_fallback
+1 failed, 7 passed in 3.43s

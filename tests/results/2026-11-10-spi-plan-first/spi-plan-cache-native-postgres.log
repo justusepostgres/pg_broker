@@ -1,0 +1,61 @@
+2026-11-10 21:53:18.514 +04 [43869] LOG:  starting PostgreSQL 17.11 (Homebrew) on aarch64-apple-darwin25.6.0, compiled by Apple clang version 21.0.0 (clang-2100.3.34.2), 64-bit
+2026-11-10 21:53:18.515 +04 [43869] LOG:  listening on IPv4 address "127.0.0.1", port 55432
+2026-11-10 21:53:18.515 +04 [43869] LOG:  listening on Unix socket "/tmp/.s.PGSQL.55432"
+2026-11-10 21:53:18.518 +04 [43873] LOG:  database system was shut down at 2026-11-10 21:53:18 +04
+2026-11-10 21:53:18.520 +04 [43869] LOG:  database system is ready to accept connections
+2026-11-10 21:53:21.658 +04 [43934] ERROR:  permission denied for function broker_append_bytes
+2026-11-10 21:53:21.658 +04 [43934] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-10 21:53:22.142 +04 [43958] ERROR:  new row for relation "batches" violates check constraint "test_7171045063fc4da498830ea5088eeb5e"
+2026-11-10 21:53:22.142 +04 [43958] DETAIL:  Failing row contains (test_26618694c55945c4ac61214e026540ab, 0, 1, 1, \x00000000000000000000004000000000024d22476800000000000000000000..., 2000, [2000], 2026-11-10 21:53:22.142373+04).
+2026-11-10 21:53:22.142 +04 [43958] CONTEXT:  SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-10 21:53:22.142 +04 [43958] STATEMENT:  SELECT public.broker_append_bytes($1,$2,$3)
+2026-11-10 21:53:26.401 +04 [43908] ERROR:  injected commit failure
+2026-11-10 21:53:26.401 +04 [43908] CONTEXT:  PL/pgSQL function test_commit_test_25f6fa1212b949eea83998a815e51e4e() line 1 at RAISE
+	SQL statement "INSERT INTO broker.offsets VALUES(g,t,p,(q->>'offset')::bigint,coalesce(q->>'metadata',''))
+	   ON CONFLICT(group_id,topic,partition) DO UPDATE SET committed=excluded.committed,metadata=excluded.metadata"
+	PL/pgSQL function dispatch(jsonb) line 187 at SQL statement
+	SQL statement "SELECT broker.dispatch($1)"
+2026-11-10 21:53:26.401 +04 [43908] STATEMENT:  
+	WITH RECURSIVE committed(ord, response) AS (
+	    VALUES (0, NULL::jsonb)
+	    UNION ALL
+	    SELECT c.ord + 1, public.broker_call($1::jsonb->'requests'->c.ord)
+	    FROM committed c
+	    WHERE c.ord < jsonb_array_length($1::jsonb->'requests')
+	)
+	SELECT coalesce(jsonb_agg(response ORDER BY ord), '[]'::jsonb)
+	FROM committed WHERE ord > 0
+	
+2026-11-10 21:53:26.401 +04 [43908] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-11-10 21:53:26.401 +04 [43908] STATEMENT:  SET LOCAL statement_timeout=0
+2026-11-10 21:53:30.565 +04 [44108] ERROR:  permission denied for function broker_fetch_many
+2026-11-10 21:53:30.565 +04 [44108] STATEMENT:  SELECT public.broker_fetch_many($1)
+2026-11-10 21:53:30.569 +04 [44109] ERROR:  permission denied for function broker_fetch_binary
+2026-11-10 21:53:30.569 +04 [44109] STATEMENT:  SELECT * FROM public.broker_fetch_binary($1)
+2026-11-10 21:53:31.136 +04 [44070] ERROR:  injected append failure
+2026-11-10 21:53:31.136 +04 [44070] CONTEXT:  PL/pgSQL function test_produce_test_6c8e188e3c25419c8a9f5259c03fbbec() line 1 at RAISE
+	SQL statement "INSERT INTO broker.batches(topic,partition,base_offset,record_count,data,max_timestamp,timestamps)
+	 VALUES(t,p,off,n,bytes,maximum,ts)"
+	PL/pgSQL function append_bytes(text,integer,bytea,integer,bigint,jsonb) line 6 at SQL statement
+	SQL statement "SELECT broker.append_bytes($1,$2,$3,$4,$5,$6)"
+2026-11-10 21:53:31.136 +04 [44070] STATEMENT:  
+	WITH RECURSIVE appended(ord, response) AS (
+	    VALUES (0, NULL::jsonb)
+	    UNION ALL
+	    SELECT a.ord + 1, public.broker_append_bytes(
+	        ($1::text[])[a.ord+1], ($2::integer[])[a.ord+1], ($3::bytea[])[a.ord+1])
+	    FROM appended a WHERE a.ord < cardinality($1::text[])
+	)
+	SELECT coalesce(jsonb_agg(response ORDER BY ord), '[]'::jsonb)
+	FROM appended WHERE ord > 0
+	
+2026-11-10 21:53:31.136 +04 [44070] ERROR:  current transaction is aborted, commands ignored until end of transaction block
+2026-11-10 21:53:31.136 +04 [44070] STATEMENT:  SET LOCAL statement_timeout=0
+2026-11-10 21:53:31.137 +04 [44070] LOG:  could not receive data from client: Connection reset by peer
+2026-11-10 21:53:54.695 +04 [43871] LOG:  checkpoint starting: immediate force wait
+2026-11-10 21:53:54.701 +04 [43871] LOG:  checkpoint complete: wrote 165 buffers (1.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.003 s, total=0.007 s; sync files=102, longest=0.001 s, average=0.001 s; distance=5353 kB, estimate=5353 kB; lsn=0/1A54D90, redo lsn=0/1A54D38
+2026-11-10 21:53:56.196 +04 [43869] LOG:  received immediate shutdown request
+2026-11-10 21:53:56.200 +04 [43869] LOG:  database system is shut down

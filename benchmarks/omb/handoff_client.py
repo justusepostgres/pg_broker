@@ -16,6 +16,27 @@ import time
 from remote_client import ssh
 
 
+class TerminalClientFailure(RuntimeError):
+    """The exact client invocation failed and its evidence has been retained."""
+
+
+def collect_or_raise(command, control):
+    try:
+        subprocess.run(command, check=True)
+    except subprocess.CalledProcessError as error:
+        path = control / 'control.json'
+        if path.is_file():
+            state = json.loads(path.read_text())
+            terminal = state.get('terminal_failure', {})
+            if (state.get('phase') == 'failed' and state.get('invocation')
+                    and terminal.get('InvocationID') == state['invocation']
+                    and terminal.get('SubState') in ('failed', 'exited', 'dead')
+                    and (control / 'artifacts').is_dir()):
+                raise TerminalClientFailure(
+                    f"Client {state['invocation']} failed; evidence retained in {control}") from error
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path, help='Local control directory for this phase')
@@ -69,7 +90,7 @@ def advance(args, directory):
     port = 19092 if args.system == 'kafka' else 9092
     expected = dict(label=f'{args.pair}-{args.system}', rate=request.get('rate'),
                     bootstrap=f'{args.server_private}:{port}', system=args.system)
-    if request != expected or request['rate'] not in ('32k', '50k', '75k', '85k', '100k', '110k'):
+    if request != expected or request['rate'] not in ('32k', '50k', '75k', '85k', '90k', '95k', '100k', '110k'):
         raise ValueError('request does not match the selected pair, system or private endpoint')
     saved = directory / 'request.json'
     if saved.exists() and json.loads(saved.read_text()) != request:
@@ -96,7 +117,7 @@ def advance(args, directory):
             print('Completed client phase already delivered; no launch or transfer repeated.')
             return True
         command = [sys.executable, str(tool), 'collect', str(control)]
-    subprocess.run(command, check=True)
+    collect_or_raise(command, control)
     state = json.loads((control / 'control.json').read_text())
     if state['phase'] != 'complete':
         print('Client still running; repeat this command against the same directory to collect.')
