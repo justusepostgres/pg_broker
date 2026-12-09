@@ -1,9 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pg-broker-logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/pg-broker-logo.svg">
-    <img alt="pg_broker" src="assets/pg-broker-logo.svg" width="520">
-  </picture>
+  <img alt="pg_broker" src="assets/pg-broker-logo-dark.svg#gh-dark-mode-only" width="500">
+  <img alt="pg_broker" src="assets/pg-broker-logo.svg#gh-light-mode-only" width="500">
 </p>
 
 <p align="center">
@@ -32,7 +29,7 @@
 `pg_broker` pairs a **Rust/pgrx PostgreSQL extension** with a separate **stateless Rust Kafka TCP gateway** to provide a partitioned, retained event log backed directly by PostgreSQL 17. Records are retained independently of consumption, consumer groups maintain independent committed offsets, and classic group members share partition assignments.
 
 > [!NOTE]
-> `pg_broker` is an executable MVP, not a drop-in replacement for a full Apache Kafka cluster. The verified compatibility targets are **`kafka-python` 2.0.2** and **`confluent-kafka` 2.6.1 (`librdkafka` 2.6.1)** on Python 3.11 using their ordinary producer, consumer, and admin APIs with automatic broker-version detection (plus Java Kafka `3.6.1` OpenMessaging Benchmark smoke coverage). See the [Kafka compatibility contract](docs/compatibility.md).
+> Verified compatibility targets are **`kafka-python` 2.0.2** and **`confluent-kafka` 2.6.1 (`librdkafka` 2.6.1)** on Python 3.11 using their ordinary producer, consumer, and admin APIs with automatic broker-version detection (plus Java Kafka `3.6.1` OpenMessaging Benchmark smoke coverage). See the [Kafka compatibility contract](docs/compatibility.md) for the supported API subset.
 
 - **Authoritative PostgreSQL storage:** Topics, partition counters, magic-2 record batches, group generations, memberships, assignments, and committed offsets live in ordinary WAL-logged heap tables—no custom storage engine, custom WAL, or handwritten unsafe Rust.
 - **Stateless horizontal gateways:** Gateways hold no recovery-critical local state and no in-memory partition ownership. Multiple gateways represent one logical broker/coordinator (`id = 1`) behind a shared TCP endpoint for transparent failover.
@@ -297,7 +294,7 @@ The default SQL version is `0.1.7` (upgrading incrementally from `0.1.0` to add 
 ALTER EXTENSION pg_broker UPDATE TO '0.1.7';
 ```
 
-Deploy matching gateway, extension binary, and SQL artifacts together. Rolling upgrades across future incompatible schemas are not guaranteed in this MVP.
+Deploy matching gateway, extension binary, and SQL artifacts together. Rolling upgrades across future incompatible schemas are not currently supported.
 
 ### Backup & Restore
 
