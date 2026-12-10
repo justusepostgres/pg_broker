@@ -1,0 +1,39 @@
+<section class="dark-band" id="architecture" data-reveal>
+  <div class="dark-band-head">
+    <span class="band-eyebrow">Architecture</span>
+    <h2>PostgreSQL is the broker state.</h2>
+    <p>WAL-logged partitioned logs, stateless Kafka TCP gateways, and transactional consumer group coordination.</p>
+  </div>
+
+  <div class="dark-cards">
+    <article class="dark-card">
+      <span class="dark-card-tag">01 / STORAGE</span>
+      <h3>Transactional Event Log</h3>
+      <p>
+        Topics, magic-2 record batches, and per-partition <code class="mono">next_offset</code> counters live
+        in ordinary WAL-logged PostgreSQL tables. Appends lock via <code class="mono">SELECT ... FOR UPDATE</code>{' '}
+        and commit with <code class="mono">synchronous_commit=on</code>.
+      </p>
+    </article>
+
+    <article class="dark-card">
+      <span class="dark-card-tag">02 / GATEWAY</span>
+      <h3>Stateless Kafka TCP</h3>
+      <p>
+        Multiple Rust gateways represent one logical broker (<code class="mono">id = 1</code>) with zero
+        local recovery state. Fetches share a <code class="mono">REPEATABLE READ</code> snapshot with{' '}
+        <code class="mono">LISTEN/NOTIFY</code> wakeups and a 25 ms polling fallback.
+      </p>
+    </article>
+
+    <article class="dark-card">
+      <span class="dark-card-tag">03 / GROUPS</span>
+      <h3>Classic Consumer Groups</h3>
+      <p>
+        <code class="mono">JoinGroup</code>, leader-computed <code class="mono">range</code> assignments,{' '}
+        <code class="mono">SyncGroup</code>, heartbeats, generation fencing, and expiry-driven rebalances
+        serialize atomically on the database group row.
+      </p>
+    </article>
+  </div>
+</section>

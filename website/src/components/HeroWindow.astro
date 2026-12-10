@@ -1,0 +1,94 @@
+---
+const snippets = [
+  {
+    id: 'setup',
+    label: 'Setup',
+    code: `-- Enable extension in PostgreSQL 17
+CREATE EXTENSION pg_broker;
+
+# Start stateless Kafka TCP gateway (127.0.0.1:9092)
+export DATABASE_URL="host=127.0.0.1 port=55432 user=postgres dbname=postgres"
+export ADVERTISED_HOST="127.0.0.1"
+export ADVERTISED_PORT="9092"
+pg-broker-gateway`,
+  },
+  {
+    id: 'produce',
+    label: 'Produce',
+    code: `from kafka import KafkaProducer
+from kafka.admin import KafkaAdminClient, NewTopic
+
+admin = KafkaAdminClient(bootstrap_servers="127.0.0.1:9092")
+admin.create_topics([NewTopic("events", num_partitions=2, replication_factor=1)])
+
+producer = KafkaProducer(bootstrap_servers="127.0.0.1:9092", acks="all")
+producer.send(
+    "events", partition=0, key=b"order-42", value=b"created",
+    headers=[("source", b"checkout")],
+).get(timeout=10)`,
+  },
+  {
+    id: 'consume',
+    label: 'Consumer Group',
+    code: `from kafka import KafkaConsumer
+
+consumer = KafkaConsumer(
+    "events",
+    bootstrap_servers="127.0.0.1:9092",
+    group_id="billing-workers",
+    auto_offset_reset="earliest",
+    enable_auto_commit=False,
+)
+for record in consumer:
+    process_order(record.key, record.value, record.headers)
+    consumer.commit()`,
+  },
+  {
+    id: 'retention',
+    label: 'Retention SQL',
+    code: `-- Configure per-topic retention directly in PostgreSQL (ms)
+UPDATE broker.topics
+SET retention_ms = 3600000
+WHERE name = 'events';
+
+-- Least-privilege grants for the gateway service role
+GRANT EXECUTE ON FUNCTION public.broker_call(jsonb) TO broker_app;
+GRANT EXECUTE ON FUNCTION public.broker_fetch_binary(jsonb) TO broker_app;
+GRANT EXECUTE ON FUNCTION public.broker_append_bytes(text, integer, bytea) TO broker_app;`,
+  },
+];
+---
+
+<div class="sql-window">
+  <div class="sql-window-bar">
+    <div class="win-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="win-tabs" role="tablist" aria-label="Workflow examples">
+      {snippets.map((item, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class="win-tab"
+          data-term-tab={item.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
+
+    <button type="button" class="win-copy" id="hero-copy-btn" aria-label="Copy snippet">
+      Copy
+    </button>
+  </div>
+
+  <div class="sql-window-body">
+    {snippets.map((item, idx) => (
+      <pre class:list={['sql-panel', { active: idx === 0 }]} data-term-panel={item.id}><code>{item.code}</code></pre>
+    ))}
+  </div>
+</div>

@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="docs/compatibility.md"><img alt="Kafka 0.11 Subset" src="https://img.shields.io/badge/Protocol-Kafka%200.11%20Subset-F04F47"></a>
+  <a href="https://justusepostgres.github.io/pg_broker/"><img alt="Docs" src="https://img.shields.io/badge/Docs-pg__broker-F04F47"></a>
+  <a href="docs/compatibility.md"><img alt="Kafka 0.11 Subset" src="https://img.shields.io/badge/Protocol-Kafka%200.11%20Subset-11161F"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-yellow.svg"></a>
   <img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL-17-336791">
   <img alt="Rust + pgrx" src="https://img.shields.io/badge/Engine-Rust%20%2B%20pgrx-11161F">

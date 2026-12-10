@@ -1,0 +1,60 @@
+---
+import { withBase } from '../utils/paths';
+---
+
+<section class="summary-band" id="benchmarks" data-reveal>
+  <div class="summary-top">
+    <h2>OpenMessaging Benchmark (75,000 msg/s · RF=1)</h2>
+    <span>1 topic · 16 partitions · 1 KiB payloads · Java Kafka 3.6.1 driver · OCI ARM64</span>
+  </div>
+
+  <div class="bench-list" id="bench-chart">
+    <div class="bench-item">
+      <div class="bench-name">
+        pg_broker
+        <small>PG 17.5 · ext 0.1.7 · batched produce</small>
+      </div>
+      <div class="bench-track" aria-hidden="true">
+        <div class="bench-fill broker" data-width="61"></div>
+      </div>
+      <div class="bench-time">
+        127 ms p99
+        <span>median of 3 trials (96–148 ms)</span>
+      </div>
+    </div>
+
+    <div class="bench-item">
+      <div class="bench-name">
+        Apache Kafka 3.6.1
+        <small>KRaft RF=1 · matched baseline</small>
+      </div>
+      <div class="bench-track" aria-hidden="true">
+        <div class="bench-fill kafka" data-width="100"></div>
+      </div>
+      <div class="bench-time">
+        206 ms p99
+        <span>median of 3 trials (188–220 ms)</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="bench-note">
+    At 10,000 msg/s fixed load, binary read/write extensions (<code class="mono">0.1.5+</code>) cut{' '}
+    <code class="mono">pg_broker</code> end-to-end p99 from 563 ms down to 16 ms (Kafka: 10 ms). All
+    three 75k msg/s matched trials passed both restart checks.{' '}
+    <a href={withBase('/docs/benchmarks/')}>See full methodology &amp; caveats</a>.
+  </p>
+
+  <div class="install-divider">
+    <div class="install-snippet">
+      <span>CREATE EXTENSION pg_broker;</span>
+    </div>
+
+    <div class="install-actions">
+      <a class="pill-btn pill-coral" href={withBase('/docs/quick-start/')}>Quick Start</a>
+      <a class="pill-btn pill-outline" href={withBase('/docs/installation/')}>
+        Installation Guide
+      </a>
+    </div>
+  </div>
+</section>
