@@ -5,6 +5,7 @@ pgrx::pg_module_magic!();
 
 #[cfg(feature = "spi-plan-cache")]
 mod append_plan;
+mod outbox;
 
 // Validate the complete record set before the first write. Bytea parameters
 // avoid encoding record bytes as hex/JSON at either side of SPI. All batches

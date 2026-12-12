@@ -46,3 +46,5 @@ cp crates/extension/sql/pg_broker--0.1.19--0.1.20.sql target/extension/pg_broker
 cat target/extension/pg_broker/pg_broker--0.1.19.sql crates/extension/sql/pg_broker--0.1.19--0.1.20.sql > target/extension/pg_broker/pg_broker--0.1.20.sql
 cp crates/extension/sql/pg_broker--0.1.20--0.1.21.sql target/extension/pg_broker/
 cat target/extension/pg_broker/pg_broker--0.1.20.sql crates/extension/sql/pg_broker--0.1.20--0.1.21.sql > target/extension/pg_broker/pg_broker--0.1.21.sql
+cp crates/extension/sql/pg_broker--0.1.21--0.2.0.sql target/extension/pg_broker/
+cat target/extension/pg_broker/pg_broker--0.1.21.sql crates/extension/sql/pg_broker--0.1.21--0.2.0.sql > target/extension/pg_broker/pg_broker--0.2.0.sql

@@ -2,7 +2,7 @@ use anyhow::{Context, Result};
 use deadpool_postgres::{Manager, ManagerConfig, Pool, RecyclingMethod};
 use native_tls::{Certificate, TlsConnector};
 use postgres_native_tls::MakeTlsConnector;
-use std::{env, time::Duration};
+use std::{env, sync::Arc, time::Duration};
 use tokio_postgres::{
     config::{SslMode, TargetSessionAttrs},
     Config,
@@ -55,16 +55,22 @@ pub fn pool() -> Result<Pool> {
 
 /// Notifications only shorten polling; PostgreSQL reads remain authoritative.
 /// One dedicated connection avoids leaving LISTEN state on pooled connections.
-pub async fn notifications(events: tokio::sync::broadcast::Sender<(String, i32)>) {
+pub async fn notifications(
+    events: tokio::sync::broadcast::Sender<(String, i32)>,
+    outbox_wakeup: Arc<tokio::sync::Notify>,
+) {
     loop {
-        if let Err(error) = listen_once(&events).await {
+        if let Err(error) = listen_once(&events, &outbox_wakeup).await {
             eprintln!("notification listener: {error:#}");
         }
         tokio::time::sleep(Duration::from_secs(1)).await;
     }
 }
 
-async fn listen_once(events: &tokio::sync::broadcast::Sender<(String, i32)>) -> Result<()> {
+async fn listen_once(
+    events: &tokio::sync::broadcast::Sender<(String, i32)>,
+    outbox_wakeup: &Arc<tokio::sync::Notify>,
+) -> Result<()> {
     let (mut config, tls) = connection_config()?;
     config.application_name("pg-broker-notifications");
     let (client, mut connection) =
@@ -81,6 +87,8 @@ async fn listen_once(events: &tokio::sync::broadcast::Sender<(String, i32)>) -> 
                                 }
                             }
                         }
+                    } else if notification.channel() == "pg_broker_outbox" {
+                        outbox_wakeup.notify_one();
                     }
                 }
                 Some(Ok(_)) => {}
@@ -92,7 +100,7 @@ async fn listen_once(events: &tokio::sync::broadcast::Sender<(String, i32)>) -> 
     let maintain = async {
         tokio::time::timeout(
             Duration::from_secs(5),
-            client.batch_execute("LISTEN pg_broker_records"),
+            client.batch_execute("LISTEN pg_broker_records; LISTEN pg_broker_outbox"),
         )
         .await??;
         while !client.is_closed() {

@@ -36,6 +36,7 @@
 - **Stateless horizontal gateways:** Gateways hold no recovery-critical local state and no in-memory partition ownership. Multiple gateways represent one logical broker/coordinator (`id = 1`) behind a shared TCP endpoint for transparent failover.
 - **Transactional offset allocation & snapshot reads:** Appends lock per-partition `next_offset` rows with `SELECT ... FOR UPDATE` and commit with `synchronous_commit = on` before acknowledging. Fetches read bounds and batches inside a single short `REPEATABLE READ` snapshot with PostgreSQL `NOTIFY` wakeups and a 25 ms polling fallback.
 - **Classic consumer groups & fencing:** Supports `JoinGroup`, leader-computed `range` assignments, `SyncGroup`, `Heartbeat`, `LeaveGroup`, durable generation fencing, expiry-driven rebalances, and unmanaged/manual offset commits.
+- **Transactional Outbox Pattern (built-in):** Write domain tables and `broker.outbox` in the same PostgreSQL transaction—`pg-broker-gateway` wakes on `LISTEN pg_broker_outbox`, batches rows into Kafka magic-2 record batches, appends to `broker.batches`, and atomically deletes processed outbox rows in one transaction (zero dual-write gap, no Debezium). Or call `public.broker_publish(...)` for immediate zero-lag inline transactional publishing.
 - **Native backup, replication & CloudNativePG:** Extension tables are registered for `pg_dump`/`pg_restore`, streaming replication, and CloudNativePG failover with certificate-verified PostgreSQL TLS.
 
 ---
@@ -184,7 +185,42 @@ consumer.close()
 
 Restart the gateway and run again—the same consumer group resumes from its committed offset. Stop the local cluster with `scripts/dev.sh stop`.
 
-### 3. Configure Topic Retention (Optional)
+### 3. Transactional Outbox Pattern
+
+Write domain tables and events atomically in one PostgreSQL transaction—no Debezium or external relay required:
+
+```sql
+-- Option A: Outbox table + automatic gateway relay (zero partition lock contention + auto-batching)
+BEGIN;
+INSERT INTO public.orders (id, customer_id, total) VALUES (42, 7, 199.00);
+INSERT INTO broker.outbox (topic, key, value, headers)
+VALUES (
+    'events',
+    'order-42'::bytea,
+    '{"event":"created","order_id":42}'::bytea,
+    '{"source":"checkout"}'::jsonb
+);
+COMMIT;
+-- pg-broker-gateway wakes via LISTEN pg_broker_outbox, batches rows per (topic, partition),
+-- appends to broker.batches, and deletes the relayed outbox rows in ONE atomic transaction.
+```
+
+Or publish inline inside your transaction for zero relay lag:
+
+```sql
+-- Option B: Direct transactional publish (immediate visibility on COMMIT, rolls back on ABORT)
+BEGIN;
+INSERT INTO public.orders (id, customer_id, total) VALUES (43, 7, 49.00);
+SELECT public.broker_publish(
+    topic   => 'events',
+    key     => 'order-43'::bytea,
+    value   => '{"event":"created","order_id":43}'::bytea,
+    headers => '{"source":"checkout"}'::jsonb
+);
+COMMIT;
+```
+
+### 4. Configure Topic Retention (Optional)
 
 Update per-topic retention directly in PostgreSQL (in milliseconds):
 
@@ -223,6 +259,10 @@ GRANT EXECUTE ON FUNCTION public.broker_call(jsonb) TO broker_app;
 GRANT EXECUTE ON FUNCTION public.broker_fetch_many(jsonb) TO broker_app;
 GRANT EXECUTE ON FUNCTION public.broker_fetch_binary(jsonb) TO broker_app;
 GRANT EXECUTE ON FUNCTION public.broker_append_bytes(text, integer, bytea) TO broker_app;
+GRANT EXECUTE ON FUNCTION public.broker_outbox_relay(integer) TO broker_app;
+-- For application roles producing from SQL transactions:
+GRANT EXECUTE ON FUNCTION public.broker_outbox_enqueue(text, bytea, bytea, jsonb, integer) TO app_role;
+GRANT EXECUTE ON FUNCTION public.broker_publish(text, bytea, bytea, jsonb, integer) TO app_role;
 ```
 
 Older roles without newer grants fall back automatically to compatible paths; restart gateways after adding grants to activate the faster binary read/write paths.
@@ -242,6 +282,9 @@ Older roles without newer grants fall back automatically to compatible paths; re
 | `ADVERTISED_HOST` | `127.0.0.1` | Shared host advertised in `Metadata` and `FindCoordinator` responses. |
 | `ADVERTISED_PORT` | `9092` | Shared port advertised to Kafka clients. |
 | `HEALTH_ADDR` | *(unset)* | Optional HTTP address serving `/health` and `/ready` probes. |
+| `PG_BROKER_OUTBOX_RELAY` | `1` | Set to `0` to disable the gateway's automatic outbox relay loop. |
+| `OUTBOX_POLL_MS` | `100` | Fallback outbox poll interval in ms (`10`–`60000`) when `LISTEN pg_broker_outbox` is idle. |
+| `OUTBOX_BATCH_SIZE` | `500` | Max outbox rows claimed per atomic relay transaction (`1`–`4096`). |
 | `PG_BROKER_TRACE_RETENTION` | *(unset)* | Set to `1` to emit retention sweep diagnostic traces. |
 
 ---

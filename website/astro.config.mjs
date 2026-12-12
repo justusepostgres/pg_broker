@@ -86,6 +86,7 @@ export default defineConfig({
         {
           label: 'Guides',
           items: [
+            { label: 'Transactional Outbox', slug: 'docs/outbox' },
             { label: 'Architecture & Durability', slug: 'docs/architecture' },
             { label: 'Configuration', slug: 'docs/configuration' },
             { label: 'OpenMessaging Benchmarks', slug: 'docs/benchmarks' },

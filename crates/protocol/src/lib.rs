@@ -181,6 +181,23 @@ impl Writer {
     pub fn array(&mut self, n: usize) {
         self.i32(n as i32)
     }
+    pub fn varint(&mut self, n: i64) {
+        let mut zigzag = ((n << 1) ^ (n >> 63)) as u64;
+        while zigzag >= 128 {
+            self.0.push((zigzag as u8 & 127) | 128);
+            zigzag >>= 7;
+        }
+        self.0.push(zigzag as u8);
+    }
+    fn varbytes(&mut self, bytes: Option<&[u8]>) {
+        match bytes {
+            None => self.varint(-1),
+            Some(b) => {
+                self.varint(b.len() as i64);
+                self.0.extend_from_slice(b);
+            }
+        }
+    }
 
     /// Frame a response once so its length prefix and payload can share a write.
     pub fn into_response_frame(self, correlation: i32) -> Result<Vec<u8>> {
@@ -287,6 +304,47 @@ mod tests {
         oversized.0.resize(MAX_FRAME - 3, 0);
         assert!(oversized.into_response_frame(1).is_err());
     }
+
+    #[test]
+    fn encode_batch_roundtrips_through_validate_batch() {
+        let headers1 = vec![
+            ("source".to_owned(), Some(b"billing".to_vec())),
+            ("empty".to_owned(), None),
+        ];
+        let headers2 = vec![];
+        let records = vec![
+            OutboxRecord {
+                timestamp_ms: 1_700_000_000_000,
+                key: Some(b"order-1"),
+                value: Some(b"{\"status\":\"paid\"}"),
+                headers: &headers1,
+            },
+            OutboxRecord {
+                timestamp_ms: 1_700_000_000_250,
+                key: None,
+                value: None,
+                headers: &headers2,
+            },
+        ];
+        let encoded = encode_batch(&records).unwrap();
+        let timestamps = validate_batch(&encoded).unwrap();
+        assert_eq!(timestamps, vec![1_700_000_000_000, 1_700_000_000_250]);
+        let parsed = batches(&encoded).unwrap();
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].1, timestamps);
+    }
+
+    #[test]
+    fn kafka_murmur2_matches_known_vectors() {
+        // Known Apache Kafka org.apache.kafka.common.utils.Utils.murmur2 vectors
+        assert_eq!(murmur2(b"21") as i32, -973932308);
+        assert_eq!(murmur2(b"foobar") as i32, -790332482);
+        assert_eq!(murmur2(b"a-little-bit-long-string") as i32, -985981536);
+        assert_eq!(murmur2(b"") as i32, 275646681);
+        let p = partition_for_key(Some(b"order-42"), 16, 0);
+        assert!((0..16).contains(&p));
+        assert_eq!(partition_for_key(None, 4, 7), 3);
+    }
 }
 
 /// Validate a complete partition record set before making any durable changes.
@@ -307,4 +365,121 @@ pub fn batches(data: &[u8]) -> Result<Vec<(&[u8], Vec<i64>)>> {
         result.push((batch, validate_batch(batch)?));
     }
     Ok(result)
+}
+
+/// A single record to be encoded into a Kafka magic-2 record batch.
+pub struct OutboxRecord<'a> {
+    pub timestamp_ms: i64,
+    pub key: Option<&'a [u8]>,
+    pub value: Option<&'a [u8]>,
+    pub headers: &'a [(String, Option<Vec<u8>>)],
+}
+
+/// Apache Kafka's default murmur2 hash (seed 0x9747b28c) for deterministic key partitioning.
+pub fn murmur2(data: &[u8]) -> u32 {
+    const SEED: u32 = 0x9747_b28c;
+    const M: u32 = 0x5bd1_e995;
+    const R: u32 = 24;
+    let len = data.len();
+    let mut h = SEED ^ (len as u32);
+    let chunks = len / 4;
+    for i in 0..chunks {
+        let idx = i * 4;
+        let mut k = u32::from_le_bytes([data[idx], data[idx + 1], data[idx + 2], data[idx + 3]]);
+        k = k.wrapping_mul(M);
+        k ^= k >> R;
+        k = k.wrapping_mul(M);
+        h = h.wrapping_mul(M);
+        h ^= k;
+    }
+    let rem = len % 4;
+    let tail = chunks * 4;
+    if rem >= 3 {
+        h ^= (data[tail + 2] as u32) << 16;
+    }
+    if rem >= 2 {
+        h ^= (data[tail + 1] as u32) << 8;
+    }
+    if rem >= 1 {
+        h ^= data[tail] as u32;
+        h = h.wrapping_mul(M);
+    }
+    h ^= h >> 13;
+    h = h.wrapping_mul(M);
+    h ^= h >> 15;
+    h
+}
+
+/// Deterministic Kafka-compatible partition assignment for a record key.
+pub fn partition_for_key(key: Option<&[u8]>, partitions: i32, fallback_seq: i64) -> i32 {
+    if partitions <= 1 {
+        return 0;
+    }
+    match key {
+        Some(k) => ((murmur2(k) & 0x7fff_ffff) % (partitions as u32)) as i32,
+        None => fallback_seq.rem_euclid(partitions as i64) as i32,
+    }
+}
+
+/// Encode 1..=10,000 records into an uncompressed Kafka magic-2 RecordBatch (baseOffset = 0).
+pub fn encode_batch(records: &[OutboxRecord<'_>]) -> Result<Vec<u8>> {
+    ensure!(
+        !records.is_empty() && records.len() <= 10_000,
+        "batch record count must be 1..=10000"
+    );
+    let first_ts = records[0].timestamp_ms;
+    let mut max_ts = first_ts;
+    let mut encoded_records = Writer::default();
+    for (offset, rec) in records.iter().enumerate() {
+        ensure!(rec.headers.len() <= 1024, "too many headers");
+        max_ts = max_ts.max(rec.timestamp_ms);
+        let ts_delta = rec
+            .timestamp_ms
+            .checked_sub(first_ts)
+            .ok_or_else(|| anyhow::anyhow!("timestamp delta overflow"))?;
+        let mut body = Writer::default();
+        body.i8(0); // record attributes
+        body.varint(ts_delta);
+        body.varint(offset as i64);
+        body.varbytes(rec.key);
+        body.varbytes(rec.value);
+        body.varint(rec.headers.len() as i64);
+        for (hk, hv) in rec.headers {
+            body.varbytes(Some(hk.as_bytes()));
+            body.varbytes(hv.as_deref());
+        }
+        encoded_records.varint(body.0.len() as i64);
+        encoded_records.0.extend_from_slice(&body.0);
+    }
+
+    // Build payload starting from attributes (byte 21 onward) so CRC32C covers it directly.
+    let mut payload = Writer::default();
+    payload.i16(0); // attributes: uncompressed, CreateTime, non-transactional
+    payload.i32((records.len() - 1) as i32); // lastOffsetDelta
+    payload.i64(first_ts); // firstTimestamp
+    payload.i64(max_ts); // maxTimestamp
+    payload.i64(-1); // producerId (none)
+    payload.i16(-1); // producerEpoch
+    payload.i32(-1); // baseSequence
+    payload.i32(records.len() as i32); // records count
+    payload.0.extend_from_slice(&encoded_records.0);
+
+    let crc = crc32c::crc32c(&payload.0);
+    // batchLength = partitionLeaderEpoch(4) + magic(1) + crc(4) + payload.len()
+    let batch_len = 9usize
+        .checked_add(payload.0.len())
+        .ok_or_else(|| anyhow::anyhow!("batch length overflow"))?;
+    let total_len = 12usize
+        .checked_add(batch_len)
+        .ok_or_else(|| anyhow::anyhow!("total batch size overflow"))?;
+    ensure!(total_len <= MAX_BATCH, "encoded batch exceeds 1 MiB limit");
+
+    let mut out = Writer(Vec::with_capacity(total_len));
+    out.i64(0); // baseOffset (patched on fetch)
+    out.i32(batch_len as i32);
+    out.i32(0); // partitionLeaderEpoch
+    out.i8(2); // magic = 2
+    out.i32(crc as i32);
+    out.0.extend_from_slice(&payload.0);
+    Ok(out.0)
 }

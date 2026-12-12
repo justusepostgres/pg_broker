@@ -13,6 +13,18 @@ export ADVERTISED_PORT="9092"
 pg-broker-gateway`,
   },
   {
+    id: 'outbox',
+    label: 'Outbox',
+    code: `-- Atomic domain write + Kafka event in ONE PostgreSQL transaction
+BEGIN;
+INSERT INTO public.orders (id, customer_id, total) VALUES (42, 7, 199.00);
+INSERT INTO broker.outbox (topic, key, value, headers)
+VALUES ('events', 'order-42'::bytea, '{"status":"created"}'::bytea, '{"source":"checkout"}'::jsonb);
+COMMIT;
+-- Gateway wakes via LISTEN pg_broker_outbox, batches into magic-2 records,
+-- appends to broker.batches, and deletes outbox rows atomically.`,
+  },
+  {
     id: 'produce',
     label: 'Produce',
     code: `from kafka import KafkaProducer

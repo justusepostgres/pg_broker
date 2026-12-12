@@ -105,6 +105,7 @@ pub struct State {
     pub binary_fetch: bool,
     pub binary_append: bool,
     pub bulk_commit: bool,
+    pub outbox_relay: bool,
 }
 impl State {
     pub async fn db(&self, q: Value) -> Result<Value> {
@@ -183,7 +184,9 @@ impl State {
             };
             let query_work = async {
                 let query = if q["op"] == "fetch_capabilities" {
-                    "SELECT jsonb_build_object('sql_fetch', coalesce(has_function_privilege(to_regprocedure('public.broker_fetch_many(jsonb)'), 'EXECUTE'), false), 'binary_fetch', coalesce(has_function_privilege(to_regprocedure('public.broker_fetch_binary(jsonb)'), 'EXECUTE'), false), 'binary_append', coalesce(has_function_privilege(to_regprocedure('public.broker_append_bytes(text,integer,bytea)'), 'EXECUTE'), false), 'bulk_commit', coalesce(has_function_privilege(to_regprocedure('public.broker_commit_many(jsonb)'), 'EXECUTE'), false), 'op', $1::jsonb->>'op')"
+                    "SELECT jsonb_build_object('sql_fetch', coalesce(has_function_privilege(to_regprocedure('public.broker_fetch_many(jsonb)'), 'EXECUTE'), false), 'binary_fetch', coalesce(has_function_privilege(to_regprocedure('public.broker_fetch_binary(jsonb)'), 'EXECUTE'), false), 'binary_append', coalesce(has_function_privilege(to_regprocedure('public.broker_append_bytes(text,integer,bytea)'), 'EXECUTE'), false), 'bulk_commit', coalesce(has_function_privilege(to_regprocedure('public.broker_commit_many(jsonb)'), 'EXECUTE'), false), 'outbox_relay', coalesce(has_function_privilege(to_regprocedure('public.broker_outbox_relay(integer)'), 'EXECUTE'), false), 'op', $1::jsonb->>'op')"
+                } else if q["op"] == "outbox_relay" {
+                    "SELECT public.broker_outbox_relay(($1::jsonb->>'max_rows')::integer)"
                 } else if q["op"] == "commit_many" && self.bulk_commit {
                     "SELECT public.broker_commit_many($1)"
                 } else if q["op"] == "commit_many" {
@@ -278,7 +281,11 @@ impl State {
 pub async fn run() -> Result<()> {
     let pool = crate::database::pool()?;
     let (events, _) = tokio::sync::broadcast::channel(1024);
-    tokio::spawn(crate::database::notifications(events.clone()));
+    let outbox_wakeup = Arc::new(tokio::sync::Notify::new());
+    tokio::spawn(crate::database::notifications(
+        events.clone(),
+        outbox_wakeup.clone(),
+    ));
     let mut state = State {
         pool,
         events,
@@ -287,6 +294,7 @@ pub async fn run() -> Result<()> {
         binary_fetch: false,
         binary_append: false,
         bulk_commit: false,
+        outbox_relay: false,
         host: std::env::var("ADVERTISED_HOST").unwrap_or_else(|_| "127.0.0.1".into()),
         port: std::env::var("ADVERTISED_PORT")
             .unwrap_or_else(|_| "9092".into())
@@ -305,6 +313,47 @@ pub async fn run() -> Result<()> {
         state.binary_fetch = capabilities["binary_fetch"] == true;
         state.binary_append = capabilities["binary_append"] == true;
         state.bulk_commit = capabilities["bulk_commit"] == true;
+        state.outbox_relay = capabilities["outbox_relay"] == true;
+    }
+    if state.outbox_relay && std::env::var("PG_BROKER_OUTBOX_RELAY").as_deref() != Ok("0") {
+        let outbox_state = state.clone();
+        let wakeup = outbox_wakeup.clone();
+        let poll_ms: u64 = std::env::var("OUTBOX_POLL_MS")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(100)
+            .clamp(10, 60_000);
+        let batch_size: i32 = std::env::var("OUTBOX_BATCH_SIZE")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(500)
+            .clamp(1, 4096);
+        tokio::spawn(async move {
+            loop {
+                loop {
+                    match outbox_state
+                        .db(json!({"op": "outbox_relay", "max_rows": batch_size}))
+                        .await
+                    {
+                        Ok(res) => {
+                            let relayed = res["relayed"].as_u64().unwrap_or(0);
+                            if res["has_more"] == true && relayed > 0 {
+                                continue;
+                            }
+                            break;
+                        }
+                        Err(e) => {
+                            eprintln!("unix_ms={} outbox_relay: {e:#}", unix_millis());
+                            break;
+                        }
+                    }
+                }
+                tokio::select! {
+                    _ = wakeup.notified() => {}
+                    _ = tokio::time::sleep(Duration::from_millis(poll_ms)) => {}
+                }
+            }
+        });
     }
     if let Ok(address) = std::env::var("HEALTH_ADDR") {
         crate::health::serve(state.clone(), &address).await?;
