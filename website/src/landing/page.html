@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pg_broker: a Kafka log kept in PostgreSQL</title>
+<meta name="description" content="A PostgreSQL extension that keeps partitioned topics in ordinary tables, and a stateless Rust gateway that lets Kafka clients read and write them. Transactional outbox built in.">
+<meta name="theme-color" content="#f7f2ec">
+<link rel="canonical" href="{{url}}/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}/">
+<meta property="og:title" content="pg_broker: a Kafka log kept in PostgreSQL">
+<meta property="og:description" content="Partitioned topics in ordinary PostgreSQL tables, reached by the Kafka clients you already have.">
+<meta property="og:image" content="{{url}}/brand/pg-broker-social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>{{head.js}}</script>
+<link rel="expect" href="#pin1" blocking="render">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>{{first.css}}</style>
+<script>{{fonts.js}}</script>
+</head>
+<body>
+<a class="skip" href="#sql">Skip the pictures</a>
+<nav aria-label="Page"><a href="docs/overview/">Docs</a><a href="#sql">SQL</a><a href="#kafka">Kafka</a><a href="#speed">Speed</a><a href="#start">Start</a><button id="lamp" type="button" aria-label="Switch theme"><script>{{lamp.js}}</script></button></nav>
+
+<main>
+<section id="stage" aria-label="What it is and how it works">
+<h1>pg_broker</h1>
+<div id="pin">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <header class="beat hero on">
+    {{pic 0 A ribbon of six green glass rails, each a row of separate blocks, twisted along its length}}
+    <div class="say">
+      <p class="sub">A Kafka log kept in PostgreSQL</p>
+      <p class="lede">An extension keeps partitioned topics in ordinary tables. A small gateway lets Kafka clients read and write them. There is <b>no broker cluster</b> to run.</p>
+      <p class="do"><a class="main" href="docs/quick-start/">Start here</a><a href="https://github.com/justusepostgres/pg_broker">Source on GitHub</a></p>
+      <p class="note">PostgreSQL 17. A subset of Kafka&nbsp;0.11. <span>Written in Rust.</span></p>
+      <p class="hint">Drag the log to twist it. Scroll to take it apart. <span aria-hidden="true">↓</span></p>
+    </div>
+  </header>
+  <script>{{first.js}}</script><i id="pin1" hidden></i>
+  <style>{{rest.css}}</style>
+  <div class="labels" aria-hidden="true"><span data-at="tx">orders</span><span data-at="ev">broker.outbox</span><span data-at="log">broker.batches</span><span data-at="gw">gateways</span><span data-at="snap">snapshot</span><span data-at="a">A</span><span data-at="b">B</span><span data-at="c">C</span></div>
+
+  <div class="beat" id="tx">
+    {{pic 1 One pale glass case holding an order row and an event row, above the flat log}}
+    <div class="say"><h2>One transaction writes the row and the event.</h2>
+    <p class="long">Both commit, or neither does. No second system to keep in step, and no Debezium.</p>
+    <pre tabindex="0" aria-label="The transaction">BEGIN;
+INSERT INTO orders … <b id="order">42</b>
+INSERT INTO broker.outbox … <b id="orderkey">'order-42'</b></pre>
+    <p class="do"><button class="main" id="commit" type="button">Commit</button><button class="main line" id="rollback" type="button">Roll back</button></p>
+    <p class="read"><span><b id="rows">0</b> orders kept</span><span><b id="events">0</b> events in the log</span></p>
+    <p class="why" id="txsay" aria-live="polite">Two rows wait inside one open transaction.</p></div>
+  </div>
+
+  <div class="beat" id="gates">
+    {{pic 2 Three glass plates stand over the log, joined to it by thin lines; a sheet cuts through the rails and the blocks behind it are pale}}
+    <div class="say"><h2>Gateways speak Kafka and remember nothing.</h2>
+    <p>They answer Kafka clients over TCP and ask PostgreSQL for the rest. A fetch reads from one <code>REPEATABLE READ</code> snapshot. The pale records were committed after it, so the next fetch gets them.</p>
+    <fieldset><legend>Gateways running</legend>
+      <label><input type="radio" name="g" value="3" checked><span>Three</span></label><label><input type="radio" name="g" value="2"><span>Two</span></label><label><input type="radio" name="g" value="1"><span>One</span></label>
+    </fieldset>
+    <p class="why" id="gsay" aria-live="polite">All three answer as the same broker, number 1, behind one shared address.</p></div>
+  </div>
+
+  <div class="beat" id="group">
+    {{pic 3 The six rails parted into two groups of three; blocks before the committed offset are pale, the next one is raised and bright}}
+    <div class="say"><h2>Readers keep their place. Records stay.</h2>
+    <p class="long">Each partition belongs to one member of a group. Committing an offset moves the group on and deletes nothing.</p>
+    <fieldset><legend>Members in the group</legend>
+      <label><input type="radio" name="m" value="1"><span>One</span></label><label><input type="radio" name="m" value="2" checked><span>Two</span></label><label><input type="radio" name="m" value="3"><span>Three</span></label>
+    </fieldset>
+    <pre id="who" tabindex="0" aria-label="Partitions of each member">A  events 0 1 2
+B  events 3 4 5</pre>
+    <div id="drag"><label for="at">Drag the committed offset</label><input id="at" type="range" min="0" max="25" value="12"></div>
+    <p class="read" aria-live="polite"><span><b id="next">12</b> next offset</span><span><b id="lag">63</b> records behind</span><span><b id="gen">1</b> generation</span></p></div>
+  </div>
+</div>
+</section>
+
+<section id="sql" class="wrap">
+  <h2>Publish without leaving SQL</h2>
+  <ol class="calls">
+    <li><div><h3>Queue the event beside the row</h3><p>The trigger on <code>broker.outbox</code> wakes a gateway only after you commit. The relay batches what is waiting and never sends the payload over the network.</p></div><pre tabindex="0"><code>BEGIN;
+INSERT INTO public.orders (id, customer_id, total)
+VALUES (42, 7, 199.00);
+INSERT INTO broker.outbox (topic, key, value, headers)
+VALUES ('events', 'order-42'::bytea,
+  '{"event":"created","order_id":42}'::bytea,
+  '{"source":"checkout"}'::jsonb);
+COMMIT;</code></pre></li>
+    <li><div><h3>Or append it at once</h3><p>The event becomes visible with your commit. The function returns JSON; check that <code>error</code> is 0 before you commit, because it does not raise. <a href="docs/outbox/">Full example</a></p></div><pre tabindex="0"><code>SELECT public.broker_publish(
+  topic   =&gt; 'events',
+  key     =&gt; 'order-43'::bytea,
+  value   =&gt; '{"event":"created","order_id":43}'::bytea,
+  headers =&gt; '{"source":"checkout"}'::jsonb);
+-- {"error": 0, "partition": …, "offset": …}</code></pre></li>
+    <li><div><h3>Let an application publish and nothing else</h3><p>Tables and internal functions are closed to everyone by default.</p></div><pre tabindex="0"><code>GRANT EXECUTE ON FUNCTION
+  public.broker_publish(text, bytea, bytea, jsonb, integer)
+TO app_role;</code></pre></li>
+    <li><div><h3>Choose how long records stay</h3><p>Seven days unless you say otherwise, counted from the moment of the append.</p></div><pre tabindex="0"><code>UPDATE broker.topics SET retention_ms = 3600000
+WHERE name = 'events';</code></pre></li>
+  </ol>
+</section>
+
+<section id="kafka" class="wrap">
+  <h2>The Kafka clients you already have</h2>
+  <div class="two">
+  <div><p>Tested with <code>kafka-python</code> 2.0.2 and <code>confluent-kafka</code> 2.6.1, with no patches and no forced version. The Java 3.6.1 client runs the benchmark below.</p>
+  <pre tabindex="0" aria-label="Python example"><code>producer = KafkaProducer(
+    bootstrap_servers="127.0.0.1:9092",
+    acks="all")
+producer.send("events",
+    key=b"order-42",
+    value=b"created").get(timeout=10)</code></pre>
+  <p class="cap">The answer to <code>acks=1</code> and <code>acks=all</code> is sent only after PostgreSQL has committed with <code>synchronous_commit = on</code>. Delivery is at least once.</p></div>
+  <div><h3>What it answers</h3>
+  <dl class="apis"><div><dt>ApiVersions</dt><dd>0–3</dd></div><div><dt>Metadata</dt><dd>0–4</dd></div><div><dt>CreateTopics</dt><dd>0</dd></div><div><dt>DeleteTopics</dt><dd>0</dd></div><div><dt>Produce</dt><dd>3</dd></div><div><dt>Fetch</dt><dd>4</dd></div><div><dt>ListOffsets</dt><dd>1</dd></div><div><dt>FindCoordinator</dt><dd>0</dd></div><div><dt>JoinGroup</dt><dd>0–2</dd></div><div><dt>SyncGroup</dt><dd>0–1</dd></div><div><dt>Heartbeat</dt><dd>0–1</dd></div><div><dt>LeaveGroup</dt><dd>0–1</dd></div><div><dt>OffsetCommit</dt><dd>2</dd></div><div><dt>OffsetFetch</dt><dd>1</dd></div></dl>
+  <h3>What it does not do</h3>
+  <p>Compression, idempotent producers, Kafka transactions, log compaction, cooperative rebalancing, and logins or TLS on the Kafka port. Keep that port on a trusted network. <a href="docs/compatibility/">The full contract</a></p></div>
+  </div>
+</section>
+
+<section id="speed" class="wrap">
+  <h2>75,000 messages a second, next to Kafka</h2>
+  <p class="intro">Time from sending to receiving that 99 in 100 messages stayed under. Three matched trials with the OpenMessaging Benchmark: 16 partitions, 1 KiB messages, <code>acks=all</code>, one replica. Shorter is better. Trial 3 stopped while its files were being copied, so it is left out.</p>
+  <div class="trials">{{trials}}</div>
+  <div class="two">
+  <div><h3>Where Kafka is ahead</h3>
+  <p>At 10,000 messages a second Kafka is faster: 10 ms against 16. And offered 110,000, it took 109,992 while pg_broker took 94,035.</p>
+  <p>These runs hold the load fixed on one replica. They do not show the most either system can carry, or how it behaves with three. <a href="docs/benchmarks/">Method and raw results</a></p></div>
+  <div><h3>pg_broker at 10,000, version by version</h3>
+  <dl class="steps">{{steps}}</dl></div>
+  </div>
+</section>
+
+<div class="wedge" aria-hidden="true"></div>
+<div class="deep">
+<section id="keeps" class="wrap">
+  <h2>It fails the way PostgreSQL fails</h2>
+  <p class="intro">Topics, batches, groups and offsets are rows in WAL-logged tables. So your backups, replicas and failover already cover them.</p>
+  <dl class="facts">
+    <div><dt>105.82 <small>s</small></dt><dd>to resume after the primary machine lost power, on a three-host CloudNativePG cluster. Acknowledged records and committed offsets were recovered.</dd></div>
+    <div><dt>25 <small>ms</small></dt><dd>between polls when a waiting fetch misses its <code>NOTIFY</code>.</dd></div>
+    <div><dt>0</dt><dd>offsets skipped by a rollback. Each partition’s counter is a locked row, not a sequence, so it rolls back too.</dd></div>
+    <div><dt>128</dt><dd>topics at most, with 1 to 128 partitions each. A partition count is fixed once the topic exists.</dd></div>
+  </dl>
+</section>
+
+<section id="start" class="wrap">
+  <h2>Try it on your machine</h2>
+  <p class="intro">You need Rust, PostgreSQL 17 with its server headers, a C compiler with <code>libclang</code>, and Python 3.11 for the example.</p>
+  <ol>
+    <li><div class="head"><h3>Build and install</h3><button class="copy" type="button" data-of="c1" aria-label="Copy the build commands">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c1">git clone https://github.com/justusepostgres/<wbr>pg_broker
+cd pg_broker
+export PG_CONFIG=$(command -v pg_config)
+scripts/dev.sh build
+scripts/install-extension.sh
+scripts/dev.sh init</code></pre></div>
+    <p>This makes a throwaway cluster in <code>.dev/pgdata</code>. <code>PG_CONFIG</code> must point at version 17.</p></li>
+    <li><div class="head"><h3>Start the gateway</h3><button class="copy" type="button" data-of="c2" aria-label="Copy the gateway command">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c2">scripts/dev.sh gateway</code></pre></div>
+    <p>It listens on <code>127.0.0.1:9092</code>.</p></li>
+    <li><div class="head"><h3>Produce and consume</h3><button class="copy" type="button" data-of="c3" aria-label="Copy the client commands">Copy</button></div>
+    <div class="code"><pre tabindex="0"><code id="c3">python3.11 -m venv .venv
+.venv/bin/pip install -r tests/requirements.lock
+.venv/bin/python examples/client.py</code></pre></div>
+    <p>In another terminal. Restart the gateway and run it again: the group carries on from its committed offset.</p></li>
+  </ol>
+</section>
+
+<footer class="wrap">
+  <p class="warn">One database to run, back up and replicate.</p>
+  <ul><li><a href="docs/overview/">Documentation</a></li><li><a href="docs/installation/">Kubernetes and Docker</a></li><li><a href="https://github.com/justusepostgres/pg_broker">Source on GitHub</a></li><li><a href="https://justusepostgres.github.io/">More from justusepostgres</a></li></ul>
+  <p class="legal">Apache License 2.0.</p>
+</footer>
+</div>
+</main>
+<script>{{more.js}}</script>
+</body>
+</html>

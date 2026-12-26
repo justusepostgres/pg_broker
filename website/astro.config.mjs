@@ -15,12 +15,7 @@ export default defineConfig({
       title: 'pg_broker',
       description:
         'What if Kafka lived on PostgreSQL? A PostgreSQL-backed partitioned event log with a stateless Rust Kafka TCP gateway—so you do not need another broker cluster.',
-      favicon: '/brand/pg-broker-avatar.svg',
-      logo: {
-        light: './src/assets/pg-broker-logo.svg',
-        dark: './src/assets/pg-broker-logo-dark.svg',
-        replacesTitle: true,
-      },
+      favicon: '/icon.svg',
       social: [
         {
           icon: 'github',
@@ -52,28 +47,16 @@ export default defineConfig({
             content: ogImageUrl,
           },
         },
-        {
+        ...['imbue', 'piazzolla'].map((font) => ({
           tag: 'link',
           attrs: {
-            rel: 'preconnect',
-            href: 'https://fonts.googleapis.com',
-          },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'preconnect',
-            href: 'https://fonts.gstatic.com',
+            rel: 'preload',
+            href: `${basePrefix}/fonts/${font}.woff2`,
+            as: 'font',
+            type: 'font/woff2',
             crossorigin: true,
           },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'stylesheet',
-            href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
-          },
-        },
+        })),
       ],
       sidebar: [
         {
